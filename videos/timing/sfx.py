@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=48000; DUR=112.0
+SR=48000; DUR=116.0
 out=np.zeros(int(SR*DUR))
 rng=np.random.default_rng(3)
 def add(sig,t,g=1.0):
@@ -43,30 +43,30 @@ def marker(d=0.9):   # circle drawing
 def tick():
     t=np.arange(int(SR*0.04))/SR; return np.sin(2*np.pi*2400*t)*env(len(t),0.0005,0.008)*0.5
 # hook: clock ticking while hands spin
-for k in range(16): add(tick(),0.15+k*0.25,0.5)
-for t in (0.3,2.07,2.65,3.64): add(pop_(),t,0.7)
-add(riser(1.0),5.1,0.4); add(whoosh(0.5),5.9,0.8); add(ding(1568,0.5),6.07,0.7)
+for k in range(16): add(tick(),0.11+k*0.25,0.5)
+for t in (0.21,1.6,2.44,3.4): add(pop_(),t,0.7)
+add(riser(1.0),4.58,0.4); add(whoosh(0.5),5.57,0.8); add(ding(1568,0.5),5.85,0.7)
 # section starts
-for S in (6.9,23.7,36.2,60.5,76.4): add(whoosh(0.5),S-0.25,0.8); add(thud(70,0.4),S+0.05,0.8); add(coin(),S+0.15,0.35)
+for S in (7.21,27.5,40.0,64.09,80.18): add(whoosh(0.5),S-0.25,0.8); add(thud(70,0.4),S+0.05,0.8); add(coin(),S+0.15,0.35)
 # panel switches
-for t in (15.0,46.0,87.5): add(whoosh(0.4),t-0.15,0.6); add(pop_(),t+0.2,0.6)
+for t in (17.42,49.76,91.36): add(whoosh(0.4),t-0.15,0.6); add(pop_(),t+0.2,0.6)
 # items popping
-for t in (8.58,10.1,13.03,16.9,24.4,27.66,31.46,38.1,41.1,49.1,56.76,62.06,62.93,63.36,72.5,78.04,79.1,83.72,89.98,92.2):
+for t in (9.08,10.98,14.76,20.04,28.37,31.52,35.24,41.82,44.92,52.9,60.58,65.64,66.58,67.16,76.3,81.84,82.9,87.54,93.8,96.04):
     add(pop_(),t,0.7)
 # circles
-for t in (22.4,34.4,44.88,69.22,80.9): add(marker(1.0),t,0.9); add(ding(1320,0.5),t+1.0,0.6)
+for t in (26.18,38.26,48.66,73.02,84.7): add(marker(1.0),t,0.9); add(ding(1320,0.5),t+1.0,0.6)
 # crossed myth
-add(scratch(0.6),39.7,1.0); add(buzz(),40.15,0.6)
+add(scratch(0.6),43.54,1.0); add(buzz(),43.96,0.6)
 # chart draw / bars
-add(riser(2.4),25.46,0.45); add(ding(1760,0.4),27.66,0.55)
-add(riser(1.2),79.2,0.4); add(ding(1568,0.4),80.4,0.5)
-add(thud(90,0.3),8.58,0.4)
+add(riser(2.4),29.02,0.45); add(ding(1760,0.4),31.52,0.55)
+add(riser(1.2),83.0,0.4); add(ding(1568,0.4),84.22,0.5)
+add(thud(90,0.3),9.08,0.4)
 # verdict, poll, logo
-add(riser(1.0),95.3,0.5); add(whoosh(0.5),96.05,0.8); add(coin(),96.5,0.7)
-add(whoosh(0.4),100.5,0.6)
-for t in (102.46,103.52,104.6): add(pop_(),t,0.9)
-add(ding(990,0.4),105.18,0.8)
-add(riser(1.0),107.3,0.6); add(thud(45,0.8),108.3,1.0); add(coin(),108.45,0.7)
+add(riser(1.0),99.1,0.5); add(whoosh(0.5),99.85,0.8); add(coin(),100.3,0.7)
+add(whoosh(0.4),104.32,0.6)
+for t in (106.24,107.26,108.4): add(pop_(),t,0.9)
+add(ding(990,0.4),109.1,0.8)
+add(riser(1.0),111.27,0.6); add(thud(45,0.8),112.14,1.0); add(coin(),112.28,0.7)
 out=np.clip(out/np.max(np.abs(out))*0.8,-1,1)
 w=wave.open('sfx.wav','w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes()); w.close()
 print('ok')

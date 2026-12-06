@@ -15,6 +15,7 @@ import { CrossedOffText } from "./crossed-off.element";
 import { CircleMarker } from "./circle-marker.element";
 import { SpeedLines } from "./speed-lines.element";
 import { Img } from "remotion";
+import { Audio } from "@remotion/media";
 
 // ---------- fonts (local, bundled from @fontsource/cairo) ----------
 const fontCss = `
@@ -36,7 +37,7 @@ const ARG = "#b07cff"; // arginine purple
 const MUTED = "rgba(255,255,255,0.55)";
 
 const FPS = 30;
-const DURATION = 106 * FPS;
+const DURATION = 113 * FPS;
 
 type Word = { t: string; s: number; e: number };
 const W = words as Word[];
@@ -229,7 +230,7 @@ const Captions: React.FC = () => {
 // ---------- watermark ----------
 const Watermark: React.FC = () => {
   const t = useT();
-  return <Img src={staticFile("logo.png")} style={{ position: "absolute", top: 70, left: 50, width: 120, height: 120, borderRadius: 60, opacity: iv(t, [0.2, 0.8], [0, 0.9]) * (t > 100.8 ? 0 : 1) }} />;
+  return <Img src={staticFile("logo.png")} style={{ position: "absolute", top: 70, left: 50, width: 120, height: 120, borderRadius: 60, opacity: iv(t, [0.2, 0.8], [0, 0.9]) * (t > 108.0 ? 0 : 1) }} />;
 };
 
 // ---------- counter pill ----------
@@ -344,7 +345,7 @@ const Section: React.FC<{ n: number; S: number; icon: string; title: string; col
 // ---------- HOOK 0-6 ----------
 const Hook: React.FC = () => {
   const t = useT();
-  const k = pop(t, 0, 0.4);
+  const k = pop(t, 0.0, 0.4);
   const spin = interpolate(t, [0, 4], [0, 720], { ...clamp, easing: Easing.bezier(0.3, 0, 0.2, 1) });
   return (
     <AbsoluteFill>
@@ -359,15 +360,15 @@ const Hook: React.FC = () => {
           <circle r="14" fill={GOLD} />
         </svg>
       </div>
-      <Txt top={720} k={pop(t, 0.6, 0.4)} size={84}>فوقاش خاصك <span style={{ color: GOLD }}>تدرّب</span>؟</Txt>
+      <Txt top={720} k={pop(t, 0.7, 0.4)} size={84}>فوقاش خاصك <span style={{ color: GOLD }}>تدرّب</span>؟</Txt>
       <div style={{ position: "absolute", top: 880, width: "100%", display: "flex", justifyContent: "center", gap: 24, flexDirection: "row-reverse" }}>
-        <Pill text="☀️ الصباح" color="#ffd36b" k={pop(t, 1.6, 0.3)} size={50} />
-        <Pill text="🌇 العشية" color="#ff9f5a" k={pop(t, 2.3, 0.3)} size={50} />
-        <Pill text="🌙 الليل" color="#8fa8ff" k={pop(t, 3.0, 0.3)} size={50} />
+        <Pill text="☀️ الصباح" color="#ffd36b" k={pop(t, 1.87, 0.3)} size={50} />
+        <Pill text="🌇 العشية" color="#ff9f5a" k={pop(t, 2.68, 0.3)} size={50} />
+        <Pill text="🌙 الليل" color="#8fa8ff" k={pop(t, 3.5, 0.3)} size={50} />
       </div>
-      <Txt top={1060} k={pop(t, 4.0, 0.4)} size={60} color={MUTED}>الجواب غادي يفاجئك 👀</Txt>
+      <Txt top={1060} k={pop(t, 4.67, 0.4)} size={60} color={MUTED}>الجواب غادي يفاجئك 👀</Txt>
       <div style={{ position: "absolute", top: 1200, width: "100%", display: "flex", justifyContent: "center" }}>
-        <Pill text="📚 بالدراسات" color={GREEN} k={pop(t, 4.6, 0.35)} size={56} />
+        <Pill text="📚 بالدراسات" color={GREEN} k={pop(t, 5.37, 0.35)} size={56} />
       </div>
     </AbsoluteFill>
   );
@@ -375,32 +376,32 @@ const Hook: React.FC = () => {
 
 // ---------- 1. MORNING 6-24 ----------
 const Morning: React.FC = () => {
-  const S = 6;
+  const S = 7.0;
   const t = useT() + S;
-  const temp = iv(t, [8.0, 9.2], [0, 0.3]);
-  const A = 1 - iv(t, [15.6, 16.0], [0, 1]); // first panel fades
-  const B = pop(t, 16.0, 0.4);
+  const temp = iv(t, [9.03, 10.25], [0, 0.3]);
+  const A = 1 - iv(t, [16.76, 17.17], [0, 1]); // first panel fades
+  const B = pop(t, 17.17, 0.4);
   return (
-    <Section n={1} S={S} icon="☀️" title="الصباح" color="#ffd36b" source={t < 16 ? "Douglas et al., Physiology 2021 · Mirizio et al., Sci Rep 2020" : "Taylor et al., Int J Sports Med 2011 · Edwards et al., Chronobiol Int 2025"} srcAt={8}>
+    <Section n={1} S={S} icon="☀️" title="الصباح" color="#ffd36b" source={t < 17.17 ? "Douglas et al., Physiology 2021 · Mirizio et al., Sci Rep 2020" : "Taylor et al., Int J Sports Med 2011 · Edwards et al., Chronobiol Int 2025"} srcAt={9.03}>
       <AbsoluteFill style={{ opacity: A }}>
-        <div style={{ position: "absolute", top: 720, width: "100%", display: "flex", justifyContent: "center", alignItems: "center", gap: 40, flexDirection: "row-reverse", opacity: pop(t, 8, 0.4) }}>
+        <div style={{ position: "absolute", top: 720, width: "100%", display: "flex", justifyContent: "center", alignItems: "center", gap: 40, flexDirection: "row-reverse", opacity: pop(t, 9.03, 0.4) }}>
           <div {...ar} style={font(60)}>🥶 حرارة الجسم باقة نازلة</div>
           <div style={{ width: 46, height: 200, borderRadius: 30, border: "5px solid white", position: "relative", overflow: "hidden" }}>
             <div style={{ position: "absolute", bottom: 0, width: "100%", height: `${temp * 100}%`, background: CREA, boxShadow: `0 0 20px ${CREA}` }} />
           </div>
         </div>
-        <Txt top={970} k={pop(t, 10.5, 0.4)} size={60}>💪 القوة القصوى كتكون <span style={{ color: RED }}>أقل شوية</span></Txt>
-        <Box k={pop(t, 13.0, 0.4)} top={1110} color={GREEN}>
+        <Txt top={970} k={pop(t, 11.57, 0.4)} size={60}>💪 القوة القصوى كتكون <span style={{ color: RED }}>أقل شوية</span></Txt>
+        <Box k={pop(t, 14.12, 0.4)} top={1110} color={GREEN}>
           <div {...ar} style={{ ...font(54), textAlign: "center" }}>✅ الحل: <span style={{ color: GREEN }}>سخّن مزيان</span> قبل التقال</div>
         </Box>
       </AbsoluteFill>
       <AbsoluteFill style={{ opacity: B }}>
-        <Txt top={720} k={pop(t, 16.2, 0.4)} size={56}>🔥 تسخين <span style={{ color: GOLD }}>طويل</span> فالصباح كيطلّع حرارة العضلة</Txt>
-        <Box k={pop(t, 18.4, 0.4)} top={900} color={GOLD}>
+        <Txt top={720} k={pop(t, 17.37, 0.4)} size={56}>🔥 تسخين <span style={{ color: GOLD }}>طويل</span> فالصباح كيطلّع حرارة العضلة</Txt>
+        <Box k={pop(t, 19.61, 0.4)} top={900} color={GOLD}>
           <div {...ar} style={{ ...font(48), textAlign: "center", lineHeight: 1.4 }}>📄 فبعض الدراسات، نقص الفرق مع العشية<br /><span style={{ ...font(36, MUTED, 700) }}>(ولكن النتائج ماشي ديما بحال بحال)</span></div>
         </Box>
-        <div style={{ position: "absolute", top: 1170, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 20.8, 0.3) }}>
-          <CircleMarker before="التسخين فالصباح" circled="ماشي اختياري" at={21.0} offset={S} fontSize={58} markerColor={GOLD} />
+        <div style={{ position: "absolute", top: 1170, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 22.05, 0.3) }}>
+          <CircleMarker before="التسخين فالصباح" circled="ماشي اختياري" at={22.25} offset={S} fontSize={58} markerColor={GOLD} />
         </div>
       </AbsoluteFill>
     </Section>
@@ -409,19 +410,19 @@ const Morning: React.FC = () => {
 
 // ---------- 2. AFTERNOON 24-40 ----------
 const Afternoon: React.FC = () => {
-  const S = 24;
+  const S = 25.3;
   const t = useT() + S;
-  const draw = iv(t, [25.6, 28.0], [0, 1]);
-  const band = pop(t, 28.2, 0.5);
+  const draw = iv(t, [26.86, 29.2], [0, 1]);
+  const band = pop(t, 29.39, 0.5);
   const W2 = 860, H2 = 300;
   const xs = (h: number) => ((h - 6) / 16) * W2;
   const ys = (v: number) => H2 - v * H2;
   const pts: [number, number][] = [[6, 0.25], [8, 0.35], [10, 0.5], [12, 0.62], [14, 0.75], [16, 0.9], [18, 0.95], [20, 0.88], [22, 0.75]];
   const d = pts.map(([h, v], i) => `${i ? "L" : "M"}${xs(h)} ${ys(v)}`).join(" ");
   return (
-    <Section n={2} S={S} icon="🌇" title="العشية" color="#ff9f5a" source="Mirizio et al., Sci Rep 2020 · Douglas et al., Physiology 2021" srcAt={26}>
-      <div {...ar} style={{ position: "absolute", top: 700, width: "100%", textAlign: "center", ...font(40, MUTED, 700), opacity: pop(t, 25.4, 0.3) }}>📈 القوة على طول النهار (شكل تقريبي)</div>
-      <div dir="ltr" style={{ position: "absolute", top: 770, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 25.4, 0.3) }}>
+    <Section n={2} S={S} icon="🌇" title="العشية" color="#ff9f5a" source="Mirizio et al., Sci Rep 2020 · Douglas et al., Physiology 2021" srcAt={27.25}>
+      <div {...ar} style={{ position: "absolute", top: 700, width: "100%", textAlign: "center", ...font(40, MUTED, 700), opacity: pop(t, 26.66, 0.3) }}>📈 القوة على طول النهار (شكل تقريبي)</div>
+      <div dir="ltr" style={{ position: "absolute", top: 770, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 26.66, 0.3) }}>
         <svg width={W2 + 40} height={H2 + 90} viewBox={`-50 -20 ${W2 + 100} ${H2 + 90}`}>
           <rect x={xs(16)} y={-10} width={xs(20) - xs(16)} height={H2 + 10} fill="#ff9f5a" opacity={0.18 * band} rx="16" />
           <line x1="0" y1={H2} x2={W2} y2={H2} stroke="rgba(255,255,255,0.3)" strokeWidth="4" />
@@ -432,9 +433,9 @@ const Afternoon: React.FC = () => {
         </svg>
       </div>
       <Txt top={1180} k={band} size={62}>🔥 القمة: <span dir="ltr" style={{ color: "#ff9f5a", unicodeBidi: "isolate" }}>16h – 20h</span></Txt>
-      <Txt top={1290} k={pop(t, 31.0, 0.4)} size={52} color={MUTED}>🌡️ نفس الوقت اللي كتكون فيه حرارة الجسم طالعة</Txt>
-      <div style={{ position: "absolute", top: 1390, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 34.6, 0.3) }}>
-        <CircleMarker before="غالباً" circled="غادي ترفع أكثر" at={34.8} offset={S} fontSize={54} markerColor={GREEN} />
+      <Txt top={1290} k={pop(t, 32.12, 0.4)} size={52} color={MUTED}>🌡️ نفس الوقت اللي كتكون فيه حرارة الجسم طالعة</Txt>
+      <div style={{ position: "absolute", top: 1390, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 35.64, 0.3) }}>
+        <CircleMarker before="غالباً" circled="غادي ترفع أكثر" at={35.83} offset={S} fontSize={54} markerColor={GREEN} />
       </div>
     </Section>
   );
@@ -442,36 +443,36 @@ const Afternoon: React.FC = () => {
 
 // ---------- 3. NIGHT 40-58 ----------
 const Night: React.FC = () => {
-  const S = 40;
+  const S = 40.9;
   const t = useT() + S;
-  const A = 1 - iv(t, [49.6, 50.0], [0, 1]);
-  const B = pop(t, 50.0, 0.4);
+  const A = 1 - iv(t, [51.67, 52.12], [0, 1]);
+  const B = pop(t, 52.12, 0.4);
   return (
-    <Section n={3} S={S} icon="🌙" title="الليل" color="#8fa8ff" source="Stutz et al., Sports Med 2019 · 23 studies" srcAt={44.5}>
+    <Section n={3} S={S} icon="🌙" title="الليل" color="#8fa8ff" source="Stutz et al., Sports Med 2019 · 23 studies" srcAt={45.95}>
       <AbsoluteFill style={{ opacity: A }}>
-        <div style={{ position: "absolute", top: 720, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 41.5, 0.4) }}>
+        <div style={{ position: "absolute", top: 720, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 42.58, 0.4) }}>
           <div style={{ maxWidth: 940 }}>
             <div {...ar} style={{ ...font(44, RED, 700), textAlign: "center", marginBottom: 26 }}>❌ كيقولو الرياضة فالليل</div>
-            <CrossedOffText text="كتخرّب النعاس" at={43.2} offset={S} fontSize={72} />
+            <CrossedOffText text="كتخرّب النعاس" at={44.49} offset={S} fontSize={72} />
           </div>
         </div>
-        <Box k={pop(t, 44.5, 0.4)} top={960} color="#8fa8ff">
+        <Box k={pop(t, 45.95, 0.4)} top={960} color="#8fa8ff">
           <div {...ar} style={{ ...font(52), textAlign: "center" }}>📊 تحليل ديال <span style={{ color: GOLD }}>23</span> دراسة</div>
         </Box>
-        <div style={{ position: "absolute", top: 1110, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 46.5, 0.3) }}>
-          <CircleMarker before="😴 النعاس" circled="ما كيتخسرش" at={46.7} offset={S} fontSize={60} markerColor={GREEN} />
+        <div style={{ position: "absolute", top: 1110, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 48.19, 0.3) }}>
+          <CircleMarker before="😴 النعاس" circled="ما كيتخسرش" at={48.42} offset={S} fontSize={60} markerColor={GREEN} />
         </div>
       </AbsoluteFill>
       <AbsoluteFill style={{ opacity: B }}>
-        <Txt top={720} k={pop(t, 50.2, 0.4)} size={56}>🌊 بالعكس، <span style={{ color: GREEN }}>النعاس العميق</span> زاد شوية</Txt>
-        <Box k={pop(t, 53.0, 0.4)} top={900} color={GOLD}>
+        <Txt top={720} k={pop(t, 52.35, 0.4)} size={56}>🌊 بالعكس، <span style={{ color: GREEN }}>النعاس العميق</span> زاد شوية</Txt>
+        <Box k={pop(t, 55.49, 0.4)} top={900} color={GOLD}>
           <div {...ar} style={{ ...font(46), textAlign: "center", lineHeight: 1.4 }}>
             ⚠️ غير إلا كان التمرين <span style={{ color: GOLD }}>قاصح بزاف</span>
             <br />و سالا <span style={{ color: GOLD }}>أقل من ساعة</span> قبل النعاس
             <div style={{ ...font(30, MUTED, 700), marginTop: 6 }}>(ملاحظة مبنية على دراسة وحدة)</div>
           </div>
         </Box>
-        <Txt top={1220} k={pop(t, 55.6, 0.4)} size={50} color={MUTED}>💡 خلي بيناتك وبين النعاس شوية ديال الوقت</Txt>
+        <Txt top={1220} k={pop(t, 58.41, 0.4)} size={50} color={MUTED}>💡 خلي بيناتك وبين النعاس شوية ديال الوقت</Txt>
       </AbsoluteFill>
     </Section>
   );
@@ -479,12 +480,12 @@ const Night: React.FC = () => {
 
 // ---------- 4. CHRONOTYPE 58-74 ----------
 const Chrono: React.FC = () => {
-  const S = 58;
+  const S = 61.1;
   const t = useT() + S;
   return (
-    <Section n={4} S={S} icon="🐓🦉" title="صباحي ولا ليلي؟" color={ARG} source="Facer-Childs & Brandstaetter, Curr Biol 2015" srcAt={60}>
+    <Section n={4} S={S} icon="🐓🦉" title="صباحي ولا ليلي؟" color={ARG} source="Facer-Childs & Brandstaetter, Curr Biol 2015" srcAt={63.2}>
       <div style={{ position: "absolute", top: 720, width: "100%", display: "flex", justifyContent: "center", gap: 40, flexDirection: "row-reverse" }}>
-        {[{ e: "🐓", l: "كيفيق بكري", c: "#ffd36b", at: 60 }, { e: "🦉", l: "كيسهر", c: "#8fa8ff", at: 60.8 }].map((o, i) => {
+        {[{ e: "🐓", l: "كيفيق بكري", c: "#ffd36b", at: 63.2 }, { e: "🦉", l: "كيسهر", c: "#8fa8ff", at: 64.04 }].map((o, i) => {
           const k = pop(t, o.at, 0.4);
           return (
             <div key={i} style={{ width: 400, padding: "24px 0", borderRadius: 30, border: `4px solid ${o.c}`, background: `${o.c}22`, textAlign: "center", opacity: k, scale: interpolate(k, [0, 1], [0.6, 1]) }}>
@@ -494,11 +495,11 @@ const Chrono: React.FC = () => {
           );
         })}
       </div>
-      <Txt top={1050} k={pop(t, 63.0, 0.4)} size={52}>🏑 دراسة على رياضيين: كل واحد عندو <span style={{ color: GOLD }}>وقت القمة ديالو</span></Txt>
-      <div style={{ position: "absolute", top: 1220, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 66.4, 0.3) }}>
-        <CircleMarker before="المهم" circled="شحال من ساعة فايق" after="ماشي الساعة" at={66.6} offset={S} fontSize={46} markerColor={ARG} />
+      <Txt top={1050} k={pop(t, 66.35, 0.4)} size={52}>🏑 دراسة على رياضيين: كل واحد عندو <span style={{ color: GOLD }}>وقت القمة ديالو</span></Txt>
+      <div style={{ position: "absolute", top: 1220, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 69.92, 0.3) }}>
+        <CircleMarker before="المهم" circled="شحال من ساعة فايق" after="ماشي الساعة" at={70.13} offset={S} fontSize={46} markerColor={ARG} />
       </div>
-      <Box k={pop(t, 69.6, 0.4)} top={1320} color={ARG}>
+      <Box k={pop(t, 73.28, 0.4)} top={1320} color={ARG}>
         <div {...ar} style={{ ...font(46), textAlign: "center" }}>📉📈 الفرق فالأداء وصل حتى <span dir="ltr" style={{ color: GOLD, unicodeBidi: "isolate" }}>26%</span> فالنهار</div>
       </Box>
     </Section>
@@ -507,32 +508,32 @@ const Chrono: React.FC = () => {
 
 // ---------- 5. LONG TERM 74-92 ----------
 const LongTerm: React.FC = () => {
-  const S = 74;
+  const S = 77.9;
   const t = useT() + S;
-  const A = 1 - iv(t, [83.6, 84.0], [0, 1]);
-  const B = pop(t, 84.0, 0.4);
+  const A = 1 - iv(t, [88.41, 88.84], [0, 1]);
+  const B = pop(t, 88.84, 0.4);
   return (
-    <Section n={5} S={S} icon="⏳" title="على المدى الطويل" color={GREEN} source={t < 84 ? "Grgic et al., Chronobiol Int 2019 · 11 studies" : "Bruggisser et al., Sports Med Open 2023 · 26 studies"} srcAt={75.5}>
+    <Section n={5} S={S} icon="⏳" title="على المدى الطويل" color={GREEN} source={t < 88.84 ? "Grgic et al., Chronobiol Int 2019 · 11 studies" : "Bruggisser et al., Sports Med Open 2023 · 26 studies"} srcAt={79.54}>
       <AbsoluteFill style={{ opacity: A }}>
-        <Box k={pop(t, 75.5, 0.4)} top={700} color={GREEN}>
+        <Box k={pop(t, 79.54, 0.4)} top={700} color={GREEN}>
           <div {...ar} style={{ ...font(50), textAlign: "center" }}>📊 تحليل ديال <span style={{ color: GOLD }}>11</span> دراسة</div>
         </Box>
-        <div style={{ position: "absolute", top: 850, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", opacity: pop(t, 77, 0.3) }}>
+        <div style={{ position: "absolute", top: 850, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", opacity: pop(t, 81.18, 0.3) }}>
           <div {...ar} style={{ ...font(40, MUTED, 700), marginBottom: 16 }}>💪 كبر العضلة</div>
-          <BarRow label="☀️ اللي كيدرّب فالصباح" value="=" p={iv(t, [77.2, 78.6], [0, 0.8])} color="#ffd36b" show={1} />
-          <BarRow label="🌇 اللي كيدرّب فالعشية" value="=" p={iv(t, [77.6, 79.0], [0, 0.8])} color="#ff9f5a" show={1} />
+          <BarRow label="☀️ اللي كيدرّب فالصباح" value="=" p={iv(t, [81.4, 82.93], [0, 0.8])} color="#ffd36b" show={1} />
+          <BarRow label="🌇 اللي كيدرّب فالعشية" value="=" p={iv(t, [81.84, 83.37], [0, 0.8])} color="#ff9f5a" show={1} />
         </div>
-        <div style={{ position: "absolute", top: 1250, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 79.2, 0.3) }}>
-          <CircleMarker before="العضلة كتكبر" circled="بحال بحال" at={79.4} offset={S} fontSize={60} markerColor={GOLD} />
+        <div style={{ position: "absolute", top: 1250, width: "100%", display: "flex", justifyContent: "center", opacity: pop(t, 83.59, 0.3) }}>
+          <CircleMarker before="العضلة كتكبر" circled="بحال بحال" at={83.81} offset={S} fontSize={60} markerColor={GOLD} />
         </div>
-        <Txt top={1360} k={pop(t, 81.0, 0.4)} size={40} color={MUTED}>💡 اللي كيدرّب فالصباح، كتطلع القوة ديالو فالصباح</Txt>
+        <Txt top={1360} k={pop(t, 85.56, 0.4)} size={40} color={MUTED}>💡 اللي كيدرّب فالصباح، كتطلع القوة ديالو فالصباح</Txt>
       </AbsoluteFill>
       <AbsoluteFill style={{ opacity: B }}>
-        <Box k={pop(t, 84.2, 0.4)} top={700} color={GREEN}>
+        <Box k={pop(t, 89.06, 0.4)} top={700} color={GREEN}>
           <div {...ar} style={{ ...font(50), textAlign: "center" }}>📚 مراجعة ديال <span style={{ color: GOLD }}>26</span> دراسة (2023)</div>
         </Box>
-        <Txt top={860} k={pop(t, 85.6, 0.4)} size={58}>⚖️ حتى وقت ما بان <span style={{ color: GOLD }}>أحسن</span> من الآخر</Txt>
-        <Box k={pop(t, 88.0, 0.4)} top={1020} color={CREA}>
+        <Txt top={860} k={pop(t, 90.6, 0.4)} size={58}>⚖️ حتى وقت ما بان <span style={{ color: GOLD }}>أحسن</span> من الآخر</Txt>
+        <Box k={pop(t, 93.22, 0.4)} top={1020} color={CREA}>
           <div {...ar} style={{ ...font(46), textAlign: "center", lineHeight: 1.4 }}>🏆 عندك ماتش ولا مسابقة فالعشية؟<br /><span style={{ color: CREA }}>درّب فنفس الوقت</span><div style={{ ...font(30, MUTED, 700), marginTop: 6 }}>(كاين غير شوية ديال الأدلة)</div></div>
         </Box>
       </AbsoluteFill>
@@ -543,11 +544,11 @@ const LongTerm: React.FC = () => {
 // ---------- VERDICT 92-96 + POLL 96-101 + LOGO 101-106 ----------
 const Outro: React.FC = () => {
   const frame = useCurrentFrame();
-  const S = 92;
+  const S = 97.6;
   const t = frame / FPS + S;
-  const v = pop(t, 92, 0.4) * (1 - iv(t, [95.7, 96.0], [0, 1]));
-  const poll = pop(t, 96.0, 0.4) * (1 - iv(t, [100.7, 101.0], [0, 1]));
-  const logo = pop(t, 101.0, 0.5);
+  const v = pop(t, 97.6, 0.4) * (1 - iv(t, [102.04, 102.4], [0, 1]));
+  const poll = pop(t, 102.4, 0.4) * (1 - iv(t, [107.85, 108.2], [0, 1]));
+  const logo = pop(t, 108.2, 0.5);
   const opts = [
     { e: "☀️", l: "الصباح", c: "#ffd36b" },
     { e: "🌇", l: "العشية", c: "#ff9f5a" },
@@ -565,7 +566,7 @@ const Outro: React.FC = () => {
         <div {...ar} style={{ ...font(78), marginBottom: 40 }}>💬 وانت، <span style={{ color: GOLD }}>فوقاش كتدرّب؟</span></div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
           {opts.map((o, i) => {
-            const k = pop(t, 96.5 + i * 0.35, 0.35);
+            const k = pop(t, 102.98 + i * 0.35, 0.35);
             return (
               <div key={i} {...ar} style={{ width: 760, padding: "18px 40px", borderRadius: 30, border: `4px solid ${o.c}`, background: `${o.c}22`, display: "flex", justifyContent: "space-between", alignItems: "center", opacity: k, translate: `${interpolate(k, [0, 1], [120, 0])}px 0px`, boxShadow: `0 0 30px ${o.c}44` }}>
                 <span style={font(64)}>{o.e} {o.l}</span>
@@ -574,7 +575,7 @@ const Outro: React.FC = () => {
             );
           })}
         </div>
-        <div {...ar} style={{ ...font(56, GREEN), marginTop: 50, scale: 1 + 0.06 * Math.sin(frame * 0.35), opacity: pop(t, 97.8, 0.3) }}>كتب جوابك فالكومنتير 👇</div>
+        <div {...ar} style={{ ...font(56, GREEN), marginTop: 50, scale: 1 + 0.06 * Math.sin(frame * 0.35), opacity: pop(t, 104.49, 0.3) }}>كتب جوابك فالكومنتير 👇</div>
       </div>
       <Img src={staticFile("logo.png")} style={{ position: "absolute", top: 380, width: 560, height: 560, borderRadius: 280, opacity: logo, scale: interpolate(logo, [0, 1], [0.6, 1]), boxShadow: `0 0 60px ${GOLD}55` }} />
       <div {...ar} style={{ position: "absolute", top: 980, ...font(80, GOLD), opacity: logo }}>مشاريع عملاقة</div>
@@ -588,9 +589,9 @@ const Outro: React.FC = () => {
 // ---------- main ----------
 
 // ---------- FX: camera punch / shake, flashes, vignette, grain ----------
-const PUNCH = [0, 4.6, 6, 24, 40, 58, 74, 92, 96, 101];
-const SHAKE = [43.2];
-const SECTIONS = [0, 6, 24, 40, 58, 74, 92, 106];
+const PUNCH = [0, 5.3, 7.0, 25.3, 40.9, 61.1, 77.9, 97.6, 102.4, 108.2];
+const SHAKE = [44.5];
+const SECTIONS = [0, 7.0, 25.3, 40.9, 61.1, 77.9, 97.6, 113];
 const decay = (t: number, at: number, d: number) => (t >= at && t < at + d ? 1 - (t - at) / d : 0);
 const Camera: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const t = useT();
@@ -640,21 +641,23 @@ export const Timing: React.FC = () => {
       <style>{fontCss}</style>
       <Background />
       <Camera>
-      <Sequence name="Hook" {...seq(0, 6)}><Hook /></Sequence>
-      <SpeedLines color="#f2c14e" from={Math.round(4.6 * fps)} durationInFrames={24} name="Speed Lines hook" />
-      <Sequence name="1 Matin" {...seq(6, 24)}><Morning /></Sequence>
-      <Sequence name="2 Apres-midi" {...seq(24, 40)}><Afternoon /></Sequence>
-      <Sequence name="3 Soir" {...seq(40, 58)}><Night /></Sequence>
-      <Sequence name="4 Chronotype" {...seq(58, 74)}><Chrono /></Sequence>
-      <Sequence name="5 Long terme" {...seq(74, 92)}><LongTerm /></Sequence>
-      <Sequence name="Verdict, sondage, logo" {...seq(92, 106)}><Outro /></Sequence>
-      <SpeedLines color="#3ddc84" from={Math.round(101 * fps)} durationInFrames={20} name="Speed Lines logo" />
+      <Sequence name="Hook" {...seq(0, 7.0)}><Hook /></Sequence>
+      <SpeedLines color="#f2c14e" from={Math.round(5.3 * fps)} durationInFrames={24} name="Speed Lines hook" />
+      <Sequence name="1 Matin" {...seq(7.0, 25.3)}><Morning /></Sequence>
+      <Sequence name="2 Apres-midi" {...seq(25.3, 40.9)}><Afternoon /></Sequence>
+      <Sequence name="3 Soir" {...seq(40.9, 61.1)}><Night /></Sequence>
+      <Sequence name="4 Chronotype" {...seq(61.1, 77.9)}><Chrono /></Sequence>
+      <Sequence name="5 Long terme" {...seq(77.9, 97.6)}><LongTerm /></Sequence>
+      <Sequence name="Verdict, sondage, logo" {...seq(97.6, 113)}><Outro /></Sequence>
+      <SpeedLines color="#3ddc84" from={Math.round(108.2 * fps)} durationInFrames={20} name="Speed Lines logo" />
       <Header />
       <Watermark />
       </Camera>
       <Vignette />
       <Flashes />
+      <Captions />
       <Grain />
+      <Audio name="Voix" src={staticFile("voice.mp3")} />
     </AbsoluteFill>
   );
 };

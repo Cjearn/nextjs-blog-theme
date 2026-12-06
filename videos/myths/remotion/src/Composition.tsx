@@ -461,6 +461,52 @@ const Cta: React.FC = () => {
 };
 
 // ---------- main ----------
+
+// ---------- FX: camera punch / shake, flashes, vignette, grain ----------
+const PUNCH = [0, 3.52, 4.88, 6.8, 15.48, 26.68, 34.48, 39.68, 44.84, 47.52];
+const SHAKE = [9.2, 17.4, 29.8, 36.9, 41.3];
+const SECTIONS = [0, 6.8, 15.48, 26.68, 34.48, 39.68, 44.84, 52];
+const decay = (t: number, at: number, d: number) => (t >= at && t < at + d ? 1 - (t - at) / d : 0);
+const Camera: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const t = useT();
+  let scale = 1, x = 0, y = 0, rot = 0;
+  for (const a of PUNCH) { const k = decay(t, a, 0.35); scale += 0.07 * k * k; }
+  for (const a of SHAKE) {
+    const k = decay(t, a + 0.25, 0.4);
+    if (k > 0) { x += Math.sin(t * 95) * 16 * k; y += Math.cos(t * 81) * 10 * k; rot += Math.sin(t * 70) * 0.6 * k; }
+  }
+  // slow push-in during each section
+  const i = SECTIONS.findIndex((s, j) => t >= s && t < SECTIONS[j + 1]);
+  if (i >= 0) scale += 0.025 * ((t - SECTIONS[i]) / (SECTIONS[i + 1] - SECTIONS[i]));
+  return <AbsoluteFill style={{ transform: `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${scale})` }}>{children}</AbsoluteFill>;
+};
+const Flashes: React.FC = () => {
+  const t = useT();
+  let white = 0, red = 0;
+  for (const a of PUNCH) white = Math.max(white, decay(t, a, 0.18) * 0.35);
+  for (const a of SHAKE) red = Math.max(red, decay(t, a + 0.25, 0.3) * 0.22);
+  return (
+    <>
+      <AbsoluteFill style={{ background: "white", opacity: white, mixBlendMode: "screen", pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: `radial-gradient(circle, transparent 35%, ${RED} 120%)`, opacity: red * 1.5, pointerEvents: "none" }} />
+    </>
+  );
+};
+const Vignette: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)", pointerEvents: "none" }} />
+);
+const Grain: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ opacity: 0.07, mixBlendMode: "overlay", pointerEvents: "none" }}>
+      <svg width="1080" height="1920">
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 12} stitchTiles="stitch" /></filter>
+        <rect width="100%" height="100%" filter="url(#grain)" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const Myths: React.FC = () => {
   const { fps } = useVideoConfig();
   const seq = (a: number, b: number) => ({ from: Math.round(a * fps), durationInFrames: Math.round((b - a) * fps) });
@@ -468,6 +514,7 @@ export const Myths: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: BG }}>
       <style>{fontCss}</style>
       <Background />
+      <Camera>
       <Sequence name="Hook" {...seq(0, 6.8)}><Hook /></Sequence>
       <SpeedLines color="#f2c14e" from={Math.round(4.88 * fps)} durationInFrames={24} name="Speed Lines hook" />
       <Sequence name="Myth 1 - Hair" {...seq(6.8, 15.48)}><M1 /></Sequence>
@@ -479,7 +526,11 @@ export const Myths: React.FC = () => {
       <SpeedLines color="#3ddc84" from={Math.round(47.52 * fps)} durationInFrames={20} name="Speed Lines logo" />
       <Header />
       <Watermark />
+      </Camera>
+      <Vignette />
+      <Flashes />
       <Captions />
+      <Grain />
       <Audio name="Voix Jawad" src={staticFile("voice.mp3")} />
     </AbsoluteFill>
   );

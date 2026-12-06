@@ -1,0 +1,58 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke="rgba(120,160,220,0.10)" stroke-width="2"/></pattern>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#13213f"/><stop offset="1" stop-color="#070d1c"/></radialGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3a6b"/><stop offset="1" stop-color="#0f1d3a"/></linearGradient>
+    <clipPath id="clip"><circle cx="540" cy="410" r="168"/></clipPath>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <rect width="1080" height="1080" fill="url(#grid)"/>
+  <circle cx="540" cy="540" r="505" fill="none" stroke="#ffc93c" stroke-width="5"/>
+  <path d="M485.1,205.2L506.8,200.6L512.6,149.4L567.4,149.4L573.2,200.6L594.9,205.2L594.9,205.2L616.0,212.1L646.6,170.7L694.0,198.0L673.4,245.2L689.9,260.1L689.9,260.1L704.8,276.6L752.0,256.0L779.3,303.4L737.9,334.0L744.8,355.1L744.8,355.1L749.4,376.8L800.6,382.6L800.6,437.4L749.4,443.2L744.8,464.9L744.8,464.9L737.9,486.0L779.3,516.6L752.0,564.0L704.8,543.4L689.9,559.9L689.9,559.9L673.4,574.8L694.0,622.0L646.6,649.3L616.0,607.9L594.9,614.8L594.9,614.8L573.2,619.4L567.4,670.6L512.6,670.6L506.8,619.4L485.1,614.8L485.1,614.8L464.0,607.9L433.4,649.3L386.0,622.0L406.6,574.8L390.1,559.9L390.1,559.9L375.2,543.4L328.0,564.0L300.7,516.6L342.1,486.0L335.2,464.9L335.2,464.9L330.6,443.2L279.4,437.4L279.4,382.6L330.6,376.8L335.2,355.1L335.2,355.1L342.1,334.0L300.7,303.4L328.0,256.0L375.2,276.6L390.1,260.1L390.1,260.1L406.6,245.2L386.0,198.0L433.4,170.7L464.0,212.1L485.1,205.2Z" fill="#ffc93c"/>
+  <circle cx="540" cy="410" r="186" fill="#0b1630"/>
+  <circle cx="540" cy="410" r="176" fill="none" stroke="#ffc93c" stroke-width="6"/>
+  <circle cx="540" cy="410" r="168" fill="url(#disc)"/>
+  <g clip-path="url(#clip)">
+    <!-- upward arrow -->
+    <path d="M410,400 L410,300" stroke="#ffc93c" stroke-width="11" stroke-linecap="round"/>
+    <path d="M389,322 L410,295 L431,322" fill="none" stroke="#ffc93c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(424,300) scale(1.2)">
+      <path d="M-40,220 L150,200 Q192,198 196,166 L206,72 Q214,30 196,14 Q174,-2 146,12 Q132,22 136,48 L146,94 Q150,104 148,112 C138,36 58,38 38,100 Q26,124 -40,134 Z"
+        fill="#eef4fb" stroke="#8fd3ff" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M140,30 Q168,26 200,36 M142,52 Q172,48 204,58" fill="none" stroke="#8fd3ff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M62,112 Q92,84 124,108" fill="none" stroke="#8fd3ff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M60,160 Q110,150 150,170" fill="none" stroke="#8fd3ff" stroke-width="5" stroke-linecap="round"/>
+      <!-- incision + sparks -->
+      <path d="M84,58 L104,64" stroke="#ffc93c" stroke-width="6" stroke-linecap="round"/>
+      <g stroke="#ffc93c" stroke-width="4" stroke-linecap="round"><path d="M96,44 L96,34"/><path d="M114,52 L122,44"/><path d="M78,48 L70,40"/></g>
+    </g>
+    <!-- brain surgeon -->
+    <g transform="translate(497,285) scale(0.68)">
+      <!-- brain head -->
+      <path d="M-46,10 C-60,-20 -40,-48 -12,-44 C0,-60 30,-56 38,-38 C62,-34 64,-2 50,12 C56,34 30,48 10,40 C-6,52 -36,46 -40,28 C-56,26 -56,14 -46,10 Z" fill="#ffb3c4" stroke="#0b1630" stroke-width="5"/>
+      <path d="M-20,-22 Q-8,-14 -18,-4 M14,-30 Q26,-20 16,-10 M-30,14 Q-18,8 -10,18 M24,18 Q34,8 42,18" fill="none" stroke="#e57f98" stroke-width="4" stroke-linecap="round"/>
+      <!-- surgeon cap -->
+      <path d="M-44,-26 Q-40,-66 2,-66 Q44,-66 46,-26 Z" fill="#8fd3ff" stroke="#0b1630" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="-44" y1="-26" x2="46" y2="-26" stroke="#0b1630" stroke-width="5"/>
+      <!-- eyes -->
+      <circle cx="-12" cy="-6" r="7" fill="white" stroke="#0b1630" stroke-width="3"/><circle cx="-10" cy="-5" r="3" fill="#0b1630"/>
+      <circle cx="16" cy="-6" r="7" fill="white" stroke="#0b1630" stroke-width="3"/><circle cx="18" cy="-5" r="3" fill="#0b1630"/>
+      <path d="M-22,-16 L-4,-12 M26,-16 L8,-12" stroke="#0b1630" stroke-width="4" stroke-linecap="round"/>
+      <!-- mask -->
+      <path d="M-20,6 Q2,2 26,6 L22,24 Q2,30 -16,24 Z" fill="white" stroke="#0b1630" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M-20,8 L-38,0 M26,8 L44,0" stroke="#0b1630" stroke-width="3"/>
+      <!-- arm with scalpel -->
+      <path d="M30,30 Q44,52 46,82" fill="none" stroke="#0b1630" stroke-width="12" stroke-linecap="round"/>
+      <path d="M30,30 Q44,52 46,82" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      <path d="M42,80 L52,108" stroke="#c9d6e8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M50,104 L56,118 L46,110 Z" fill="#ffc93c" stroke="#ffc93c" stroke-width="3" stroke-linejoin="round"/>
+      <!-- stethoscope -->
+      <path d="M-26,34 Q-30,58 -10,62 Q10,58 6,40" fill="none" stroke="#0b1630" stroke-width="4"/>
+      <circle cx="-10" cy="66" r="6" fill="#ffc93c" stroke="#0b1630" stroke-width="3"/>
+    </g>
+  </g>
+  <text x="540" y="790" text-anchor="middle" direction="rtl" font-family="Cairo" font-weight="900" font-size="112" fill="#ffc93c" style="filter: drop-shadow(0 6px 0 rgba(0,0,0,.45))">مشاريع عملاقة</text>
+  <rect x="430" y="850" width="220" height="7" rx="3.5" fill="#eef4fb"/>
+  <text x="540" y="915" text-anchor="middle" direction="rtl" font-family="Cairo" font-weight="700" font-size="44" fill="#eef4fb">رياضة ، تغذية ، صحة</text>
+</svg>

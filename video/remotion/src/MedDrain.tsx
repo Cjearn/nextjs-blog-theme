@@ -5,6 +5,10 @@ import { Paper } from "./Paper";
 import { ELITE, INK, RED, SANS, SERIF, s } from "./theme";
 import tracking from "../public/tracking.json";
 import volume from "../public/volume.json";
+import subs from "../public/subs.json";
+import keys from "../public/keys.json";
+const K: any = keys;
+const SUBJ: any[] = subs as any;
 const VOL: number[] = volume as any;
 const T: any[] = tracking as any;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -26,25 +30,20 @@ const SUBS: [number, number, string][] = [
   [49.3, 54.3, "So… would *you* walk to Africa?"],
 ];
 const Subtitles = () => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig();
-  const cur = SUBS.find(([a, b]) => f >= s(a) && f < s(b));
-  if (!cur) return null;
-  const [a, b, txt] = cur; const words = txt.split(" ");
-  let hl = false; const span = (s(b) - s(a)) * 0.7;
-  const out = interpolate(f, [s(b) - 5, s(b)], [1, 0], clamp);
+  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
+  const cur = SUBJ.find((l) => t >= l.start - 0.05 && t < l.end); if (!cur) return null;
+  const out = interpolate(t, [cur.end - 0.15, cur.end], [1, 0], clamp);
   return (
     <div style={{ position: "absolute", top: 95, left: 50, right: 50, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 12px", opacity: out }}>
-      {words.map((w, i) => {
-        const starts = w.startsWith("*"); const ends = w.endsWith("*"); if (starts) hl = true; const isHl = hl; if (ends) hl = false;
-        const at = s(a) + (i / words.length) * span;
+      {cur.words.map((x: any, i: number) => {
+        const at = s(x.t) - 2; const next = cur.words[i + 1]; const active = t >= x.t - 0.03 && (next ? t < next.t - 0.03 : t < x.e + 0.25);
         const p = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 220, mass: 0.5 } });
-        const nextAt = s(a) + ((i + 1) / words.length) * span; const active = f >= at && (f < nextAt || i === words.length - 1) && f < s(b) - 4;
-        if (f < at) return <span key={i} style={{ visibility: "hidden", fontFamily: SANS, fontWeight: 900, fontSize: 62, padding: "0 8px" }}>{w.replace(/\*/g, "")}</span>;
+        const base = { fontFamily: SANS, fontWeight: 900, fontSize: 62, padding: "0 8px", lineHeight: 1.12, display: "inline-block" } as React.CSSProperties;
+        if (f < at) return <span key={i} style={{ ...base, visibility: "hidden" }}>{x.w}</span>;
         return (
-          <span key={i} style={{ fontFamily: SANS, fontWeight: 900, fontSize: 62, lineHeight: 1.12, color: active ? "#111" : isHl ? "#ffd84d" : "#fff", display: "inline-block",
-            background: active ? "#ffd84d" : "transparent", borderRadius: 12, padding: "0 8px", boxShadow: active ? "0 6px 0 #000" : "none",
+          <span key={i} style={{ ...base, color: active ? "#111" : x.hl ? "#ffd84d" : "#fff", background: active ? "#ffd84d" : "transparent", borderRadius: 12, boxShadow: active ? "0 6px 0 #000" : "none",
             transform: `translateY(${interpolate(p, [0, 1], [26, 0])}px) scale(${interpolate(p, [0, 1], [0.7, 1]) * (active ? 1.08 : 1)}) rotate(${active ? -2 : 0}deg)`, opacity: Math.min(1, p * 1.5),
-            WebkitTextStroke: active ? "0px" : "10px #000", paintOrder: "stroke fill", textShadow: active ? "none" : "0 6px 16px rgba(0,0,0,0.6)" }}>{w.replace(/\*/g, "")}</span>
+            WebkitTextStroke: active ? "0px" : "10px #000", paintOrder: "stroke fill", textShadow: active ? "none" : "0 6px 16px rgba(0,0,0,0.6)" }}>{x.w}</span>
         );
       })}
     </div>
@@ -52,7 +51,7 @@ const Subtitles = () => {
 };
 
 // Etiquettes posees sur la 3D (positions calculees par la camera Python)
-const LBL: [string, number, number][] = [["SPAIN", 7.6, 12.9], ["MOROCCO", 7.9, 12.9], ["CALYPSO DEEP", 15.8, 22.0], ["SICILY", 23.6, 34], ["SALT FLATS", 26, 34], ["GIBRALTAR", 44, 48.8]];
+const LBL: [string, number, number][] = [["SPAIN", 8.2, 13.6], ["MOROCCO", 8.5, 13.6], ["CALYPSO DEEP", 16.5, 22.8], ["SICILY", 23.6, 34], ["SALT FLATS", 26, 34], ["GIBRALTAR", 44, 48.8]];
 const Labels = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const d = T[Math.min(f, 1625)];
   return (<>{LBL.map(([n, a, b]) => {
@@ -76,10 +75,10 @@ const Labels = () => {
 };
 // Chemin jaune + marcheur Espagne -> Maroc
 const Walker = () => {
-  const f = useCurrentFrame(); if (f < s(10.6) || f > s(12.95)) return null;
+  const f = useCurrentFrame(); if (f < s(K.touch) || f > s(13.7)) return null;
   const pts: [number, number][] = T[f].path.filter(Boolean); if (pts.length < 2) return null;
   const segs = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1])); const tot = segs.reduce((a, b) => a + b, 0);
-  const draw = interpolate(f, [s(10.6), s(11.3)], [0, 1], clamp); const walk = interpolate(f, [s(11.0), s(12.9)], [0, 1], clamp) * tot;
+  const draw = interpolate(f, [s(K.touch), s(K.touch + 0.6)], [0, 1], clamp); const walk = interpolate(f, [s(K.touch + 0.3), s(13.6)], [0, 1], clamp) * tot;
   let acc = 0, wx = pts[0][0], wy = pts[0][1];
   for (let i = 0; i < segs.length; i++) { if (acc + segs[i] >= walk) { const k = (walk - acc) / segs[i]; wx = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k; wy = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k; break; } acc += segs[i]; wx = pts[i + 1][0]; wy = pts[i + 1][1]; }
   const d = "M" + pts.map((p) => p.join(",")).join(" L");
@@ -119,7 +118,7 @@ const Ruler = () => {
     </div>
   );
 };
-const HEROES: [number, string, string][] = [[17.9, "−5 267 m", "CALYPSO DEEP"], [28.2, "80 °C", "AT THE BOTTOM"], [38.8, "6 000 000", "YEARS AGO"], [46.4, "< 2 YEARS", "TO REFILL"]];
+const HEROES: [number, string, string][] = [[K.calypso, "−5 267 m", "CALYPSO DEEP"], [K.eighty, "80 °C", "AT THE BOTTOM"], [K.six, "6 000 000", "YEARS AGO"], [K.under, "< 2 YEARS", "TO REFILL"]];
 const Hero = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const h = HEROES.find(([t]) => f >= s(t) && f < s(t) + 46); if (!h) return null;
@@ -152,7 +151,7 @@ const HAS_VOICE = getStaticFiles().some((x) => x.name === "voix.wav");
 export const MedDrain = () => {
   const f = useCurrentFrame();
   // tremblement quand le barrage cede
-  let bump = 0; for (const [a] of SUBS) { const q = f - s(a); if (q >= 0 && q < 20) bump += 0.035 * Math.exp(-q / 5); }
+  let bump = 0; for (const l of SUBJ) { const q = f - s(l.start); if (q >= 0 && q < 20) bump += 0.035 * Math.exp(-q / 5); }
   const push = interpolate(f, [0, 1626], [0, 0.04]);
   const k = f - s(43.25); const amp = k >= 0 ? 22 * Math.exp(-k / 18) : 0;
   const sx = amp * (random(`x${f}`) - 0.5) * 2, sy = amp * (random(`y${f}`) - 0.5) * 2;

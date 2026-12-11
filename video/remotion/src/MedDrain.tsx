@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, random } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, random } from "remotion";
 import { Sheet1, Sheet2, Sheet3, Sheet4, Sheet5, Sheet6, Sheet7 } from "./Sheets";
 import { Paper } from "./Paper";
 import { ELITE, INK, RED, SANS, s } from "./theme";
@@ -136,8 +136,8 @@ export const MedDrain = () => {
       <Sheet1 /><Sheet2 /><Sheet3 /><Sheet4 /><Sheet5 /><Sheet6 /><Sheet7 />
       <Subtitles />
       {/* grain film anime */}
-      <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: 0.22 }}>
-        <svg width="1080" height="1920"><filter id="fg"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={f % 12} /></filter><rect width="1080" height="1920" filter="url(#fg)" /></svg>
+      <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: 0.12 }}>
+        <Img src={staticFile(`grain_${f % 4}.png`)} style={{ width: 1080, height: 1920 }} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
       <AbsoluteFill style={{ background: "#000", opacity: Math.max(fadeIn, fadeOut) }} />

@@ -1,25 +1,15 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { INK, PAPER, RED, ELITE, SERIF } from "./theme";
 
 // Feuille de papier facon 1928 : grain, bords brunis, double cadre, ombre
 export const Paper: React.FC<{ w: number; h: number; seed?: number; children?: React.ReactNode; style?: React.CSSProperties }> = ({ w, h, seed = 1, children, style }) => (
   <div style={{ position: "relative", width: w, height: h, background: PAPER, boxShadow: "0 30px 60px rgba(0,0,0,0.55), 0 6px 14px rgba(0,0,0,0.35)", overflow: "hidden", ...style }}>
-    <svg width={w} height={h} style={{ position: "absolute", inset: 0, mixBlendMode: "multiply", opacity: 0.55 }}>
-      <filter id={`grain${seed}`}>
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={3} seed={seed} />
-        <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.2  0 0 0 0.55 0" />
-      </filter>
-      <filter id={`blot${seed}`}>
-        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={2} seed={seed + 7} />
-        <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.4  0 0 0 0 0.22  0 0 0 0.35 -0.05" />
-      </filter>
-      <rect width={w} height={h} filter={`url(#grain${seed})`} />
-      <rect width={w} height={h} filter={`url(#blot${seed})`} />
-    </svg>
-    <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 70px rgba(110,70,30,0.45)" }} />
+    <Img src={staticFile("paper_grain.png")} style={{ position: "absolute", inset: 0, width: w, height: h, objectFit: "cover", mixBlendMode: "multiply", opacity: 0.8, transform: `translate(${-(seed * 37) % 200}px, ${-(seed * 53) % 200}px) scale(1.5)` }} />
+    <div style={{ position: "absolute", inset: 0, boxShadow: `inset 0 0 ${h < 200 ? 18 : 70}px rgba(110,70,30,0.45)` }} />
+    {h < 200 ? <div style={{ position: "absolute", inset: 4, border: `2px solid ${INK}` }} /> : <>
     <div style={{ position: "absolute", inset: 18, border: `3px solid ${INK}` }} />
-    <div style={{ position: "absolute", inset: 28, border: `1px solid ${INK}` }} />
+    <div style={{ position: "absolute", inset: 28, border: `1px solid ${INK}` }} /></>}
     <div style={{ position: "absolute", inset: 0 }}>{children}</div>
   </div>
 );

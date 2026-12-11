@@ -6,12 +6,16 @@
     "render": "remotion render MedDrain out/we-drained-the-mediterranean-v3.mp4"
   },
   "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
     "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "^4.0.549",
     "@remotion/google-fonts": "4.0.549",
     "@remotion/paths": "4.0.549",
-    "remotion": "4.0.549",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "remotion": "4.0.549"
   },
   "devDependencies": {
     "@types/react": "19.1.0",

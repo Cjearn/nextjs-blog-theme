@@ -1,0 +1,11 @@
+import { loadFont as loadElite } from "@remotion/google-fonts/SpecialElite";
+import { loadFont as loadPlayfair } from "@remotion/google-fonts/PlayfairDisplay";
+import { loadFont as loadMont } from "@remotion/google-fonts/Montserrat";
+export const ELITE = loadElite().fontFamily;
+export const SERIF = loadPlayfair("normal", { weights: ["700", "900"] }).fontFamily;
+export const SANS = loadMont("normal", { weights: ["800", "900"] }).fontFamily;
+export const INK = "#3e2a1c";
+export const RED = "#b2221e";
+export const PAPER = "#e8dbbc";
+export const FPS = 30;
+export const s = (t: number) => Math.round(t * FPS);

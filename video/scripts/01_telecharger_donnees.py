@@ -7,6 +7,7 @@ def ty(lat):
     r=math.radians(lat); return int((1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*2**Z)
 X0,X1,Y0,Y1=tx(LON0),tx(LON1),ty(LAT1),ty(LAT0)
 D=os.path.dirname(os.path.abspath(__file__))
+for _d in ("data","tiles","sat","out"): os.makedirs(f"{D}/{_d}",exist_ok=True)
 def get(xy):
     x,y=xy; p=f"{D}/tiles/{Z}_{x}_{y}.png"
     if not os.path.exists(p):

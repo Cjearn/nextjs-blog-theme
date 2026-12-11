@@ -1,0 +1,6 @@
+data/
+tiles/
+sat/
+out/
+*.mp4
+run.log

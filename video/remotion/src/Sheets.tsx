@@ -9,16 +9,22 @@ export const SW = 960, SH = 800;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // Feuille qui remonte du bas (ressort), se pose, tremble aux tampons, puis redescend
-export const Sheet: React.FC<{ from: number; to: number; rot: number; hits?: number[]; seed: number; children: React.ReactNode }> = ({ from, to, rot, hits = [], seed, children }) => {
+type Mode = "rise" | "flip" | "left" | "right";
+export const Sheet: React.FC<{ from: number; to: number; rot: number; hits?: number[]; seed: number; mode?: Mode; children: React.ReactNode }> = ({ from, to, rot, hits = [], seed, mode = "rise", children }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
-  if (f < from || f > to + 25) return null;
-  const pin = spring({ frame: f - from, fps, config: { damping: 13, stiffness: 95, mass: 1 } });
-  const pout = f > to ? spring({ frame: f - to, fps, config: { damping: 20, stiffness: 120 } }) : 0;
-  const y = interpolate(pin, [0, 1], [1250, 0]) + interpolate(pout, [0, 1], [0, 1300]);
-  const r = interpolate(pin, [0, 1], [rot * 5, rot]) + pout * rot * -4;
+  if (f < from || f > to + 22) return null;
+  const pin = spring({ frame: f - from, fps, config: { damping: 13, stiffness: 105, mass: 0.9 } });
+  const pout = f > to ? spring({ frame: f - to, fps, config: { damping: 22, stiffness: 140 } }) : 0;
+  let x = 0, y = 0, r = rot, rx = 0;
+  if (mode === "rise") { y = interpolate(pin, [0, 1], [1250, 0]); r = interpolate(pin, [0, 1], [rot * 5, rot]); }
+  if (mode === "left" || mode === "right") { const sg = mode === "left" ? -1 : 1; x = interpolate(pin, [0, 1], [sg * 1300, 0]); r = interpolate(pin, [0, 1], [sg * 18, rot]); y = interpolate(pin, [0, 1], [120, 0]); }
+  if (mode === "flip") { rx = interpolate(pin, [0, 1], [-88, 0]); y = interpolate(pin, [0, 1], [180, 0]); }
+  // sortie : la feuille est jetee sur le cote
+  const side = seed % 2 ? 1 : -1;
+  x += interpolate(pout, [0, 1], [0, side * 1350]); y += interpolate(pout, [0, 1], [0, -220]); r += pout * side * 28;
   const im = impact(f, hits);
   return (
-    <div style={{ position: "absolute", left: (1080 - SW) / 2 + im.dx, top: 1920 - SH - 70 + y + im.dy, transform: `rotate(${r + im.r}deg)`, transformOrigin: "50% 100%" }}>
+    <div style={{ position: "absolute", left: (1080 - SW) / 2 + x + im.dx, top: 1920 - SH - 70 + y + im.dy, transform: `perspective(1400px) rotateX(${rx}deg) rotate(${r + im.r}deg)`, transformOrigin: "50% 100%" }}>
       <Paper w={SW} h={SH} seed={seed}>{children}</Paper>
     </div>
   );
@@ -73,7 +79,7 @@ export const Sheet2 = () => {
   // eau : remplit tout sous le niveau, la roche la recouvre
   const draw = interpolate(f, [s(7.6), s(8.6)], [0, 1], clamp);
   return (
-    <Sheet from={s(7.2)} to={s(12.9)} rot={1.5} hits={[s(10.7)]} seed={22}>
+    <Sheet mode="right" from={s(7.2)} to={s(12.9)} rot={1.5} hits={[s(10.7)]} seed={22}>
       <Title text="STRAIT OF GIBRALTAR" sub="CROSS-SECTION · NORTH → SOUTH" at={s(7.6)} />
       <svg width={960} height={800} style={{ position: "absolute", inset: 0 }}>
         <defs>
@@ -119,7 +125,7 @@ export const Sheet3 = () => {
     );
   };
   return (
-    <Sheet from={s(13.2)} to={s(21.9)} rot={-1.2} hits={[s(18)]} seed={33}>
+    <Sheet mode="flip" from={s(13.2)} to={s(21.9)} rot={-1.2} hits={[s(18)]} seed={33}>
       <Title text="THE DEEPEST POINT" sub="CALYPSO DEEP · IONIAN SEA · 36.6°N 21.1°E" at={s(13.6)} />
       <div style={{ position: "absolute", left: 110, right: 110, top, borderTop: `3px solid ${INK}` }} />
       <div style={{ position: "absolute", left: 112, top: top - 30, fontFamily: ELITE, fontSize: 20, color: INK }}>SEA LEVEL TODAY</div>
@@ -137,7 +143,7 @@ export const Sheet4 = () => {
   const t0 = 215, t1 = 610; const Ty = (v: number) => t1 - (v / 90) * (t1 - t0 - 20);
   const glow = 0.5 + 0.5 * Math.sin(f / 4);
   return (
-    <Sheet from={s(22.3)} to={s(34.5)} rot={1.8} hits={[s(30.5)]} seed={44}>
+    <Sheet mode="left" from={s(22.3)} to={s(34.5)} rot={1.8} hits={[s(30.5)]} seed={44}>
       <Title text="FORECAST: THE BOTTOM" sub="5 KM BELOW TODAY'S SEA LEVEL" at={s(22.7)} />
       <svg width={960} height={800} style={{ position: "absolute", inset: 0 }}>
         <rect x={174} y={t0} width={52} height={t1 - t0} rx={26} fill="#f5eedc" stroke={INK} strokeWidth={4} />
@@ -166,7 +172,7 @@ export const Sheet5 = () => {
   let y = 205;
   const br = interpolate(f, [s(38.4), s(39)], [0, 1], clamp);
   return (
-    <Sheet from={s(34.8)} to={s(43.0)} rot={-1.5} hits={[s(35.2)]} seed={55}>
+    <Sheet mode="flip" from={s(34.8)} to={s(43.0)} rot={-1.5} hits={[s(35.2)]} seed={55}>
       <Typed at={s(35.6)} text="5.96 MILLION YEARS AGO · MESSINIAN SALINITY CRISIS" cps={60} style={{ position: "absolute", top: 140, width: "100%", textAlign: "center", fontSize: 23 }} />
       {layers.map(([name, col, h], i) => {
         const k = spring({ frame: f - s(36) - i * 9, fps, config: { damping: 15, stiffness: 110 } });
@@ -224,7 +230,7 @@ export const Sheet7 = () => {
   const w = (at: number) => spring({ frame: f - at, fps, config: { damping: 9, stiffness: 180, mass: 0.7 } });
   const a = w(s(49.8)), b = w(s(50.3));
   return (
-    <Sheet from={s(49.2)} to={9999} rot={-0.8} hits={[s(49.8), s(50.3)]} seed={77}>
+    <Sheet mode="flip" from={s(49.2)} to={9999} rot={-0.8} hits={[s(49.8), s(50.3)]} seed={77}>
       <Typed at={s(49.4)} text="ONE LAST QUESTION" style={{ position: "absolute", top: 100, width: "100%", textAlign: "center", fontSize: 34 }} />
       {f >= s(49.8) && <div style={{ position: "absolute", top: 210, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 200, color: INK, transform: `scale(${interpolate(a, [0, 1], [2.2, 1])})`, opacity: Math.min(1, a * 2) }}>WOULD</div>}
       {f >= s(50.3) && <div style={{ position: "absolute", top: 420, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 200, color: INK, transform: `scale(${interpolate(b, [0, 1], [2.2, 1])})`, opacity: Math.min(1, b * 2) }}>YOU?</div>}

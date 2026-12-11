@@ -1,9 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, random } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, random, getStaticFiles } from "remotion";
 import { Sheet1, Sheet2, Sheet3, Sheet4, Sheet5, Sheet6, Sheet7 } from "./Sheets";
 import { Paper } from "./Paper";
-import { ELITE, INK, RED, SANS, s } from "./theme";
+import { ELITE, INK, RED, SANS, SERIF, s } from "./theme";
 import tracking from "../public/tracking.json";
+import volume from "../public/volume.json";
+const VOL: number[] = volume as any;
 const T: any[] = tracking as any;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -31,16 +33,18 @@ const Subtitles = () => {
   let hl = false; const span = (s(b) - s(a)) * 0.7;
   const out = interpolate(f, [s(b) - 5, s(b)], [1, 0], clamp);
   return (
-    <div style={{ position: "absolute", top: 95, left: 50, right: 50, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 16px", opacity: out }}>
+    <div style={{ position: "absolute", top: 95, left: 50, right: 50, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 12px", opacity: out }}>
       {words.map((w, i) => {
         const starts = w.startsWith("*"); const ends = w.endsWith("*"); if (starts) hl = true; const isHl = hl; if (ends) hl = false;
         const at = s(a) + (i / words.length) * span;
         const p = spring({ frame: f - at, fps, config: { damping: 12, stiffness: 220, mass: 0.5 } });
-        if (f < at) return <span key={i} style={{ visibility: "hidden", fontFamily: SANS, fontWeight: 900, fontSize: 62 }}>{w.replace(/\*/g, "")}</span>;
+        const nextAt = s(a) + ((i + 1) / words.length) * span; const active = f >= at && (f < nextAt || i === words.length - 1) && f < s(b) - 4;
+        if (f < at) return <span key={i} style={{ visibility: "hidden", fontFamily: SANS, fontWeight: 900, fontSize: 62, padding: "0 8px" }}>{w.replace(/\*/g, "")}</span>;
         return (
-          <span key={i} style={{ fontFamily: SANS, fontWeight: 900, fontSize: 62, lineHeight: 1.12, color: isHl ? "#ffd84d" : "#fff", display: "inline-block",
-            transform: `translateY(${interpolate(p, [0, 1], [26, 0])}px) scale(${interpolate(p, [0, 1], [0.7, 1])})`, opacity: Math.min(1, p * 1.5),
-            WebkitTextStroke: "10px #000", paintOrder: "stroke fill", textShadow: "0 6px 16px rgba(0,0,0,0.6)" }}>{w.replace(/\*/g, "")}</span>
+          <span key={i} style={{ fontFamily: SANS, fontWeight: 900, fontSize: 62, lineHeight: 1.12, color: active ? "#111" : isHl ? "#ffd84d" : "#fff", display: "inline-block",
+            background: active ? "#ffd84d" : "transparent", borderRadius: 12, padding: "0 8px", boxShadow: active ? "0 6px 0 #000" : "none",
+            transform: `translateY(${interpolate(p, [0, 1], [26, 0])}px) scale(${interpolate(p, [0, 1], [0.7, 1]) * (active ? 1.08 : 1)}) rotate(${active ? -2 : 0}deg)`, opacity: Math.min(1, p * 1.5),
+            WebkitTextStroke: active ? "0px" : "10px #000", paintOrder: "stroke fill", textShadow: active ? "none" : "0 6px 16px rgba(0,0,0,0.6)" }}>{w.replace(/\*/g, "")}</span>
         );
       })}
     </div>
@@ -115,9 +119,41 @@ const Ruler = () => {
     </div>
   );
 };
+const HEROES: [number, string, string][] = [[17.9, "−5 267 m", "CALYPSO DEEP"], [28.2, "80 °C", "AT THE BOTTOM"], [38.8, "6 000 000", "YEARS AGO"], [46.4, "< 2 YEARS", "TO REFILL"]];
+const Hero = () => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig();
+  const h = HEROES.find(([t]) => f >= s(t) && f < s(t) + 46); if (!h) return null;
+  const [t, big, sub] = h; const k = f - s(t);
+  const p = spring({ frame: k, fps, config: { damping: 10, stiffness: 170, mass: 0.7 } });
+  const out = interpolate(k, [36, 46], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", paddingBottom: 520, opacity: 1 - out }}>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 34%, rgba(0,0,0,0.55), transparent 60%)", opacity: Math.min(1, k / 6) }} />
+      <div style={{ transform: `scale(${interpolate(p, [0, 1], [3, 1]) * (1 + out * 0.15)})`, filter: `blur(${interpolate(p, [0, 0.6], [14, 0], clamp)}px)`, textAlign: "center" }}>
+        <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: big.length > 7 ? 150 : 190, color: "#f4e7c8", WebkitTextStroke: "8px #1b1512", paintOrder: "stroke fill", textShadow: "0 14px 40px rgba(0,0,0,0.7)", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{big}</div>
+        <div style={{ fontFamily: ELITE, fontSize: 48, color: "#ffd84d", letterSpacing: 6, marginTop: -6, textShadow: "0 4px 10px #000", opacity: interpolate(k, [6, 12], [0, 1], clamp) }}>{sub}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+const Gauge = () => {
+  const f = useCurrentFrame(); const a = interpolate(f, [s(7.4), s(8.2), s(49), s(49.6)], [0, 1, 1, 0], clamp); if (a <= 0) return null;
+  const v = VOL[Math.min(f, 1625)];
+  return (
+    <div style={{ position: "absolute", left: 40, top: 262, opacity: a, transform: `translateX(${(1 - a) * -200}px)` }}>
+      <div style={{ fontFamily: ELITE, fontSize: 32, color: "#f4e7c8", textShadow: "0 2px 8px #000, 0 0 3px #000", marginBottom: 8 }}>WATER LEFT · <span style={{ fontVariantNumeric: "tabular-nums", color: v < 10 ? "#ff9a7a" : "#ffd84d" }}>{v.toFixed(v < 10 ? 1 : 0)} %</span></div>
+      <div style={{ width: 470, height: 28, background: "rgba(20,15,12,0.8)", border: "3px solid #f4e7c8", borderRadius: 4, overflow: "hidden" }}>
+        <div style={{ width: `${v}%`, height: "100%", background: "linear-gradient(90deg,#1e6f9a,#47a6c9)", backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0 8px, transparent 8px 16px)", backgroundColor: "#2b88b3" }} />
+      </div>
+    </div>
+  );
+};
+const HAS_VOICE = getStaticFiles().some((x) => x.name === "voix.wav");
 export const MedDrain = () => {
   const f = useCurrentFrame();
   // tremblement quand le barrage cede
+  let bump = 0; for (const [a] of SUBS) { const q = f - s(a); if (q >= 0 && q < 20) bump += 0.035 * Math.exp(-q / 5); }
+  const push = interpolate(f, [0, 1626], [0, 0.04]);
   const k = f - s(43.25); const amp = k >= 0 ? 22 * Math.exp(-k / 18) : 0;
   const sx = amp * (random(`x${f}`) - 0.5) * 2, sy = amp * (random(`y${f}`) - 0.5) * 2;
   const flash = interpolate(k, [0, 2, 10], [0, 0.75, 0], clamp);
@@ -125,15 +161,16 @@ export const MedDrain = () => {
   const fadeIn = interpolate(f, [0, 10], [1, 0], clamp); const fadeOut = interpolate(f, [s(53.3), s(54.2)], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ transform: `translate(${sx}px,${sy}px) scale(${1 + amp * 0.002 + 0.03})` }}>
+      <AbsoluteFill style={{ transform: `translate(${sx}px,${sy}px) scale(${1 + amp * 0.002 + 0.03 + bump + push})` }}>
         <OffthreadVideo src={staticFile("fond.mp4")} muted />
       </AbsoluteFill>
       {/* ondulation de chaleur */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 35%, rgba(255,140,40,0.0), rgba(255,90,20,0.35))", opacity: heat * (0.85 + 0.15 * Math.sin(f / 5)), mixBlendMode: "overlay" }} />
       {/* vignette */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)" }} />
-      <Labels /><Walker /><Ruler />
+      <Labels /><Walker /><Ruler /><Gauge />
       <Sheet1 /><Sheet2 /><Sheet3 /><Sheet4 /><Sheet5 /><Sheet6 /><Sheet7 />
+      <Hero />
       <Subtitles />
       {/* grain film anime */}
       <AbsoluteFill style={{ mixBlendMode: "overlay", opacity: 0.12 }}>
@@ -141,7 +178,8 @@ export const MedDrain = () => {
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
       <AbsoluteFill style={{ background: "#000", opacity: Math.max(fadeIn, fadeOut) }} />
-      <Audio src={staticFile("sfx.wav")} />
+      {HAS_VOICE && <Audio src={staticFile("voix.wav")} />}
+      <Audio src={staticFile("sfx.wav")} volume={HAS_VOICE ? 0.4 : 1} />
     </AbsoluteFill>
   );
 };

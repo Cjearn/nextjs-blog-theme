@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <body>
+    <template id="scene-template">
+    <!-- SCÈNE 5 — Problèmes et risques (29 → 35 s) : badges factuels, vert = résolu, orange = en cours,
+         rouge = attention. Les épingles reliées aux badges sont posées dans la maquette 3D. -->
+    <div id="issues-root" class="scene" data-composition-id="issues" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <style>
+        .issue { display: flex; align-items: center; gap: 22px; padding: 20px 28px 20px 34px; overflow: hidden; }
+        .issue .side { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; }
+        .issue .badge { width: 60px; height: 60px; border-radius: 60px; display: grid; place-items: center; flex: none; }
+        .issue .txt { flex: 1; min-width: 0; }
+        .issue .label { font-size: 30px; font-weight: 650; line-height: 1.2; }
+        .issue .desc { font-size: 24px; color: var(--grey); margin-top: 6px; line-height: 1.3; }
+        .issue-none { display: flex; align-items: center; gap: 24px; padding: 30px 34px; border-color: rgba(68,196,134,.55) !important; }
+        .issue-none .badge { width: 64px; height: 64px; border-radius: 64px; background: rgba(68,196,134,.15); display: grid; place-items: center; }
+        .issue-none .t { font-size: 34px; font-weight: 650; }
+        .issues-more { position: absolute; font-size: 24px; color: var(--grey); }
+      </style>
+      <template id="tpl-issue">
+        <div class="card issue">
+          <div class="side"></div>
+          <div class="badge"></div>
+          <div class="txt"><div class="label clamp-1"><span class="l"></span> <span class="s"></span></div><div class="desc clamp-2"></div></div>
+        </div>
+      </template>
+      <script>
+        (function () {
+          var HF = window.HF, P = HF.P, L = HF.L, E = HF.E;
+          var S = HF.scene('issues').start, D = 6;
+          var root = document.getElementById('issues-root');
+          var tl = gsap.timeline({ paused: true });
+          var WORD = { resolved: 'résolu', 'in-progress': 'en cours', attention: 'attention' };
+          var ICON = { resolved: 'check', 'in-progress': 'clock', attention: 'alert' };
+          HF.scrim(root, tl, 0.2, D, 'right');
+          HF.header(root, tl, L.issues.header, 'Problèmes et risques', 'Points de vigilance', 0.1, D - 0.4);
+          if (!P.issues.length) {
+            var none = HF.place(HF.el('div', 'card issue-none', root), { x: L.issues.list.x, y: L.issues.list.y, w: L.issues.list.w });
+            var b = HF.el('div', 'badge', none); b.appendChild(HF.icon('check', 38, '#44C486'));
+            HF.el('div', 't', none, 'Aucun blocage critique signalé');
+            HF.fadeUp(tl, none, 0.7); HF.fadeOut(tl, none, D - 0.4);
+          }
+          var sched = E.issueSchedule(P);
+          P.issues.slice(0, E.MAX_VISIBLE_ISSUES).forEach(function (iss, i) {
+            var c = HF.statusColor[iss.level];
+            var n = HF.fromTemplate(root, 'tpl-issue');
+            root.appendChild(n);
+            HF.place(n, { x: L.issues.list.x, y: L.issues.list.y + i * L.issues.rowH, w: L.issues.list.w, h: L.issues.rowH - 20 });
+            n.querySelector('.side').style.background = c;
+            var badge = n.querySelector('.badge'); badge.style.background = c + '24';
+            badge.appendChild(HF.icon(ICON[iss.level], 34, c));
+            n.querySelector('.l').textContent = iss.label;
+            var s = n.querySelector('.s'); s.textContent = '— ' + WORD[iss.level]; s.style.color = c; s.style.fontWeight = 600;
+            var d = n.querySelector('.desc'); if (iss.description) d.textContent = iss.description; else d.remove();
+            HF.fadeUp(tl, n, sched[i].enter - S, 0.55, 24);
+            HF.fadeOut(tl, n, D - 0.4);
+          });
+          var hidden = P.issues.length - E.MAX_VISIBLE_ISSUES;
+          if (hidden > 0) {
+            var more = HF.place(HF.el('div', 'issues-more', root, '+ ' + hidden + ' autre' + (hidden > 1 ? 's' : '') + ' point' + (hidden > 1 ? 's' : '') + ' dans le rapport écrit'), { x: L.issues.list.x, y: L.issues.list.y + E.MAX_VISIBLE_ISSUES * L.issues.rowH });
+            HF.fadeUp(tl, more, 2.8); HF.fadeOut(tl, more, D - 0.4);
+          }
+          window.__timelines = window.__timelines || {};
+          window.__timelines['issues'] = tl;
+        })();
+      </script>
+    </div>
+    </template>
+  </body>
+</html>

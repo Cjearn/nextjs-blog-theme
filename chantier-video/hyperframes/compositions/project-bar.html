@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <body>
+    <template id="scene-template">
+    <!-- Bandeau discret (5 → 41.4 s) : projet · semaine + avancement dans le rapport (5 segments). -->
+    <div id="bar-root" class="scene" data-composition-id="project-bar" data-start="0" data-duration="36.4" data-width="1920" data-height="1080">
+      <style>
+        #topbar { position: absolute; top: 44px; right: 64px; display: flex; align-items: center; gap: 22px; }
+        #topbar .label { font-size: 24px; font-weight: 600; max-width: 560px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        #topbar .segs { display: flex; gap: 6px; }
+        #topbar .seg { width: 38px; height: 5px; border-radius: 5px; background: rgba(158,172,193,.25); overflow: hidden; }
+        #topbar .seg i { display: block; height: 100%; width: 100%; background: var(--safety); transform-origin: 0 50%; }
+      </style>
+      <div id="topbar"><div class="label"></div><div class="segs"></div></div>
+      <script>
+        (function () {
+          var HF = window.HF, P = HF.P, E = HF.E;
+          var S = 5;
+          var bar = document.getElementById('topbar');
+          bar.querySelector('.label').textContent = [P.projectName, P.week].filter(Boolean).join('  ·  ');
+          var tl = gsap.timeline({ paused: true });
+          E.SCENES.slice(1, 6).forEach(function (s) {
+            var fill = HF.el('i', '', HF.el('div', 'seg', bar.querySelector('.segs')));
+            tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: s.duration, ease: 'none' }, s.start - S);
+          });
+          tl.fromTo(bar, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.2);
+          tl.to(bar, { opacity: 0, duration: 0.5 }, 35.7);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['project-bar'] = tl;
+        })();
+      </script>
+    </div>
+    </template>
+  </body>
+</html>

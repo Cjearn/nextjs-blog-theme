@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rapports vidéo d’avancement de chantier</title>
+<style>
+  :root { --night:#0B1730; --construction:#1F4E79; --concrete:#D8D4CC; --safety:#F28C28; --progress:#44C486; --alert:#E85D5D; --paper:#F5F1E8; --grey:#9EACC1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; background: var(--night); color: var(--paper); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .eyebrow { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--safety); }
+  h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -.03em; font-weight: 800; margin: 16px 0 22px; }
+  h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -.02em; margin: 10px 0 18px; }
+  h3 { font-size: 19px; margin-bottom: 8px; }
+  p.lead { font-size: 19px; color: #C9D3E2; max-width: 620px; }
+  section { padding: 84px 0; border-top: 1px solid rgba(245,241,232,.08); }
+  header.hero { padding: 72px 0 64px; background: radial-gradient(ellipse at 80% 10%, rgba(31,78,121,.55), transparent 60%); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .shot { border-radius: 14px; overflow: hidden; border: 1px solid rgba(245,241,232,.14); box-shadow: 0 30px 70px rgba(3,8,20,.55); display: block; width: 100%; }
+  .cta { display: inline-flex; gap: 10px; align-items: center; margin-top: 30px; padding: 15px 24px; background: var(--safety); color: var(--night); font-weight: 700; border-radius: 10px; text-decoration: none; }
+  .cta.ghost { background: transparent; color: var(--paper); border: 1px solid rgba(245,241,232,.3); margin-left: 10px; }
+  .kpis { display: flex; gap: 34px; margin-top: 34px; flex-wrap: wrap; }
+  .kpis b { display: block; font-size: 30px; letter-spacing: -.02em; }
+  .kpis span { font-size: 14px; color: var(--grey); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: linear-gradient(160deg, rgba(20,38,72,.9), rgba(11,23,48,.9)); border: 1px solid rgba(245,241,232,.12); border-radius: 16px; padding: 26px; }
+  .card p { color: #C2CCDB; font-size: 15.5px; }
+  .dot { width: 10px; height: 10px; border-radius: 10px; display: inline-block; margin-right: 8px; }
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .steps .card::before { counter-increment: s; content: counter(s, decimal-leading-zero); display: block; font-weight: 800; color: var(--safety); font-size: 14px; letter-spacing: .12em; margin-bottom: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  ul.check { list-style: none; }
+  ul.check li { padding-left: 30px; position: relative; margin: 10px 0; color: #D5DDEA; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 9px; border-left: 2.5px solid var(--progress); border-bottom: 2.5px solid var(--progress); transform: rotate(-45deg); }
+  .offers .card { display: flex; flex-direction: column; }
+  .offers .card.featured { border-color: var(--safety); box-shadow: 0 0 0 1px rgba(242,140,40,.4); }
+  .offers .tag { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); }
+  .offers .price { font-size: 22px; font-weight: 800; margin: 12px 0 4px; }
+  .offers ul.check li { font-size: 15px; }
+  .vertical { display: flex; gap: 32px; align-items: center; }
+  .vertical img { width: 220px; border-radius: 18px; border: 1px solid rgba(245,241,232,.14); }
+  footer { padding: 44px 0 60px; color: var(--grey); font-size: 14px; border-top: 1px solid rgba(245,241,232,.08); }
+  @media (max-width: 880px) {
+    .hero-grid, .two, .grid3, .steps { grid-template-columns: 1fr; }
+    .vertical { flex-direction: column; align-items: flex-start; }
+    .cta.ghost { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Pour entreprises de construction, promoteurs, architectes et BET</div>
+        <h1>Votre rapport de chantier hebdomadaire, en vidéo de 45 secondes.</h1>
+        <p class="lead">Chaque semaine, vos données d’avancement deviennent une vidéo 3D claire et premium. Vos clients et investisseurs voient en moins d’une minute où en est le projet, ce qui a été fait, ce qui arrive et quand le bâtiment sera livré.</p>
+        <a class="cta" href="#contact">Demander une démonstration</a><a class="cta ghost" href="#fonctionnement">Comment ça marche</a>
+        <div class="kpis">
+          <div><b>45 s</b><span>pour tout comprendre</span></div>
+          <div><b>16:9 + 9:16</b><span>e-mail, réunion, réseaux</span></div>
+          <div><b>1 fichier</b><span>de données par semaine</span></div>
+        </div>
+      </div>
+      <img class="shot" src="img/vue-globale.jpg" alt="Vue globale du chantier en 3D isométrique avec progression de 68 %" />
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Le problème</div>
+      <h2>Les rapports PDF ne sont pas lus. Les photos seules ne racontent rien.</h2>
+      <div class="grid3" style="margin-top:28px">
+        <div class="card"><h3>Des clients inquiets</h3><p>Sans visibilité, chaque retard devient un appel. Un point d’étape clair, régulier et visuel rassure avant même qu’une question soit posée.</p></div>
+        <div class="card"><h3>Des investisseurs pressés</h3><p>Ils veulent trois informations : l’avancement, les risques et la date de livraison. Pas vingt pages de tableau.</p></div>
+        <div class="card"><h3>Des équipes déjà chargées</h3><p>Le conducteur de travaux n’a pas le temps de monter une vidéo. Il renseigne quelques champs, le reste est automatique.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <div class="eyebrow">Ce que contient chaque vidéo</div>
+        <h2>Sept scènes, toujours dans le même ordre.</h2>
+        <ul class="check">
+          <li>Vue aérienne animée du chantier, nom du projet et semaine</li>
+          <li>Progression globale, jours écoulés, date de livraison estimée</li>
+          <li>Travaux réalisés : chaque zone du bâtiment s’allume (structure, façade, plomberie, électricité, cloisons, finitions)</li>
+          <li>Photos du chantier intégrées avec date, zone et légende</li>
+          <li>Points de vigilance, codés <span class="dot" style="background:var(--progress)"></span>résolu <span class="dot" style="background:var(--safety)"></span>en cours <span class="dot" style="background:var(--alert)"></span>attention</li>
+          <li>Prochaines étapes sur une timeline</li>
+          <li>Conclusion à votre marque : logo, prochaine mise à jour</li>
+        </ul>
+      </div>
+      <img class="shot" src="img/travaux.jpg" alt="Scène des travaux réalisés avec zones du bâtiment en surbrillance" />
+    </div>
+  </section>
+
+  <section id="fonctionnement">
+    <div class="wrap">
+      <div class="eyebrow">Fonctionnement</div>
+      <h2>De vos données à la vidéo, sans montage.</h2>
+      <div class="steps" style="margin-top:28px">
+        <div class="card"><h3>Vous renseignez</h3><p>Un fichier simple : avancement, travaux de la semaine, photos, problèmes, prochaines étapes.</p></div>
+        <div class="card"><h3>Le générateur assemble</h3><p>La maquette 3D, les compteurs, les badges et la timeline se construisent à partir de vos données uniquement.</p></div>
+        <div class="card"><h3>Nous vérifions</h3><p>Relecture des textes, des dates et des pourcentages avant envoi. Aucune donnée n’est inventée.</p></div>
+        <div class="card"><h3>Vous diffusez</h3><p>MP4 16:9 pour l’e-mail et les réunions, 9:16 pour le mobile, sous-titres SRT inclus.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <img class="shot" src="img/etapes.jpg" alt="Timeline des prochaines étapes devant la maquette du bâtiment" />
+      <div>
+        <div class="eyebrow">Pensé pour la confiance</div>
+        <h2>Factuel, sobre, à votre image.</h2>
+        <ul class="check">
+          <li>Ton professionnel : les problèmes sont présentés sans dramatisation</li>
+          <li>Vos couleurs, votre police et votre logo</li>
+          <li>Plusieurs bâtiments ou lots dans une même vidéo</li>
+          <li>États neutres propres quand une donnée manque, aucune valeur inventée</li>
+          <li>Musique, sons et voix off en option, avec vos fichiers</li>
+          <li>Rendu identique à chaque génération, archivable semaine après semaine</li>
+        </ul>
+        <div class="vertical" style="margin-top:28px">
+          <img src="img/vertical.jpg" alt="Version verticale 9:16" />
+          <p style="color:#C2CCDB">Une version <b>verticale 9:16</b> est produite à partir des mêmes données, pour WhatsApp, LinkedIn et les écrans mobiles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offers">
+    <div class="wrap">
+      <div class="eyebrow">Offres</div>
+      <h2>Un format adapté à chaque chantier.</h2>
+      <div class="grid3" style="margin-top:28px">
+        <div class="card">
+          <div class="tag">Essentiel</div>
+          <div class="price">Vidéo ponctuelle</div>
+          <p>Pour un jalon : fin de gros œuvre, réunion investisseurs, lancement commercial.</p>
+          <ul class="check"><li>1 vidéo 16:9</li><li>Personnalisation à votre marque</li><li>Sous-titres SRT</li></ul>
+        </div>
+        <div class="card featured">
+          <div class="tag">Suivi hebdomadaire</div>
+          <div class="price">Abonnement par chantier</div>
+          <p>Le rapport vidéo de la semaine, livré à date fixe pendant toute la durée des travaux.</p>
+          <ul class="check"><li>1 vidéo par semaine, 16:9 et 9:16</li><li>Mise en place du modèle de données</li><li>Relecture avant envoi</li><li>Historique archivé</li></ul>
+        </div>
+        <div class="card">
+          <div class="tag">Portefeuille</div>
+          <div class="price">Multi-chantiers</div>
+          <p>Pour les promoteurs et les majors : tous vos projets, générés en série depuis vos outils.</p>
+          <ul class="check"><li>Génération par lots</li><li>Charte graphique groupe</li><li>Intégration à vos exports (tableur, ERP)</li></ul>
+        </div>
+      </div>
+      <p style="color:var(--grey);margin-top:18px;font-size:14px">Tarifs sur devis, selon le nombre de chantiers et la fréquence.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap" style="text-align:center">
+      <div class="eyebrow">Démonstration</div>
+      <h2>Voyez votre propre chantier en vidéo.</h2>
+      <p class="lead" style="margin:0 auto">Envoyez-nous le dernier point d’avancement d’un de vos projets. Nous vous retournons sa vidéo de démonstration.</p>
+      <a class="cta" href="mailto:contact@votre-domaine.fr">contact@votre-domaine.fr</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Les visuels de cette page sont issus de la démonstration avec des données fictives (« Résidence Atlas »). Remplacez l’adresse de contact par la vôtre.</div>
+  </footer>
+</body>
+</html>

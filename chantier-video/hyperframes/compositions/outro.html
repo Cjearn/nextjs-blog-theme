@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+  <body>
+    <template id="scene-template">
+    <!-- SCÈNE 7 — Conclusion (41 → 45 s) : zoom arrière (maquette), zones terminées en vert, en cours en orange ;
+         prochaine mise à jour, puis carton final avec logo et ligne lumineuse. -->
+    <div id="outro-root" class="scene" data-composition-id="outro" data-start="0" data-duration="4" data-width="1920" data-height="1080">
+      <style>
+        #outro-next { position: absolute; left: 0; right: 0; top: 120px; text-align: center; text-shadow: 0 4px 30px rgba(11,23,48,.9); }
+        #outro-next .value { font-size: 64px; font-weight: 700; margin-top: 10px; }
+        #outro-legend { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; justify-content: center; gap: 44px; font-size: 28px; }
+        #outro-legend span { display: flex; align-items: center; gap: 12px; }
+        #outro-legend i { width: 18px; height: 18px; border-radius: 4px; display: inline-block; }
+        #outro-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        #outro-veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(11,23,48,.55), rgba(11,23,48,.92)); }
+        #outro-logo { position: relative; margin-bottom: 36px; height: 110px; max-width: 560px; object-fit: contain; }
+        #outro-inner { position: relative; width: 1400px; }
+        #outro-name { font-size: 88px; font-weight: 800; letter-spacing: -.03em; }
+        #outro-sub { font-size: 34px; color: var(--grey); margin-top: 12px; }
+        #outro-line { position: relative; height: 3px; margin: 38px auto 0; width: 760px; background: rgba(158,172,193,.15); overflow: hidden; border-radius: 3px; }
+        #outro-line i { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, var(--safety), #ffe3b0, transparent); box-shadow: 0 0 24px var(--safety); }
+        #outro-foot { font-size: 26px; color: var(--grey); margin-top: 26px; }
+      </style>
+      <div id="outro-next">
+        <div class="eyebrow">Prochaine mise à jour</div>
+        <div class="mask"><div class="value" data-bind="nextUpdate"></div></div>
+      </div>
+      <div id="outro-legend">
+        <span><i style="background: var(--progress)"></i>Terminé cette semaine</span>
+        <span><i style="background: var(--safety)"></i>En cours</span>
+      </div>
+      <div id="outro-card">
+        <div id="outro-veil"></div>
+        <img id="outro-logo" alt="Logo" />
+        <div id="outro-inner">
+          <div class="mask"><div id="outro-name" class="clamp-2" data-bind="projectName">Projet sans nom</div></div>
+          <div id="outro-sub">Rapport d’avancement hebdomadaire</div>
+          <div id="outro-line"><i></i></div>
+          <div id="outro-foot"></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var HF = window.HF, P = HF.P;
+          var S = HF.scene('outro').start; // 41
+          var root = document.getElementById('outro-root');
+          HF.bind(root);
+          var tl = gsap.timeline({ paused: true });
+          var endCard = 42.6 - S;
+          var next = document.getElementById('outro-next');
+          if (!P.nextUpdate) next.style.display = 'none';
+          HF.fadeUp(tl, next.querySelector('.eyebrow'), 0.3, 0.6, 18);
+          HF.mask(tl, next.querySelector('.value'), 0.5, 0.7);
+          tl.to(next, { opacity: 0, duration: 0.4 }, endCard - 0.3);
+          var legend = document.getElementById('outro-legend');
+          tl.fromTo(legend, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6);
+          tl.to(legend, { opacity: 0, duration: 0.4 }, endCard - 0.3);
+
+          var card = document.getElementById('outro-card');
+          tl.fromTo(card, { opacity: 0 }, { opacity: 1, duration: 0.6 }, endCard - 0.2);
+          var logo = document.getElementById('outro-logo');
+          if (P.brand.logo) {
+            logo.src = P.brand.logo;
+            tl.fromTo(logo, { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }, endCard + 0.1);
+          } else logo.remove();
+          HF.mask(tl, document.getElementById('outro-name'), endCard + 0.25, 0.8);
+          HF.fadeUp(tl, '#outro-sub', endCard + 0.6, 0.6, 12);
+          tl.fromTo('#outro-line i', { xPercent: -100 }, { xPercent: 334, duration: 1.1, ease: 'power2.inOut' }, endCard + 0.6);
+          var foot = document.getElementById('outro-foot');
+          foot.textContent = [P.clientName, P.week, P.reportDate].filter(Boolean).join('  ·  ');
+          HF.fadeUp(tl, foot, endCard + 0.9, 0.6, 10);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['outro'] = tl;
+        })();
+      </script>
+    </div>
+    </template>
+  </body>
+</html>

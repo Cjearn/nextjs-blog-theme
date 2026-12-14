@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <body>
+    <template id="scene-template">
+    <!-- SCÈNE 1 — Introduction (0 → 5 s) : titre typographique sobre sur la vue aérienne. -->
+    <div id="intro-root" class="scene" data-composition-id="intro" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <style>
+        #intro-block { position: absolute; left: 128px; top: 300px; width: 760px; }
+        #intro-block .eyebrow { font-size: 26px; }
+        #intro-rule { height: 3px; width: 140px; background: var(--safety); margin: 18px 0 22px; border-radius: 2px; transform-origin: 0 50%; }
+        #intro-name { font-size: 108px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+        #intro-meta { font-size: 40px; font-weight: 500; margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+        #intro-meta .sep { color: var(--safety); }
+        #intro-location { font-size: 30px; color: var(--grey); margin-top: 10px; }
+        #intro-client { font-size: 26px; color: var(--grey); margin-top: 26px; }
+        #intro-client b { color: var(--paper); font-weight: 500; }
+      </style>
+      <div id="intro-block">
+        <div id="intro-eyebrow" class="eyebrow accent">Rapport d’avancement</div>
+        <div id="intro-rule"></div>
+        <div class="mask"><div id="intro-name" class="clamp-2" data-bind="projectName">Projet sans nom</div></div>
+        <div class="mask"><div id="intro-meta"></div></div>
+        <div id="intro-location" data-bind="location" data-hide-empty></div>
+        <div id="intro-client">Maître d’ouvrage : <b data-bind="clientName"></b></div>
+      </div>
+      <script>
+        (function () {
+          var HF = window.HF, P = HF.P;
+          var root = document.getElementById('intro-root');
+          HF.bind(root);
+          if (!P.clientName) document.getElementById('intro-client').style.display = 'none';
+          var name = P.projectName || '';
+          var nameEl = document.getElementById('intro-name');
+          nameEl.style.fontSize = (name.length <= 16 ? 108 : name.length <= 24 ? 91 : 76) + 'px';
+          var meta = document.getElementById('intro-meta');
+          [P.week, P.reportDate].filter(Boolean).forEach(function (m, i) {
+            if (i > 0) HF.el('span', 'sep', meta, '·');
+            HF.el('span', '', meta, m).style.cssText = i === 0 ? 'font-weight:700' : 'color:var(--grey)';
+          });
+          var tl = gsap.timeline({ paused: true });
+          HF.fadeUp(tl, '#intro-eyebrow', 0.45, 0.6, 12);
+          tl.fromTo('#intro-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power3.out' }, 0.5);
+          HF.mask(tl, nameEl, 1.1, 0.9);
+          HF.mask(tl, meta, 1.75, 0.7);
+          HF.fadeUp(tl, '#intro-location', 2.1, 0.6, 10);
+          HF.fadeUp(tl, '#intro-client', 2.4, 0.6, 10);
+          tl.to('#intro-block', { opacity: 0, duration: 0.5, ease: 'power1.in' }, 4.45);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['intro'] = tl;
+        })();
+      </script>
+    </div>
+    </template>
+  </body>
+</html>

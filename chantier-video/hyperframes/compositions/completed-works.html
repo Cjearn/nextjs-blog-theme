@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <body>
+    <template id="scene-template">
+    <!-- SCÈNE 3 — Travaux réalisés (12 → 22 s) : 3 éléments maximum à l'écran, par pages.
+         Chaque ligne : icône, texte, barre, validation ; la zone du bâtiment s'allume en même temps. -->
+    <div id="works-root" class="scene" data-composition-id="completed-works" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+      <style>
+        .work-row { display: flex; align-items: center; gap: 26px; padding: 22px 30px; }
+        .work-row .ico { width: 76px; height: 76px; border-radius: 16px; background: rgba(31,78,121,.55); display: grid; place-items: center; flex: none; }
+        .work-row .ico.focus { background: rgba(242,140,40,.17); }
+        .work-row .txt { flex: 1; min-width: 0; }
+        .work-row .label { font-size: 31px; font-weight: 650; line-height: 1.18; }
+        .work-row .meta { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+        .work-row .cat { font-size: 24px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); white-space: nowrap; }
+        .work-row .prog { flex: 1; display: flex; align-items: center; gap: 12px; }
+        .work-row .prog .bar { flex: 1; height: 8px; }
+        .work-row .pct { font-size: 24px; width: 76px; text-align: right; }
+        .work-row .status { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 128px; flex: none; }
+        .work-row .status span.word { font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+        .work-row .dot { width: 54px; height: 54px; display: grid; place-items: center; }
+        .work-row .dot i { width: 20px; height: 20px; border-radius: 20px; display: block; }
+        .work-empty { padding: 36px; font-size: 34px; color: var(--grey); }
+      </style>
+      <template id="tpl-work">
+        <div class="card work-row">
+          <div class="ico"></div>
+          <div class="txt">
+            <div class="label clamp-2"></div>
+            <div class="meta"><span class="cat"></span><div class="prog"><div class="bar"><i></i></div><span class="pct num"></span></div></div>
+          </div>
+          <div class="status"><span class="word"></span></div>
+        </div>
+      </template>
+      <script>
+        (function () {
+          var HF = window.HF, P = HF.P, L = HF.L, E = HF.E;
+          var S = HF.scene('completed-works').start, D = 10;
+          var root = document.getElementById('works-root');
+          var tl = gsap.timeline({ paused: true });
+          var accent = P.brand.accentColor;
+          HF.scrim(root, tl, 0.2, D, 'right');
+          HF.header(root, tl, L.works.header, P.week ? 'Travaux réalisés · ' + P.week : 'Travaux réalisés', 'Cette semaine sur le chantier', 0.1, D - 0.4);
+          var sched = E.workSchedule(P);
+          if (!P.completedWorks.length) {
+            var empty = HF.place(HF.el('div', 'card work-empty', root, 'Aucun travail renseigné pour cette période'), { x: L.works.list.x, y: L.works.list.y, w: L.works.list.w });
+            HF.fadeUp(tl, empty, 0.8); HF.fadeOut(tl, empty, D - 0.4);
+          }
+          P.completedWorks.forEach(function (w, i) {
+            var sl = sched[i];
+            var row = i % E.MAX_VISIBLE_WORKS;
+            var done = w.status === 'completed';
+            var color = done ? '#44C486' : '#F28C28';
+            var n = HF.fromTemplate(root, 'tpl-work');
+            root.appendChild(n);
+            HF.place(n, { x: L.works.list.x, y: L.works.list.y + row * L.works.rowH, w: L.works.list.w, h: L.works.rowH - 22 });
+            var ico = n.querySelector('.ico');
+            var iconIdle = HF.icon(w.category || 'work', 40, '#F5F1E8');
+            var iconFocus = HF.icon(w.category || 'work', 40, accent);
+            iconFocus.style.position = 'absolute';
+            ico.style.position = 'relative';
+            ico.appendChild(iconIdle); ico.appendChild(iconFocus);
+            n.querySelector('.label').textContent = w.label;
+            n.querySelector('.cat').textContent = w.category ? HF.categoryLabel[w.category] : 'Chantier';
+            if (w.progress === null) n.querySelector('.prog').style.display = 'none';
+            else {
+              n.querySelector('.pct').textContent = Math.round(w.progress) + ' %';
+              var fill = n.querySelector('.bar > i');
+              fill.style.background = color;
+              HF.bar(tl, fill, w.progress, sl.focus - S, 1.1);
+            }
+            var st = n.querySelector('.status');
+            var word = st.querySelector('.word');
+            word.textContent = done ? 'Terminé' : w.status === 'planned' ? 'Prévu' : 'En cours';
+            word.style.color = color;
+            if (done) st.insertBefore(HF.check(tl, st, sl.focus - S + 0.2, 54, color), word);
+            else {
+              var dot = HF.el('div', 'dot'); var di = HF.el('i', '', dot); di.style.background = color;
+              st.insertBefore(dot, word);
+              tl.fromTo(di, { boxShadow: '0 0 0 6px ' + color + '33' }, { boxShadow: '0 0 0 11px ' + color + '22', duration: 0.5, ease: 'sine.inOut', repeat: Math.max(1, Math.floor((sl.exit - sl.focus) / 0.5) - 1), yoyo: true }, sl.focus - S);
+            }
+            // apparition, mise en évidence (synchronisée avec la zone du bâtiment), sortie
+            HF.fadeUp(tl, n, sl.enter - S, 0.55, 30);
+            tl.fromTo(iconFocus, { opacity: 0 }, { opacity: 1, duration: 0.35 }, sl.focus - S);
+            tl.fromTo(n, { x: 0, borderColor: 'rgba(245,241,232,0.13)' }, { x: -14, borderColor: accent, duration: 0.35, ease: 'power2.out' }, sl.focus - S);
+            tl.to(n, { x: 0, borderColor: 'rgba(245,241,232,0.13)', duration: 0.4 }, sl.focusEnd - S);
+            tl.to(iconFocus, { opacity: 0, duration: 0.4 }, sl.focusEnd - S);
+            HF.fadeOut(tl, n, sl.exit - S - 0.4, 0.4);
+          });
+          window.__timelines = window.__timelines || {};
+          window.__timelines['completed-works'] = tl;
+        })();
+      </script>
+    </div>
+    </template>
+  </body>
+</html>

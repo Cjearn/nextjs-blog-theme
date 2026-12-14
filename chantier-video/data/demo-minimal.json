@@ -1,0 +1,8 @@
+{
+  "projectName": "Villa Les Oliviers",
+  "week": "Semaine 3",
+  "overallProgress": 12,
+  "completedWorks": [
+    { "label": "Fondations coulées", "category": "structure", "status": "completed", "progress": 100 }
+  ]
+}

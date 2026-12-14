@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <body>
+    <template id="scene-template">
+    <!-- SCÈNE 2 — Vue globale (5 → 12 s, temps local 0 → 7 s) : trois indicateurs autour du bâtiment.
+         L'anneau de progression au sol et les lignes de rappel sont dessinés par la maquette 3D. -->
+    <div id="ov-root" class="scene" data-composition-id="project-overview" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <style>
+        #ov-root .card { padding: 30px 34px; }
+        #ov-progress .big { display: flex; align-items: baseline; gap: 18px; margin-top: 26px; }
+        #ov-progress .value { font-size: 150px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+        #ov-progress .unit { font-size: 68px; font-weight: 600; margin-left: -8px; }
+        #ov-progress .word { font-size: 40px; font-weight: 600; color: var(--progress); }
+        #ov-progress .bar { margin-top: 30px; height: 12px; }
+        #ov-progress .bar > i { background: linear-gradient(90deg, #44c486cc, #44c486); box-shadow: 0 0 18px #44c48666; }
+        .ov-head { display: flex; align-items: center; gap: 14px; }
+        #ov-days .row { display: flex; align-items: baseline; gap: 14px; margin-top: 18px; }
+        #ov-days .value { font-size: 84px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+        #ov-days .unit { font-size: 30px; color: var(--grey); }
+        #ov-delivery .value { margin-top: 22px; font-size: 50px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+        .neutral { color: var(--grey) !important; }
+      </style>
+      <div id="ov-progress" class="card">
+        <div class="eyebrow">Progression globale</div>
+        <div class="big"><span class="value num">0</span><span class="unit">%</span><span class="word">terminé</span></div>
+        <div class="bar"><i></i></div>
+      </div>
+      <div id="ov-days" class="card">
+        <div class="ov-head"><span class="slot-icon"></span><div class="eyebrow">Jours écoulés</div></div>
+        <div class="row"><span class="value num">0</span><span class="unit">jours</span></div>
+      </div>
+      <div id="ov-delivery" class="card">
+        <div class="ov-head"><span class="slot-icon"></span><div class="eyebrow">Livraison estimée</div></div>
+        <div class="value clamp-2" data-bind="estimatedDelivery">Non renseignée</div>
+      </div>
+      <script>
+        (function () {
+          var HF = window.HF, P = HF.P, L = HF.L, E = HF.E;
+          var S = HF.scene('project-overview').start; // temps absolu → local
+          var T = E.OVERVIEW_TIMES;
+          var root = document.getElementById('ov-root');
+          HF.bind(root);
+          var cP = HF.place(document.getElementById('ov-progress'), L.overview.progress);
+          var cD = HF.place(document.getElementById('ov-days'), L.overview.days);
+          var cL = HF.place(document.getElementById('ov-delivery'), L.overview.delivery);
+          cD.querySelector('.slot-icon').appendChild(HF.icon('clock', 30, '#9EACC1'));
+          cL.querySelector('.slot-icon').appendChild(HF.icon('flag', 30, P.brand.accentColor));
+          var tl = gsap.timeline({ paused: true });
+
+          [[cP, T.progress], [cD, T.days], [cL, T.delivery]].forEach(function (c) {
+            HF.fadeUp(tl, c[0], c[1] - S, 0.6, 28);
+            HF.fadeOut(tl, c[0], 7 - 0.45, 0.45);
+          });
+          // progression globale
+          var pv = cP.querySelector('.value');
+          if (P.overallProgress === null) {
+            pv.textContent = '—'; pv.classList.add('neutral');
+            cP.querySelector('.unit').style.display = 'none';
+            var w = cP.querySelector('.word'); w.textContent = 'Non renseignée'; w.classList.add('neutral');
+          } else {
+            HF.counter(tl, pv, P.overallProgress, T.progress - S, 2.6, P.overallProgress % 1 ? 1 : 0);
+            HF.bar(tl, cP.querySelector('.bar > i'), P.overallProgress, T.progress - S, 2.6);
+          }
+          // jours écoulés
+          var dv = cD.querySelector('.value');
+          if (P.daysElapsed === null) {
+            dv.textContent = '—'; dv.classList.add('neutral');
+            cD.querySelector('.unit').textContent = 'Non renseigné';
+          } else {
+            HF.counter(tl, dv, P.daysElapsed, T.days - S, 1.8, 0);
+          }
+          if (!P.estimatedDelivery) cL.querySelector('.value').classList.add('neutral');
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines['project-overview'] = tl;
+        })();
+      </script>
+    </div>
+    </template>
+  </body>
+</html>

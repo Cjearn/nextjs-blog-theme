@@ -1,0 +1,5 @@
+node_modules/
+out/stills/
+out/check/
+out/sheet*.jpg
+out/crop.jpg

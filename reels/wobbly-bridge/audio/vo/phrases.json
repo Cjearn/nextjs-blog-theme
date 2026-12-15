@@ -1,0 +1,117 @@
+[
+ {
+  "text": "London spent eighteen million pounds on a bridge.",
+  "s": 0.08,
+  "e": 2.113
+ },
+ {
+  "text": "It lasted two days.",
+  "s": 2.233,
+  "e": 3.484
+ },
+ {
+  "text": "And what broke it... was people walking.",
+  "s": 3.834,
+  "e": 5.35
+ },
+ {
+  "text": "June two thousand: the first new bridge over the Thames in London since Tower Bridge.",
+  "s": 5.8,
+  "e": 9.398
+ },
+ {
+  "text": "Ninety thousand people crossed it on day one.",
+  "s": 9.598,
+  "e": 11.553
+ },
+ {
+  "text": "Then it started to wobble.",
+  "s": 11.853,
+  "e": 13.091
+ },
+ {
+  "text": "Seven centimetres, side to side.",
+  "s": 13.291,
+  "e": 14.902
+ },
+ {
+  "text": "Here's why.",
+  "s": 15.352,
+  "e": 16.038
+ },
+ {
+  "text": "When you walk, your body sways a tiny bit, left and right.",
+  "s": 16.188,
+  "e": 18.688
+ },
+ {
+  "text": "The bridge swayed with them.",
+  "s": 18.988,
+  "e": 20.144
+ },
+ {
+  "text": "So people did what you'd do on a rocking boat:",
+  "s": 20.294,
+  "e": 22.119
+ },
+ {
+  "text": "they spread their feet... and without noticing, started stepping in time with the bridge.",
+  "s": 22.219,
+  "e": 25.523
+ },
+ {
+  "text": "Thousands of feet, pushing sideways, together.",
+  "s": 25.923,
+  "e": 27.809
+ },
+ {
+  "text": "More wobble, more people in step.",
+  "s": 28.009,
+  "e": 29.279
+ },
+ {
+  "text": "More people in step, more wobble.",
+  "s": 29.379,
+  "e": 30.688
+ },
+ {
+  "text": "Engineers call it pedestrian lock-in.",
+  "s": 31.088,
+  "e": 32.712
+ },
+ {
+  "text": "Londoners called it the Wobbly Bridge.",
+  "s": 32.862,
+  "e": 34.469
+ },
+ {
+  "text": "The fix: dozens of giant shock absorbers, five million pounds, and two years closed.",
+  "s": 34.969,
+  "e": 38.795
+ },
+ {
+  "text": "Then two thousand volunteers marched across to test it.",
+  "s": 39.045,
+  "e": 41.437
+ },
+ {
+  "text": "It held.",
+  "s": 41.587,
+  "e": 42.229
+ },
+ {
+  "text": "Funny thing: soldiers have been told to break step on bridges since eighteen thirty-one.",
+  "s": 42.729,
+  "e": 46.161
+ },
+ {
+  "text": "This time, nobody was marching.",
+  "s": 46.411,
+  "e": 47.993
+ },
+ {
+  "text": "The bridge marched them.",
+  "s": 48.293,
+  "e": 49.562
+ }
+]

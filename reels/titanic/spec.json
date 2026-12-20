@@ -1,0 +1,312 @@
+{
+ "captions": true,
+ "scenes": [
+  {
+   "duration": 2.3,
+   "vo": "On le disait insubmersible.",
+   "background": {
+    "image": "assets/hull/steamship_titanic_1.jpg"
+   },
+   "title": {
+    "text": "TITANIC",
+    "y": 0.2,
+    "size": 0.24
+   },
+   "tags": [
+    {
+     "text": "1912",
+     "x": 0.72,
+     "y": 0.35,
+     "rotate": 3
+    }
+   ],
+   "camera": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.16,
+     0,
+     -0.02
+    ]
+   }
+  },
+  {
+   "duration": 2.4,
+   "vo": "Le plus grand paquebot jamais construit.",
+   "background": {
+    "color": "#EDE3CF"
+   },
+   "layers": [
+    {
+     "image": "assets/hull/steamship_titanic_2.jpg",
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.86,
+     "rotate": -3
+    }
+   ],
+   "title": {
+    "text": "269 mètres",
+    "y": 0.17,
+    "size": 0.15
+   },
+   "tags": [
+    {
+     "text": "Départ : 10 avril 1912",
+     "x": 0.6,
+     "y": 0.68,
+     "rotate": -2
+    }
+   ],
+   "camera": {
+    "from": [
+     1.08,
+     -0.03,
+     0
+    ],
+    "to": [
+     1.08,
+     0.03,
+     0
+    ]
+   }
+  },
+  {
+   "duration": 2.6,
+   "vo": "À bord : plus de 2 200 personnes.",
+   "background": {
+    "image": "assets/hull/steamship_titanic_3.jpg"
+   },
+   "title": {
+    "text": "2 200",
+    "y": 0.3,
+    "size": 0.26
+   },
+   "tags": [
+    {
+     "text": "passagers et équipage",
+     "x": 0.5,
+     "y": 0.45
+    }
+   ],
+   "camera": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.14,
+     0.02,
+     0
+    ]
+   }
+  },
+  {
+   "duration": 3.2,
+   "vo": "14 avril 1912, 23 h 40… un iceberg.",
+   "background": {
+    "color": "#1E2A33"
+   },
+   "title": {
+    "text": "ICEBERG",
+    "y": 0.2,
+    "size": 0.22,
+    "color": "#F3E7CC"
+   },
+   "tags": [
+    {
+     "text": "23 h 40",
+     "x": 0.3,
+     "y": 0.35,
+     "rotate": -4
+    }
+   ],
+   "camera": {
+    "from": [
+     1.0,
+     0,
+     0
+    ],
+    "to": [
+     1.2,
+     0,
+     0.01
+    ]
+   },
+   "layers": [
+    {
+     "image": "assets/ice/iceberg_2.jpg",
+     "x": 0.5,
+     "y": 0.52,
+     "w": 0.9,
+     "rotate": -2,
+     "style": "duotone"
+    }
+   ]
+  },
+  {
+   "duration": 2.6,
+   "vo": "En 2 h 40, le géant coule.",
+   "background": {
+    "color": "#2A2118"
+   },
+   "layers": [
+    {
+     "image": "assets/hull/steamship_titanic_1.jpg",
+     "x": 0.5,
+     "y": 0.55,
+     "w": 0.92,
+     "rotate": 12,
+     "anim": "drop"
+    }
+   ],
+   "title": {
+    "text": "2 h 40",
+    "y": 0.18,
+    "size": 0.2
+   },
+   "camera": {
+    "from": [
+     1.1,
+     0,
+     0
+    ],
+    "to": [
+     1.0,
+     0,
+     0.03
+    ]
+   }
+  },
+  {
+   "duration": 2.8,
+   "vo": "Des canots… pour à peine la moitié des passagers.",
+   "background": {
+    "image": "assets/ice/iceberg_4.jpg",
+    "dim": 0.35,
+    "blur": 2
+   },
+   "layers": [
+    {
+     "image": "assets/carp/carpathia_survivors_3.jpg",
+     "x": 0.5,
+     "y": 0.47,
+     "w": 0.88,
+     "rotate": 2
+    }
+   ],
+   "title": {
+    "text": "La moitié",
+    "y": 0.15,
+    "size": 0.15
+   },
+   "tags": [
+    {
+     "text": "1 178 places",
+     "x": 0.68,
+     "y": 0.68,
+     "rotate": 3
+    }
+   ]
+  },
+  {
+   "duration": 2.6,
+   "vo": "Plus de 1 500 personnes disparaissent.",
+   "background": {
+    "image": "assets/carp/carpathia_survivors_1.jpg",
+    "dim": 0.35
+   },
+   "title": {
+    "text": "+1 500",
+    "y": 0.3,
+    "size": 0.26
+   },
+   "tags": [
+    {
+     "text": "victimes",
+     "x": 0.5,
+     "y": 0.45
+    }
+   ],
+   "camera": {
+    "from": [
+     1.18,
+     0,
+     0
+    ],
+    "to": [
+     1.02,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "duration": 2.8,
+   "vo": "Le Carpathia recueille environ 700 survivants.",
+   "background": {
+    "color": "#EDE3CF"
+   },
+   "layers": [
+    {
+     "image": "assets/boat/titanic_lifeboats_carpathia_1.jpg",
+     "x": 0.5,
+     "y": 0.34,
+     "w": 0.88,
+     "rotate": -2
+    },
+    {
+     "image": "assets/carp/carpathia_survivors_2.jpg",
+     "x": 0.6,
+     "y": 0.6,
+     "w": 0.6,
+     "rotate": 5,
+     "frame": "polaroid",
+     "depth": 1.0
+    }
+   ],
+   "title": {
+    "text": "Carpathia",
+    "style": "serif",
+    "y": 0.1,
+    "size": 0.12,
+    "max_width": 0.9
+   },
+   "tags": [
+    {
+     "text": "≈ 700 survivants",
+     "x": 0.3,
+     "y": 0.52,
+     "rotate": -3
+    }
+   ]
+  },
+  {
+   "duration": 2.6,
+   "vo": "Abonne-toi pour la prochaine histoire.",
+   "background": {
+    "color": "#EDE3CF"
+   },
+   "layers": [
+    {
+     "image": "assets/ship/titanic_ship_1912_3.jpg",
+     "x": 0.5,
+     "y": 0.52,
+     "w": 0.74,
+     "rotate": -3,
+     "frame": "polaroid"
+    }
+   ],
+   "title": {
+    "text": "Abonne-toi",
+    "style": "stamp",
+    "y": 0.16,
+    "size": 0.11
+   }
+  }
+ ]
+}

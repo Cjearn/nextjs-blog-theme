@@ -1,0 +1,35 @@
+[
+ {
+  "file": "steamship_titanic_1.jpg",
+  "provider": "loc",
+  "title": "TITANIC, to be launched",
+  "author": "",
+  "license": "No known restrictions on reproduction.",
+  "credit_required": false,
+  "source": "https://www.loc.gov/item/2001704329/",
+  "date": "1911-01-01",
+  "description": "1 photographic print."
+ },
+ {
+  "file": "steamship_titanic_2.jpg",
+  "provider": "loc",
+  "title": "Great promenade deck of the Titanic",
+  "author": "Underwood & Underwood.",
+  "license": "No known restrictions on publication. For information see \"Underwood & Underwood,\" https://www.loc.gov/rr/print/res/468_unde.html",
+  "credit_required": false,
+  "source": "https://www.loc.gov/item/96503958/",
+  "date": "1912-01-01",
+  "description": "1 photographic print."
+ },
+ {
+  "file": "steamship_titanic_3.jpg",
+  "provider": "loc",
+  "title": "The veranda cafe and palm court of the Titanic",
+  "author": "",
+  "license": "No known restrictions on publication. (No information on creator or on reproduction rights found with the image, 1996; marked for publication in 1912, although notation on verso says \"Not pub.\")",
+  "credit_required": false,
+  "source": "https://www.loc.gov/item/96503948/",
+  "date": "1912-01-01",
+  "description": "1 photographic print."
+ }
+]

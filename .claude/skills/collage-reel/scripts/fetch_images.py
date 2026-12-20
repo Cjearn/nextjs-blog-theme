@@ -177,7 +177,7 @@ def main():
     ap.add_argument("-o", "--out", default="assets")
     ap.add_argument("--source", choices=["auto", "loc", "commons"], default="auto",
                     help="auto = Library of Congress first, then Wikimedia Commons")
-    ap.add_argument("--width", type=int, default=1600)
+    ap.add_argument("--width", type=int, default=2400)
     ap.add_argument("--min-side", type=int, default=700)
     ap.add_argument("--allow-by", action="store_true", help="Commons: also keep CC BY / BY-SA (credit required)")
     a = ap.parse_args()

@@ -1,0 +1,161 @@
+---
+name: collage-reel
+description: Crée une vidéo verticale (Reel, TikTok, Short) en animation collage éditoriale "façon Vox" à partir d'un texte ou d'un sujet. Photos d'archive libres de droits en papier déchiré ou détourées en sticker, textures papier et trame, caméra 2.5D en parallaxe, gros titres qui rebondissent, étiquettes rouges, transitions zoom + whoosh, voix off scène par scène, musique, sous-titres, master −14 LUFS, 1080×1920. Utiliser pour "fais-moi une vidéo comme ça" (collage, archives, Vox, histoire, explainer animé), "anime mon texte avec des images d'archive", "vidéo collage pour mon compte", "explainer historique en Reel".
+---
+
+# Collage Reel : animation collage éditoriale verticale
+
+Le format : 10 à 40 s en 9:16, une scène toutes les 2 à 3 s. Chaque scène est
+une composition de papiers superposés (fond d'archive, photos déchirées,
+personnage détouré, gros titre, étiquette), et la caméra pousse lentement dedans
+avec une parallaxe. Une voix off rapide (environ 150 mots/min) porte le récit.
+Les scènes s'enchaînent par un zoom traversant avec un whoosh, jamais par une
+coupe sèche.
+
+Le moteur de rendu est `scripts/render.py` (Python, Pillow, numpy et ffmpeg). Il
+transforme une spec JSON en MP4. Ton travail : écrire le script, trouver les
+images, faire la voix, composer la spec, vérifier, livrer.
+
+## 0. Prérequis (une fois)
+
+```bash
+python3 -c "import PIL, numpy" || pip install pillow numpy
+which ffmpeg ffprobe
+bash <skill>/scripts/fetch_fonts.sh   # Anton, Bebas, Abril Fatface… (sinon polices de secours)
+```
+
+Travaille dans un dossier projet dédié, par exemple `reel-<sujet>/`, avec
+`assets/`, `vo/` et `spec.json`.
+
+## 1. Brief (une seule question si nécessaire)
+
+Il te faut : le **sujet ou le texte**, la **langue**, la **durée visée** (15 s par
+défaut) et le **CTA de fin** (« lien en bio », « abonne-toi », « la suite
+demain »…). Si l'utilisateur a donné un texte, garde ses mots. S'il a dit
+« débrouille-toi », choisis toi-même et avance.
+
+## 2. Script : 1 phrase = 1 scène
+
+Compte environ 2,5 mots par seconde. Une scène dure 1,8 à 3 s, soit 5 à 8 mots.
+
+Pour un format **promo ou outil** (celui du Reel d'origine), 4 temps sur 12 à 16 s :
+1. **Hook (0–3 s)** : une affirmation choc avec la preuve à l'écran. « X a fait toute cette animation. »
+2. **Mécanisme (3–7 s)** : 3 verbes en rafale. « Tu donnes ton texte, il trouve les images, construit chaque scène et l'anime. »
+3. **Bénéfice (7–10 s)** : « Tu obtiens ça pour ton propre contenu. »
+4. **CTA (10–14 s)** : « Le lien est dans mon profil. »
+
+Pour un format **histoire ou explainer** (20 à 40 s) : un hook avec un fait
+surprenant ou une question, puis 4 à 10 scènes « et puis / mais / alors », une
+chute et un CTA.
+
+Écris le script sous forme de tableau : n° de scène, phrase de VO, ce qu'on voit
+(fond, éléments, titre, étiquette), et la requête d'image en anglais.
+
+## 3. Images
+
+Les sources, par ordre de préférence :
+1. **Les fichiers de l'utilisateur.**
+2. **Wikimedia Commons, domaine public ou CC0** :
+   `python3 <skill>/scripts/fetch_images.py "Titanic 1912" -n 4 -o assets/s1`
+   Fais tes requêtes en anglais, avec une époque ou une date. Le script écrit
+   `credits.json`. `--allow-by` accepte aussi les CC BY, à créditer alors dans la
+   légende du post.
+3. **Génération d'image** (ElevenLabs `creative_generate_image`, vidIQ
+   `vidiq_image_generate`, Flora…) avec un prompt du type *"vintage archival
+   black and white photograph, 1920s, film grain, [sujet]"*. Ne génère jamais
+   une fausse photo d'une personne réelle ou d'un événement réel présentée comme
+   authentique.
+
+**Regarde chaque image** avec Read avant de l'utiliser. Écarte celles qui ont un
+filigrane, du texte parasite, une basse résolution ou un mauvais sujet.
+
+**Détourage** (pour le personnage ou l'objet « sticker », en PNG transparent) :
+Adobe `image_remove_background`, ElevenLabs `creative_edit_image`, ou en local
+`pip install rembg && rembg i in.jpg out.png`. Le moteur détecte la transparence
+et ajoute tout seul le contour papier et l'ombre. Sans détourage, utilise
+`"frame": "torn"`.
+
+## 4. Voix off, scène par scène
+
+Fais **un fichier audio par scène** : chaque scène s'allonge alors toute seule à
+la durée de sa phrase, et l'animation est calée sur la voix.
+- ElevenLabs : `creative_generate_speech`, une phrase par appel, avec une voix
+  prise dans `creative_list_voices` (voix native de la langue, ton
+  « confident, fast »).
+- ou vidIQ : `vidiq_voiceover_generate` avec `scriptLines`, qui renvoie un
+  `audioUrl` par ligne. Annonce le prix et attends un oui.
+
+Télécharge les fichiers dans `vo/s01.mp3`, etc., puis mets
+`"vo_file": "vo/s01.mp3"` dans chaque scène. Sans voix, mets une `duration` par
+scène (2 à 3 s).
+
+La musique est optionnelle : `"music": "music.mp3"`. Elle passe en boucle, baisse
+automatiquement sous la voix et s'éteint en fondu à la fin (vidIQ
+`vidiq_generate_music`, ElevenLabs, ou un fichier de l'utilisateur). Les SFX
+(whoosh aux transitions, « pop » papier à chaque apparition) sont synthétisés
+automatiquement.
+
+## 5. Composer la spec
+
+Le format complet est dans `reference/spec.md`. Il y a un exemple dans
+`examples/spec.json`. Les coordonnées sont normalisées : x et y vont de 0 à 1
+sur le cadre 1080×1920, et w est une fraction de la largeur.
+
+**Règles de composition du style**
+- **3 plans par scène au minimum** : un fond (photo traitée ou papier uni), 1 ou 2
+  éléments papier (`torn` ou `cutout`), et un titre ou une étiquette. Les
+  profondeurs (`depth`) doivent être différentes pour que la parallaxe se voie.
+- **Scène 1 = hook** : le titre est visible dès la première image (le moteur le
+  force), et il est énorme (`size` 0.18–0.26, style `block`).
+- **Un seul gros titre par scène**, 1 à 2 mots, en majuscules (CLAUDE, SCÈNE,
+  1912, MOTION). Les étiquettes rouges servent pour les dates, les lieux et les
+  chiffres.
+- Garde les **éléments clés entre y 0.15 et 0.72**. Le bas, de 0.75 à 0.85, est
+  réservé aux sous-titres, et l'interface d'Instagram couvre les bords.
+- **Varie la caméra** d'une scène à l'autre : push-in (`[1,0,0]→[1.15,0.02,-0.01]`),
+  pan latéral (`[1.08,-0.04,0]→[1.08,0.04,0]`), pull-out (`[1.2,0,0]→[1.02,0,0]`).
+- Fais alterner les fonds (photo de paysage, papier uni, nuit en duotone) pour
+  donner du rythme.
+- Styles de titre : `block` (extrudé, couleur papier avec la tranche rouge),
+  `serif` (Abril, éditorial), `stamp` (tampon encré), `typewriter`. Palette par
+  défaut : papier crème, encre, rouge corail `#E0452B`. Change `palette` pour
+  l'adapter à une marque.
+- Dernière scène = CTA : un fond papier uni, un tampon ou un titre avec le CTA,
+  et l'élément phare de la vidéo en rappel.
+
+## 6. Vérifier avant le rendu final
+
+```bash
+python3 <skill>/scripts/render.py spec.json --stills stills   # 1 PNG par scène (~10 s)
+```
+Fais une planche contact (scènes côte à côte, réduites) et **regarde-la**. Vérifie
+qu'aucun titre ne déborde, que rien n'est caché sous les sous-titres, que le
+cadrage est bon et que les scènes sont variées. Corrige la spec et recommence
+jusqu'à ce que ce soit propre.
+
+Ensuite, aperçu rapide (moitié de résolution, 15 i/s) :
+`render.py spec.json --preview -o preview.mp4`
+
+## 7. Rendu final et livraison
+
+```bash
+python3 <skill>/scripts/render.py spec.json -o reel.mp4
+```
+Ça prend environ 5 s de calcul par seconde de vidéo sur 4 cœurs. Ensuite :
+extrais quelques images (`ffmpeg -ss 0.1 -frames:v 1`, et autour d'une
+transition) et regarde-les. La première image doit être forte, puisque c'est la
+miniature du Reel.
+
+Livre : `reel.mp4` (1080×1920, H.264, AAC, −14 LUFS), une proposition de légende
+avec 3 à 5 hashtags, et les crédits d'images s'il y a du CC BY. Propose de
+publier ou de programmer le post via vidIQ (`vidiq-publishing`) **seulement si
+l'utilisateur le demande**.
+
+## Dépannage
+- `no free picture found` : requête en anglais plus large, ajoute une décennie,
+  ou utilise `--allow-by`.
+- Le réseau bloque Commons ou GitHub : passe par la génération d'image et les
+  polices de secours. Le moteur fonctionne sans réseau.
+- Un titre trop long passe sur 2 lignes, et un mot trop large est réduit
+  automatiquement. Préfère 1 ou 2 mots.
+- Rendu trop lent : `--workers N`, ou moins de calques par scène.

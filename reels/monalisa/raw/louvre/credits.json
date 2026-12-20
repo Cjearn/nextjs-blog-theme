@@ -1,0 +1,24 @@
+[
+ {
+  "file": "louvre_paris_photochrom_1.jpg",
+  "provider": "loc",
+  "title": "Paris. Le Louvre",
+  "author": "Photoglob Co., publisher",
+  "license": "No known restrictions on publication.",
+  "credit_required": false,
+  "source": "https://www.loc.gov/item/2017660009/",
+  "date": "1890-01-01",
+  "description": "1 print : color photochrom ; sheet 17 x  23 cm."
+ },
+ {
+  "file": "louvre_paris_photochrom_2.jpg",
+  "provider": "loc",
+  "title": "Paris. Le Louvre",
+  "author": "Photoglob Co., publisher",
+  "license": "No known restrictions on publication.",
+  "credit_required": false,
+  "source": "https://www.loc.gov/item/2017660008/",
+  "date": "1890-01-01",
+  "description": "1 print : color photochrom ; sheet 17 x  23 cm."
+ }
+]

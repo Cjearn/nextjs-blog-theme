@@ -1,0 +1,24 @@
+[
+ {
+  "file": "hourglass_1.jpg",
+  "provider": "commons",
+  "title": "File:Hourglass 1.jpg",
+  "author": "Suohros",
+  "license": "CC0",
+  "credit_required": false,
+  "source": "https://commons.wikimedia.org/wiki/File:Hourglass_1.jpg",
+  "date": "2023-10-01",
+  "description": "Hourglass"
+ },
+ {
+  "file": "hourglass_2.jpg",
+  "provider": "commons",
+  "title": "File:Philosopher with an Hourglass MET DP814944.jpg",
+  "author": "Jan Lievens",
+  "license": "CC0",
+  "credit_required": false,
+  "source": "https://commons.wikimedia.org/wiki/File:Philosopher_with_an_Hourglass_MET_DP814944.jpg",
+  "date": "1620–74",
+  "description": "Print"
+ }
+]

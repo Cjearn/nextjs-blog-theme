@@ -1,0 +1,35 @@
+[
+ {
+  "file": "mona_lisa_leonardo_c2rmf_1.jpg",
+  "provider": "commons",
+  "title": "File:Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+  "author": "Leonardo da Vinci",
+  "license": "Public domain",
+  "credit_required": false,
+  "source": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+  "date": "between 1503 and 1506date QS:P,+1503-00-00T00:00:00Z/8,P1319,+1503-00-00T00:00:00Z/9,P1326,+1506-00-00T00:00:00Z/9",
+  "description": ""
+ },
+ {
+  "file": "mona_lisa_leonardo_c2rmf_2.jpg",
+  "provider": "commons",
+  "title": "File:Mona Lisa.jpg",
+  "author": "Leonardo da Vinci",
+  "license": "Public domain",
+  "credit_required": false,
+  "source": "https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg",
+  "date": "between 1503 and 1506date QS:P,+1503-00-00T00:00:00Z/8,P1319,+1503-00-00T00:00:00Z/9,P1326,+1506-00-00T00:00:00Z/9",
+  "description": ""
+ },
+ {
+  "file": "mona_lisa_leonardo_c2rmf_3.jpg",
+  "provider": "commons",
+  "title": "File:Mona Lisa headcrop.jpg",
+  "author": "Leonardo da Vinci",
+  "license": "Public domain",
+  "credit_required": false,
+  "source": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_headcrop.jpg",
+  "date": "1503 - 1505",
+  "description": ""
+ }
+]

@@ -16,20 +16,39 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "collage-reel-skill/1.0 (video collage tool; contact via repository)"
+# Wikimedia asks for a descriptive User-Agent with a contact; set COLLAGE_REEL_UA
+# (e.g. "my-reels/1.0 (you@example.com)") to avoid 429 rate limits.
+UA = os.environ.get("COLLAGE_REEL_UA", "collage-reel-skill/1.0 (python-urllib; archival collage video tool)")
 
 FREE = re.compile(r"^(public domain|pd|cc0|no restrictions)", re.I)
 BY = re.compile(r"^cc[ -]by", re.I)
 
 
-def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read()
+class RateLimited(Exception):
+    pass
+
+
+def get(url, tries=4):
+    for i in range(tries):
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and i < tries - 1:
+                wait = int(e.headers.get("Retry-After") or 0) or 5 * 2 ** i
+                print(f"rate limited, retry in {wait}s", file=sys.stderr)
+                time.sleep(min(wait, 60))
+                continue
+            if e.code == 429:
+                raise RateLimited() from e
+            raise
 
 
 def strip_tags(s):
@@ -48,7 +67,19 @@ def search(query, limit, width):
         "iiprop": "url|extmetadata|size|mime",
         "iiurlwidth": str(width),
     }
-    data = json.loads(get(API + "?" + urllib.parse.urlencode(params)))
+    url = API + "?" + urllib.parse.urlencode(params)
+    for i in range(4):
+        data = json.loads(get(url))
+        err = (data.get("error") or {}).get("code", "")
+        if not err:
+            break
+        if "busy" in err or "ratelimit" in err or "maxlag" in err:
+            print(f"Commons search busy ({err}), retry in {10 * 2 ** i}s", file=sys.stderr)
+            time.sleep(10 * 2 ** i)
+            continue
+        raise SystemExit(f"Commons API error: {err}")
+    else:
+        raise RateLimited()
     pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
     return pages
 
@@ -67,7 +98,13 @@ def main():
     cred_path = os.path.join(a.out, "credits.json")
     credits = json.load(open(cred_path)) if os.path.exists(cred_path) else []
     kept = 0
-    for p in search(a.query, a.n, a.width):
+    try:
+        pages = search(a.query, a.n, a.width)
+    except RateLimited:
+        print("Wikimedia rate limit (429). Set COLLAGE_REEL_UA with a contact, wait a few minutes, "
+              "or use user pictures / image generation instead.", file=sys.stderr)
+        sys.exit(3)
+    for p in pages:
         if kept >= a.n:
             break
         ii = (p.get("imageinfo") or [{}])[0]
@@ -85,9 +122,11 @@ def main():
         slug = re.sub(r"[^a-z0-9]+", "_", a.query.lower()).strip("_")[:30]
         name = f"{slug}_{kept + 1}{ext}"
         path = os.path.join(a.out, name)
+        time.sleep(0.5)  # be polite to upload.wikimedia.org
         try:
+            data = get(url)
             with open(path, "wb") as f:
-                f.write(get(url))
+                f.write(data)
         except Exception as e:  # noqa
             print(f"skip {p.get('title')}: {e}", file=sys.stderr)
             continue

@@ -154,6 +154,9 @@ l'utilisateur le demande**.
 ## Dépannage
 - `no free picture found` : requête en anglais plus large, ajoute une décennie,
   ou utilise `--allow-by`.
+- Erreur 429 de Wikimedia (fréquent depuis une IP cloud) : définis
+  `COLLAGE_REEL_UA="mes-reels/1.0 (contact)"`, attends quelques minutes, sinon
+  passe à la génération d'image.
 - Le réseau bloque Commons ou GitHub : passe par la génération d'image et les
   polices de secours. Le moteur fonctionne sans réseau.
 - Un titre trop long passe sur 2 lignes, et un mot trop large est réduit

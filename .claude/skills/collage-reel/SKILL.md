@@ -66,6 +66,15 @@ Les sources, par ordre de préférence :
    une fausse photo d'une personne réelle ou d'un événement réel présentée comme
    authentique.
 
+**Si `fetch_images.py` échoue** (code 3 = limite Wikimedia, ou réseau bloqué),
+ne t'arrête pas et ne relance pas en boucle. Passe tout de suite à l'option 3 pour
+toutes les scènes. Pour garder un style cohérent, utilise le même gabarit de
+prompt partout :
+*"authentic-looking vintage archival photograph, [époque], black and white, film
+grain, slight blur, editorial history documentary still, [sujet], no text, no
+watermark"*. Pour un élément à détourer, ajoute *"isolated subject on plain
+light background"*. Génère en portrait ou en carré, et regarde chaque résultat.
+
 **Regarde chaque image** avec Read avant de l'utiliser. Écarte celles qui ont un
 filigrane, du texte parasite, une basse résolution ou un mauvais sujet.
 
@@ -154,9 +163,13 @@ l'utilisateur le demande**.
 ## Dépannage
 - `no free picture found` : requête en anglais plus large, ajoute une décennie,
   ou utilise `--allow-by`.
-- Erreur 429 de Wikimedia (fréquent depuis une IP cloud) : définis
-  `COLLAGE_REEL_UA="mes-reels/1.0 (contact)"`, attends quelques minutes, sinon
-  passe à la génération d'image.
+- Erreur 429 de Wikimedia : les requêtes anonymes depuis une IP cloud partagée
+  sont bloquées presque tout de suite. Crée un jeton personnel gratuit sur
+  https://api.wikimedia.org (Create key → Personal API token) et exporte
+  `WIKIMEDIA_TOKEN=...`. En session cloud Claude Code, enregistre-le plutôt comme
+  secret réseau pour `commons.wikimedia.org` : il est alors injecté
+  automatiquement. Définis aussi `COLLAGE_REEL_UA="mes-reels/1.0 (contact)"`.
+  Sans jeton, passe à la génération d'image.
 - Le réseau bloque Commons ou GitHub : passe par la génération d'image et les
   polices de secours. Le moteur fonctionne sans réseau.
 - Un titre trop long passe sur 2 lignes, et un mot trop large est réduit

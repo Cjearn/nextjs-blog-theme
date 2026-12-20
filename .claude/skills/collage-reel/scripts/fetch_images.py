@@ -36,7 +36,13 @@ class RateLimited(Exception):
 
 def get(url, tries=4):
     for i in range(tries):
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        headers = {"User-Agent": UA}
+        # Personal API token (free, https://api.wikimedia.org): much higher rate
+        # limits than anonymous requests, which cloud IPs exhaust instantly.
+        tok = os.environ.get("WIKIMEDIA_TOKEN")
+        if tok:
+            headers["Authorization"] = f"Bearer {tok}"
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read()

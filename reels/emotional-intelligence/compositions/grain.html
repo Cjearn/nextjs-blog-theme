@@ -1,0 +1,12 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;pointer-events:none}
+    #grain-tex{position:absolute;inset:0;background-image:url(assets/grain.png);background-size:256px 256px;opacity:.10;mix-blend-mode:overlay}
+  </style>
+  <div id="root" data-composition-id="grain" data-width="1080" data-height="1920" data-layout-ignore><div id="grain-tex"></div></div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#grain-tex", {backgroundPosition: "0px 0px"}, {backgroundPosition: "52380px 32940px", duration: 45.0, ease: "steps(540)"}, 0);
+  window.__timelines["grain"] = tl;
+  </script>
+</template>

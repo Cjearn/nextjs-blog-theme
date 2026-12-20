@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden}
+    .page{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+    .pbg{position:absolute;inset:0;background:var(--bg)}
+    .ghost{position:absolute;left:-40px;top:640px;white-space:nowrap;font-family:Inter,sans-serif;font-weight:900;font-size:520px;line-height:1;
+      color:transparent;-webkit-text-stroke:3px var(--fg);letter-spacing:-10px}
+    .blk{position:absolute;inset:0;transform-origin:450px 770px}
+    .ln{position:absolute;left:120px;width:660px;overflow:hidden;white-space:nowrap;font-family:Inter,sans-serif;font-weight:900;
+      letter-spacing:-.02em;color:var(--fg);text-transform:uppercase}
+    .w{display:inline-block;position:relative;z-index:0;isolation:isolate}
+    .acc{color:var(--ac)}
+    .box{color:var(--bg);padding:0 .08em}
+    .bx{position:absolute;left:0;top:.1em;bottom:.06em;width:100%;background:var(--ac);transform-origin:0 50%}
+    .tx{position:relative}
+    .lt{display:inline-block}
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+<div class="page" id="s6p0" style="--bg:#FF5A1F;--fg:#0B0B10;--ac:#0B0B10;z-index:1">
+  <div class="pbg" id="s6p0bg"></div>
+  <div class="ghost" id="s6p0gh" data-layout-ignore>REACT</div>
+  <div class="blk" id="s6p0blk"><div class="ln" style="top:487px;height:129px;font-size:127px;line-height:129px"><span class="w " id="s6p0w0_0">YOU</span> <span class="w " id="s6p0w0_1">CAN</span></div><div class="ln" style="top:621px;height:177px;font-size:178px;line-height:177px"><span class="w box" id="s6p0w1_0"><i class="bx" id="s6p0w1_0b"></i><span class="tx">REACT</span></span></div><div class="ln" style="top:805px;height:102px;font-size:99px;line-height:102px"><span class="w " id="s6p0w2_0">AUTOMATI-</span></div><div class="ln" style="top:913px;height:149px;font-size:148px;line-height:149px"><span class="w " id="s6p0w3_0">CALLY,</span></div></div>
+</div>
+<div class="page" id="s6p1" style="--bg:#00D4B4;--fg:#0B0B10;--ac:#FFF3E0;z-index:2">
+  <div class="pbg" id="s6p1bg"></div>
+  <div class="ghost" id="s6p1gh" data-layout-ignore>RESPOND</div>
+  <div class="blk" id="s6p1blk"><div class="ln" style="top:456px;height:198px;font-size:200px;line-height:198px"><span class="w " id="s6p1w0_0">OR</span></div><div class="ln" style="top:660px;height:129px;font-size:127px;line-height:129px"><span class="w box" id="s6p1w1_0"><i class="bx" id="s6p1w1_0b"></i><span class="tx">RESPOND</span></span></div><div class="ln" style="top:795px;height:198px;font-size:200px;line-height:198px"><span class="w " id="s6p1w2_0">WITH</span></div><div class="ln" style="top:999px;height:93px;font-size:89px;line-height:93px"><span class="w " id="s6p1w3_0">AWARENESS.</span></div></div>
+</div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#s6p1", {visibility: "visible"}, 2.04);
+  tl.set("#s6p0", {visibility: "visible"}, 0.12);
+  tl.fromTo("#s6p0w0_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 0.30);
+  tl.fromTo("#s6p0w0_1", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 0.44);
+  tl.fromTo("#s6p0w1_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 0.62);
+  tl.fromTo("#s6p0w1_0b", {scaleX: 0}, {scaleX: 1, duration: 0.35, ease: "power3.out"}, 0.71);
+  tl.fromTo("#s6p0w1_0", {scale: 1}, {scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false}, 0.78);
+  tl.fromTo("#s6p0w1_0", {x: -7}, {x: 7, duration: 0.05, repeat: 23, yoyo: true, ease: "steps(1)", immediateRender: false}, 1.21);
+  tl.fromTo("#s6p0w2_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 1.06);
+  tl.fromTo("#s6p0w3_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 1.22);
+  tl.fromTo("#s6p0bg", {yPercent: 100}, {yPercent: 0, duration: 0.38, ease: "expo.out"}, 0.12);
+  tl.fromTo("#s6p0gh", {x: 120, opacity: 0}, {x: -220, opacity: 1, duration: 2.27, ease: "none"}, 0.12);
+  tl.fromTo("#s6p0blk", {scale: 1, rotation: 0}, {scale: 1.05, rotation: 1.5, duration: 2.27, ease: "none"}, 0.12);
+  tl.set("#s6p0", {visibility: "hidden"}, 2.39);
+  tl.fromTo("#s6p1w0_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 2.22);
+  tl.fromTo("#s6p1w1_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 2.86);
+  tl.fromTo("#s6p1w1_0b", {scaleX: 0}, {scaleX: 1, duration: 0.35, ease: "power3.out"}, 2.95);
+  tl.fromTo("#s6p1w1_0", {scale: 1}, {scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false}, 3.02);
+  tl.to("#s6p1w1_0", {scale: 1.05, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut"}, 3.50);
+  tl.fromTo("#s6p1w2_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 3.30);
+  tl.fromTo("#s6p1w3_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 3.62);
+  tl.fromTo("#s6p1bg", {yPercent: 100}, {yPercent: 0, duration: 0.38, ease: "expo.out"}, 2.04);
+  tl.fromTo("#s6p1gh", {x: 120, opacity: 0}, {x: -220, opacity: 1, duration: 2.92, ease: "none"}, 2.04);
+  tl.fromTo("#s6p1blk", {scale: 1, rotation: 0}, {scale: 1.05, rotation: -1.5, duration: 2.92, ease: "none"}, 2.04);
+  window.__timelines["s6"] = tl;
+  </script>
+</template>

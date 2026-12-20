@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden}
+    .page{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+    .pbg{position:absolute;inset:0;background:var(--bg)}
+    .ghost{position:absolute;left:-40px;top:640px;white-space:nowrap;font-family:Inter,sans-serif;font-weight:900;font-size:520px;line-height:1;
+      color:transparent;-webkit-text-stroke:3px var(--fg);letter-spacing:-10px}
+    .blk{position:absolute;inset:0;transform-origin:450px 770px}
+    .ln{position:absolute;left:120px;width:660px;overflow:hidden;white-space:nowrap;font-family:Inter,sans-serif;font-weight:900;
+      letter-spacing:-.02em;color:var(--fg);text-transform:uppercase}
+    .w{display:inline-block;position:relative;z-index:0;isolation:isolate}
+    .acc{color:var(--ac)}
+    .box{color:var(--bg);padding:0 .08em}
+    .bx{position:absolute;left:0;top:.1em;bottom:.06em;width:100%;background:var(--ac);transform-origin:0 50%}
+    .tx{position:relative}
+    .lt{display:inline-block}
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+<div class="page" id="s2p0" style="--bg:#2E3BFF;--fg:#FFF3E0;--ac:#C8FF3D;z-index:1">
+  <div class="pbg" id="s2p0bg"></div>
+  <div class="ghost" id="s2p0gh" data-layout-ignore>HIDING</div>
+  <div class="blk" id="s2p0blk"><div class="ln" style="top:469px;height:198px;font-size:200px;line-height:198px"><span class="w " id="s2p0w0_0">NOT</span></div><div class="ln" style="top:673px;height:177px;font-size:178px;line-height:177px"><span class="w " id="s2p0w1_0">ABOUT</span></div><div class="ln" style="top:856px;height:149px;font-size:148px;line-height:149px"><span class="w box" id="s2p0w2_0"><i class="bx" id="s2p0w2_0b"></i><span class="tx">HIDING</span></span></div><div class="ln" style="top:1011px;height:68px;font-size:63px;line-height:68px"><span class="w " id="s2p0w3_0">YOUR</span> <span class="w " id="s2p0w3_1">EMOTIONS,</span></div></div>
+</div>
+<div class="page" id="s2p1" style="--bg:#FF2E88;--fg:#0B0B10;--ac:#FFF3E0;z-index:2">
+  <div class="pbg" id="s2p1bg"></div>
+  <div class="ghost" id="s2p1gh" data-layout-ignore>CALM</div>
+  <div class="blk" id="s2p1blk"><div class="ln" style="top:347px;height:198px;font-size:200px;line-height:198px"><span class="w " id="s2p1w0_0">NOT</span></div><div class="ln" style="top:551px;height:177px;font-size:178px;line-height:177px"><span class="w " id="s2p1w1_0">ABOUT</span></div><div class="ln" style="top:734px;height:149px;font-size:148px;line-height:149px"><span class="w " id="s2p1w2_0">ALWAYS</span></div><div class="ln" style="top:889px;height:129px;font-size:127px;line-height:129px"><span class="w " id="s2p1w3_0">STAYING</span></div><div class="ln" style="top:1024px;height:177px;font-size:178px;line-height:177px"><span class="w box" id="s2p1w4_0"><i class="bx" id="s2p1w4_0b"></i><span class="tx">CALM.</span></span></div></div>
+</div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#s2p1", {visibility: "visible"}, 3.04);
+  tl.set("#s2p0", {visibility: "visible"}, 0.38);
+  tl.fromTo("#s2p0w0_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 0.56);
+  tl.fromTo("#s2p0w1_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 0.76);
+  tl.fromTo("#s2p0w2_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 1.04);
+  tl.fromTo("#s2p0w2_0b", {scaleX: 0}, {scaleX: 1, duration: 0.35, ease: "power3.out"}, 1.13);
+  tl.fromTo("#s2p0w2_0", {scale: 1}, {scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false}, 1.20);
+  tl.fromTo("#s2p0w3_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 1.48);
+  tl.fromTo("#s2p0w3_1", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 1.78);
+  tl.fromTo("#s2p0bg", {yPercent: 100}, {yPercent: 0, duration: 0.38, ease: "expo.out"}, 0.38);
+  tl.fromTo("#s2p0gh", {x: 120, opacity: 0}, {x: -220, opacity: 1, duration: 3.01, ease: "none"}, 0.38);
+  tl.fromTo("#s2p0blk", {scale: 1, rotation: 0}, {scale: 1.05, rotation: 1.5, duration: 3.01, ease: "none"}, 0.38);
+  tl.set("#s2p0", {visibility: "hidden"}, 3.39);
+  tl.fromTo("#s2p1w0_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 3.22);
+  tl.fromTo("#s2p1w1_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 3.40);
+  tl.fromTo("#s2p1w2_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 3.68);
+  tl.fromTo("#s2p1w3_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 4.08);
+  tl.fromTo("#s2p1w4_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 4.44);
+  tl.fromTo("#s2p1w4_0b", {scaleX: 0}, {scaleX: 1, duration: 0.35, ease: "power3.out"}, 4.53);
+  tl.fromTo("#s2p1w4_0", {scale: 1}, {scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false}, 4.60);
+  tl.to("#s2p1w4_0", {scale: 1.05, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut"}, 5.08);
+  tl.fromTo("#s2p1bg", {yPercent: 100}, {yPercent: 0, duration: 0.38, ease: "expo.out"}, 3.04);
+  tl.fromTo("#s2p1gh", {x: 120, opacity: 0}, {x: -220, opacity: 1, duration: 2.87, ease: "none"}, 3.04);
+  tl.fromTo("#s2p1blk", {scale: 1, rotation: 0}, {scale: 1.05, rotation: -1.5, duration: 2.87, ease: "none"}, 3.04);
+  window.__timelines["s2"] = tl;
+  </script>
+</template>

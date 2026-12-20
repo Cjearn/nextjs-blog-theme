@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden}
+    .page{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+    .pbg{position:absolute;inset:0;background:var(--bg)}
+    .ghost{position:absolute;left:-40px;top:640px;white-space:nowrap;font-family:Inter,sans-serif;font-weight:900;font-size:520px;line-height:1;
+      color:transparent;-webkit-text-stroke:3px var(--fg);letter-spacing:-10px}
+    .blk{position:absolute;inset:0;transform-origin:450px 770px}
+    .ln{position:absolute;left:120px;width:660px;overflow:hidden;white-space:nowrap;font-family:Inter,sans-serif;font-weight:900;
+      letter-spacing:-.02em;color:var(--fg);text-transform:uppercase}
+    .w{display:inline-block;position:relative;z-index:0;isolation:isolate}
+    .acc{color:var(--ac)}
+    .box{color:var(--bg);padding:0 .08em}
+    .bx{position:absolute;left:0;top:.1em;bottom:.06em;width:100%;background:var(--ac);transform-origin:0 50%}
+    .tx{position:relative}
+    .lt{display:inline-block}
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+<div class="page" id="s1p0" style="--bg:#0B0B10;--fg:#FFF3E0;--ac:#FF5A1F;z-index:1">
+  <div class="pbg" id="s1p0bg"></div>
+  <div class="ghost" id="s1p0gh" data-layout-ignore>EMOTIONS</div>
+  <div class="blk" id="s1p0blk"><div class="ln" style="top:481px;height:129px;font-size:127px;line-height:129px"><span class="w " id="s1p0w0_0">DO</span> <span class="w " id="s1p0w0_1">YOUR</span></div><div class="ln" style="top:615px;height:113px;font-size:111px;line-height:113px"><span class="w box" id="s1p0w1_0"><i class="bx" id="s1p0w1_0b"></i><span class="tx">EMOTIONS</span></span></div><div class="ln" style="top:735px;height:129px;font-size:127px;line-height:129px"><span class="w acc" id="s1p0w2_0">CONTROL</span></div><div class="ln" style="top:869px;height:198px;font-size:200px;line-height:198px"><span class="w " id="s1p0w3_0">YOU?</span></div></div>
+</div>
+<div class="page" id="s1p1" style="--bg:#FF5A1F;--fg:#0B0B10;--ac:#FFF3E0;z-index:2">
+  <div class="pbg" id="s1p1bg"></div>
+  <div class="ghost" id="s1p1gh" data-layout-ignore>MISUNDER</div>
+  <div class="blk" id="s1p1blk"><div class="ln" style="top:554px;height:177px;font-size:178px;line-height:177px"><span class="w " id="s1p1w0_0">OFTEN</span></div><div class="ln" style="top:737px;height:102px;font-size:99px;line-height:102px"><span class="w box" id="s1p1w1_0"><i class="bx" id="s1p1w1_0b"></i><span class="tx">MISUNDER-</span></span></div><div class="ln" style="top:845px;height:149px;font-size:148px;line-height:149px"><span class="w " id="s1p1w2_0">STOOD.</span></div></div>
+</div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#s1p1", {visibility: "visible"}, 2.08);
+  tl.set("#s1p0", {visibility: "visible"}, 0.00);
+  tl.fromTo("#s1p0w0_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 0.11);
+  tl.fromTo("#s1p0w0_1", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 0.36);
+  tl.fromTo("#s1p0w1_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 0.66);
+  tl.fromTo("#s1p0w1_0b", {scaleX: 0}, {scaleX: 1, duration: 0.35, ease: "power3.out"}, 0.75);
+  tl.fromTo("#s1p0w1_0", {scale: 1}, {scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false}, 0.82);
+  tl.fromTo("#s1p0w2_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 1.01);
+  tl.fromTo("#s1p0w3_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 1.26);
+  tl.fromTo("#s1p0gh", {x: 120, opacity: 0}, {x: -220, opacity: 1, duration: 2.43, ease: "none"}, 0.00);
+  tl.fromTo("#s1p0blk", {scale: 1, rotation: 0}, {scale: 1.05, rotation: 1.5, duration: 2.43, ease: "none"}, 0.00);
+  tl.set("#s1p0", {visibility: "hidden"}, 2.43);
+  tl.fromTo("#s1p1w0_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 2.26);
+  tl.fromTo("#s1p1w1_0", {yPercent: 110, rotation: -6}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 2.66);
+  tl.fromTo("#s1p1w1_0b", {scaleX: 0}, {scaleX: 1, duration: 0.35, ease: "power3.out"}, 2.75);
+  tl.fromTo("#s1p1w1_0", {scale: 1}, {scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false}, 2.82);
+  tl.fromTo("#s1p1w2_0", {yPercent: 110, rotation: 5}, {yPercent: 0, rotation: 0, duration: 0.42, ease: "expo.out"}, 2.82);
+  tl.fromTo("#s1p1bg", {yPercent: 100}, {yPercent: 0, duration: 0.38, ease: "expo.out"}, 2.08);
+  tl.fromTo("#s1p1gh", {x: 120, opacity: 0}, {x: -220, opacity: 1, duration: 2.30, ease: "none"}, 2.08);
+  tl.fromTo("#s1p1blk", {scale: 1, rotation: 0}, {scale: 1.05, rotation: -1.5, duration: 2.30, ease: "none"}, 2.08);
+  window.__timelines["s1"] = tl;
+  </script>
+</template>

@@ -1,0 +1,5 @@
+*.mp4
+.hyperframes/
+node_modules/
+.*hf-transaction*/
+work-*/

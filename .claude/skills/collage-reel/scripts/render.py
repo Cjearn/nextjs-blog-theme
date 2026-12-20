@@ -18,6 +18,7 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -300,7 +301,7 @@ def make_card(img, frame, pal, rng, target_w):
 
 
 def wrap_words(text, fnt, max_w, draw):
-    words, lines, cur = text.split(), [], ""
+    words, lines, cur = [w for w in text.split(" ") if w], [], ""
     for wd in words:
         test = (cur + " " + wd).strip()
         if draw.textlength(test, font=fnt) <= max_w or not cur:
@@ -393,7 +394,9 @@ def render_caption(text, pal, fonts, W, highlight=None):
     wi = 0
     for i, l in enumerate(lines):
         x = pad + (tw - tmp.textlength(l, font=fnt)) / 2
-        for wd in l.split():
+        for wd in l.split(" "):
+            if not wd:
+                continue
             col = hex_rgb(pal["accent"]) if highlight is not None and wi == highlight else (255, 255, 255)
             d.text((x, pad + i * lh), wd, font=fnt, fill=col + (255,), stroke_width=max(4, size // 11), stroke_fill=(15, 12, 10, 255))
             x += tmp.textlength(wd + " ", font=fnt)
@@ -477,7 +480,8 @@ def prepare_scene(scene, cfg, idx, base_dir, fonts):
     # captions: chunk words
     P.caption_chunks = []
     if cfg["captions"] and scene.get("vo"):
-        words = scene["vo"].split()
+        # keep "2 200", "23 h 40", "1 500" together as one caption word
+        words = [w.replace(" ", "\u00a0") for w in re.findall(r"\d+(?:[ \u00a0](?:h[ \u00a0])?\d{2,3})+\S*|\S+", scene["vo"])]
         n = max(1, math.ceil(len(words) / 3))
         per = scene["_dur"] / n
         for i in range(n):

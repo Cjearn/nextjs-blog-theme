@@ -287,8 +287,7 @@ export const MonaLisa: React.FC = () => {
       {SHOTS.map((s, i) => (
         <Sequence key={i} from={s.b * BF} durationInFrames={(i === SHOTS.length - 1 ? ML_FRAMES / BF : s.e) * BF - s.b * BF} name={`b${s.b}`}>
           <ShotView s={s} />
-          {i > 0 && <Audio src={staticFile('sfx/whoosh.wav')} volume={0.25} />}
-          <Sequence from={0}><Audio src={staticFile('sfx/pop.wav')} volume={0.18} /></Sequence>
+          {i > 0 && <Audio src={staticFile('sfx/whoosh.wav')} volume={0.12} />}
         </Sequence>
       ))}
       <Badge />

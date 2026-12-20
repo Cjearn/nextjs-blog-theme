@@ -33,7 +33,6 @@ def kick(boom=False):
     f = 45 + (120 if boom else 90) * np.exp(-t * 28)
     ph = 2 * np.pi * np.cumsum(f) / SR
     s = np.sin(ph) * env(n, 0.001, 0.5 if boom else 0.16)
-    s += 0.25 * rng.standard_normal(n) * env(n, 0.0005, 0.01)
     return np.tanh(s * 1.6)
 
 
@@ -41,9 +40,9 @@ def snare():
     n = int(SR * 0.35)
     t = np.arange(n) / SR
     noise = rng.standard_normal(n)
-    noise = np.convolve(noise, [1, -0.6], 'same')
-    s = noise * env(n, 0.001, 0.09) * 0.7 + np.sin(2 * np.pi * 190 * t) * env(n, 0.001, 0.05)
-    return s
+    noise = np.convolve(noise, np.ones(24) / 24, 'same')  # low-pass: no hiss
+    s = noise * env(n, 0.002, 0.07) * 0.9 + np.sin(2 * np.pi * 165 * t) * env(n, 0.002, 0.09) * 0.8
+    return s * 0.6
 
 
 def hat():
@@ -58,14 +57,13 @@ def gong():
     s = np.zeros(n)
     for k, (f, a) in enumerate([(98, 1), (146.2, .6), (211, .5), (277, .35), (389, .25), (512, .18)]):
         s += a * np.sin(2 * np.pi * f * t * (1 + 0.002 * np.sin(2 * np.pi * 0.7 * t)) + k) * np.exp(-t / (2.4 - k * 0.25))
-    s += 0.3 * rng.standard_normal(n) * env(n, 0.001, 0.06)
     return np.tanh(s * 0.8)
 
 
 def pluck(f, d=0.22):
     n = int(SR * d * 2)
     t = np.arange(n) / SR
-    s = sum(np.sin(2 * np.pi * f * h * t) / h ** 1.3 for h in range(1, 9))
+    s = sum(np.sin(2 * np.pi * f * h * t) / h ** 2.0 for h in range(1, 5))
     return s * env(n, 0.003, d) * 0.22
 
 
@@ -118,8 +116,7 @@ for b in range(NBEATS):
     if b >= 16 and b % 2 == 1 and b < 88:
         add(snare(), t, 0.55, 0.1)
     if b >= 8 and b < 88:
-        add(hat(), t + BEAT / 2, 1, -0.3)
-        add(hat(), t, 0.6, 0.3)
+        pass  # hats removed (too harsh)
     # string-like ostinato on eighths
     if b >= 4 and b < 88:
         for k in range(2):
@@ -141,7 +138,8 @@ ir = rng.standard_normal(ir_n) * np.exp(-np.arange(ir_n) / SR / 0.45) * 0.04
 from scipy.signal import fftconvolve
 L2 = L + fftconvolve(L, ir)[:N]; R2 = R + fftconvolve(R, ir[::-1])[:N]
 mix = np.stack([L2, R2], 1)
-mix = np.tanh(mix / (np.abs(mix).max() + 1e-9) * 1.4) * 0.85
+mix = mix / (np.abs(mix).max() + 1e-9)
+mix = np.tanh(mix * 1.05) / np.tanh(1.05) * 0.89
 wavfile.write('public/ml/music.wav', SR, (mix * 32767).astype(np.int16))
 json.dump({'bpm': BPM, 'beat': BEAT, 'nbeats': NBEATS, 'gongs': [40, 72], 'drop': DROP}, open('public/ml/beats.json', 'w'))
 print('ok', N / SR)

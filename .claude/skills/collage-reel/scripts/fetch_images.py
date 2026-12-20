@@ -210,6 +210,7 @@ def main():
                     continue
                 kept += 1
                 credits.append(dict(file=name, provider=src, **meta))
+                json.dump(credits, open(cred_path, "w"), indent=1, ensure_ascii=False)
                 print(f"{path}\t{src}\t{meta['license'][:40]}\t{(meta.get('title') or '')[:70]}")
         except RateLimited:
             rate_limited = True

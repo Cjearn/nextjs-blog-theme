@@ -1,0 +1,35 @@
+[
+ {
+  "file": "titanic_grand_staircase_1.jpg",
+  "provider": "commons",
+  "title": "File:Grand Staircase aboard the RMS Olympic (William H. Rau 1911).jpg",
+  "author": "William H. Rau",
+  "license": "Public domain",
+  "credit_required": false,
+  "source": "https://commons.wikimedia.org/wiki/File:Grand_Staircase_aboard_the_RMS_Olympic_(William_H._Rau_1911).jpg",
+  "date": "1911-06",
+  "description": "The grand staircase on the RMS Olympic, photographed in 1911 by William H. Rau."
+ },
+ {
+  "file": "titanic_grand_staircase_2.jpg",
+  "provider": "commons",
+  "title": "File:Titanic The Artifact Exhibition Boston Staircase 3 2025 March 28.jpg",
+  "author": "Rinbro",
+  "license": "CC0",
+  "credit_required": false,
+  "source": "https://commons.wikimedia.org/wiki/File:Titanic_The_Artifact_Exhibition_Boston_Staircase_3_2025_March_28.jpg",
+  "date": "2025-03-28 13:32:36",
+  "description": "Reconstruction of Titanic's grand staircase in Titanic: The Artifact Exhibition Boston"
+ },
+ {
+  "file": "titanic_grand_staircase_3.jpg",
+  "provider": "commons",
+  "title": "File:Titanic The Artifact Exhibition Boston Staircase 1 2025 March 28.jpg",
+  "author": "Rinbro",
+  "license": "CC0",
+  "credit_required": false,
+  "source": "https://commons.wikimedia.org/wiki/File:Titanic_The_Artifact_Exhibition_Boston_Staircase_1_2025_March_28.jpg",
+  "date": "2025-03-28 13:22:41",
+  "description": "Reconstruction of Titanic's grand staircase in Titanic: The Artifact Exhibition Boston"
+ }
+]

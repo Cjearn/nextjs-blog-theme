@@ -36,3 +36,4 @@ yarn-error.log*
 # netlify
 .netlify
 etsy/out/
+etsy/node_modules/

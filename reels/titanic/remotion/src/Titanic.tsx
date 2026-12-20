@@ -16,7 +16,7 @@ export const TOTAL_FRAMES = Math.ceil((AUDIO_END + 0.9) * FPS);
 // ---------------------------------------------------------------------------
 
 /** Ship profile with 16 watertight compartments; the first 5 flood from the bow. */
-const HullDiagram: React.FC<{delay?: number}> = ({delay = 0.4}) => {
+export const HullDiagram: React.FC<{delay?: number}> = ({delay = 0.4}) => {
   const {frame, fps} = useLocal();
   const t = frame / fps - delay;
   const W = 960, H = 260, x0 = 60, y0 = 60, n = 16;
@@ -64,7 +64,7 @@ const HullDiagram: React.FC<{delay?: number}> = ({delay = 0.4}) => {
 };
 
 /** dashed route line Southampton -> New York drawn over time */
-const Route: React.FC<{delay?: number}> = ({delay = 0.6}) => {
+export const Route: React.FC<{delay?: number}> = ({delay = 0.6}) => {
   const {frame, fps} = useLocal();
   const p = interpolate(frame / fps - delay, [0, 1.8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
   const L = 900;
@@ -82,7 +82,7 @@ const Route: React.FC<{delay?: number}> = ({delay = 0.6}) => {
 // ---------------------------------------------------------------------------
 // Scenes: index matches timing.json (one sentence each)
 // ---------------------------------------------------------------------------
-type SceneDef = {cam?: Cam; sfx?: {src: string; at: number; vol?: number}[]; body: React.ReactNode};
+export type SceneDef = {cam?: Cam; sfx?: {src: string; at: number; vol?: number}[]; body: React.ReactNode};
 
 const S: SceneDef[] = [
   // 1 They called it unsinkable.
@@ -236,7 +236,9 @@ const SceneShell: React.FC<{dur: number; first: boolean; last: boolean; def: Sce
   );
 };
 
-export const Titanic: React.FC = () => {
+export const Titanic: React.FC = () => <Reel scenes={S} />;
+
+export const Reel: React.FC<{scenes: SceneDef[]}> = ({scenes: S}) => {
   const {fps} = useVideoConfig();
   const starts = (timing as {start: number}[]).map((s, i) => (i === 0 ? 0 : Math.round((s.start - 0.3) * fps)));
   return (

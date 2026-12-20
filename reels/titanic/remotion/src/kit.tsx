@@ -128,15 +128,23 @@ const toneFilter = (tone: Tone) =>
     ? 'saturate(.7) contrast(1.1) sepia(.2)'
     : 'grayscale(1) sepia(.45) contrast(1.18) brightness(.96)';
 
-export const Photo: React.FC<{src: string; tone?: Tone; pos?: string; halftone?: boolean; style?: React.CSSProperties}> = ({
+/** move: Ken-Burns drift so still photos feel alive (0 = static; sign flips the pan direction) */
+export const Photo: React.FC<{src: string; tone?: Tone; pos?: string; halftone?: boolean; style?: React.CSSProperties; move?: number}> = ({
   src,
   tone = 'sepia',
   pos = 'center',
   halftone = true,
   style,
-}) => (
+  move = 0,
+}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = move ? Math.min(1, frame / (fps * 7)) : 0;
+  const e = p * (2 - p);
+  const kb = move ? `scale(${1.06 + 0.14 * e * Math.abs(move)}) translateX(${(e - 0.5) * 4 * Math.sign(move)}%)` : undefined;
+  return (
   <div style={{position: 'absolute', inset: 0, overflow: 'hidden', ...style}}>
-    <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: toneFilter(tone)}} />
+    <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, filter: toneFilter(tone), transform: kb}} />
     {halftone && (
       <div
         style={{
@@ -150,7 +158,8 @@ export const Photo: React.FC<{src: string; tone?: Tone; pos?: string; halftone?:
       />
     )}
   </div>
-);
+  );
+};
 
 // ---------- 3D camera ----------
 export type Cam = {z0?: number; z1?: number; rx0?: number; rx1?: number; ry0?: number; ry1?: number; x0?: number; x1?: number; y0?: number; y1?: number};
@@ -184,7 +193,8 @@ export const Layer: React.FC<{depth?: number; children: React.ReactNode; style?:
   );
 };
 
-export const Backdrop: React.FC<{src?: string; color?: string; tone?: Tone; pos?: string; dim?: number; blur?: number}> = ({
+export const Backdrop: React.FC<{src?: string; color?: string; tone?: Tone; pos?: string; dim?: number; blur?: number; move?: number}> = ({
+  move = 0,
   src,
   color = PAL.paper,
   tone,
@@ -194,7 +204,7 @@ export const Backdrop: React.FC<{src?: string; color?: string; tone?: Tone; pos?
 }) => (
   <Layer depth={-500}>
     <AbsoluteFill style={{transform: 'scale(1.12)', background: paperBg(color)}}>
-      {src && <Photo src={src} tone={tone} pos={pos} style={{filter: blur ? `blur(${blur}px)` : undefined}} />}
+      {src && <Photo src={src} tone={tone} pos={pos} move={move} style={{filter: blur ? `blur(${blur}px)` : undefined}} />}
       {dim > 0 && <AbsoluteFill style={{background: `rgba(15,10,5,${dim})`}} />}
     </AbsoluteFill>
   </Layer>
@@ -230,7 +240,8 @@ export const Card: React.FC<{
   pos?: string;
   seed?: string;
   caption?: string;
-}> = ({src, x, y, w, ratio = 0.72, rot = 0, delay = 0, anim = 'pop', frame = 'torn', tone = 'sepia', pos, seed = src, caption}) => {
+  move?: number;
+}> = ({src, x, y, w, ratio = 0.72, rot = 0, delay = 0, anim = 'pop', frame = 'torn', tone = 'sepia', pos, seed = src, caption, move = 0}) => {
   const enter = useEnter(anim, delay);
   const W = (w / 100) * 1080;
   const rim = frame === 'polaroid' ? W * 0.05 : W * 0.035;
@@ -256,7 +267,7 @@ export const Card: React.FC<{
           }}
         >
           <div style={{position: 'relative', width: '100%', height: W * ratio, clipPath: frame === 'torn' ? tornClip(seed + 'in', 0.9) : undefined}}>
-            <Photo src={src} tone={tone} pos={pos} />
+            <Photo src={src} tone={tone} pos={pos} move={move} />
           </div>
           {caption && (
             <div style={{fontFamily: 'Elite', fontSize: W * 0.055, color: PAL.ink, textAlign: 'center', marginTop: W * 0.03}}>{caption}</div>

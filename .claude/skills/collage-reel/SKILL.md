@@ -198,3 +198,12 @@ Remotion dessine en vectoriel, donc le texte, les formes et les animations reste
 - 4K (2160×3840) : `--scale=2`.
 - 8K (4320×7680) : `--scale=4 --codec=h265 --crf=18 --concurrency=2` (H.264 ne monte pas proprement en 8K vertical ; compter ~10× le temps d'un rendu 1080p).
 - La limite, ce sont les photos : en 8K une image pleine largeur doit faire ≥ 4320 px. Télécharger en `--width 4000+` quand la source existe (Commons garde souvent les originaux), sinon agrandir les photos avant le rendu avec un upscaler IA (Real-ESRGAN `realesrgan-x4plus`, ou Topaz) puis remplacer les fichiers dans `public/`. Ne pas upscaler la vidéo finale : on re-rend en grand, c'est plus net.
+
+### Hook « énigme » (à proposer en premier)
+
+Le hook le plus fort est une question à laquelle le spectateur répond tout seul dans sa tête, suivie d'un retournement étrange :
+1. **Question évidente** : « Si je dis "le tableau le plus célèbre du monde"… tu réponds : la Joconde. »
+2. **Retournement** : « Mais en 1910, presque personne n'aurait dit ça. »
+3. **Mystère** : « Qu'est-ce qui a changé ? Quelqu'un l'a volée. »
+
+À l'écran : la question se tape lettre par lettre, un blanc « ____ » se remplit avec la réponse sur un temps fort, puis le retournement arrive barré ou en rouge. Tout fait affirmé dans le hook doit être vérifié (au moins une source sérieuse) : pas de chiffre inventé.

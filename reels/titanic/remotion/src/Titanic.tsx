@@ -264,6 +264,19 @@ export const Titanic: React.FC = () => {
       <Vignette strength={0.5} />
       <Captions words={words as any} y={79} />
       <Audio src={staticFile('vo.mp3')} volume={1} />
+      <Audio
+        src={staticFile('music.wav')}
+        volume={(f) => {
+          // duck under the voice, swell in the gaps
+          const t = f / fps;
+          let d = 99;
+          for (const w of words as {s: number; e: number}[]) {
+            d = Math.min(d, t < w.s ? w.s - t : t > w.e ? t - w.e : 0);
+          }
+          const k = Math.min(1, Math.max(0, (d - 0.15) / 0.5));
+          return 0.3 + 0.3 * k;
+        }}
+      />
     </AbsoluteFill>
   );
 };

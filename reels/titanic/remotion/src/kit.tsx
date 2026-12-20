@@ -166,10 +166,8 @@ export const World: React.FC<{dur: number; cam?: Cam; children: React.ReactNode}
       <AbsoluteFill
         style={{
           transformStyle: 'preserve-3d',
-          transform: `translate3d(${L(cam.x0, cam.x1)}px, ${L(cam.y0, cam.y1)}px, ${z}px) rotateX(${L(cam.rx0 ?? 0, cam.rx1 ?? 1.5)}deg) rotateY(${L(
-            cam.ry0 ?? -2,
-            cam.ry1 ?? 2
-          )}deg)`,
+          // flat camera: zoom + pan only (no rotation, which read as a page folding)
+          transform: `translate3d(${L(cam.x0, cam.x1)}px, ${L(cam.y0, cam.y1)}px, ${z}px)`,
         }}
       >
         {children}

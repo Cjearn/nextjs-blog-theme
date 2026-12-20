@@ -368,7 +368,7 @@ doc("Angebot", False)
 rl = wb.create_sheet("Rechnungsliste")
 rl.sheet_view.showGridLines = False
 rl.column_dimensions["A"].width = 3
-for col, w in zip("BCDEFGHI", [16, 14, 30, 14, 14, 14, 13, 13]):
+for col, w in zip("BCDEFGHI", [16, 17, 30, 14, 14, 14, 13, 16]):
     rl.column_dimensions[col].width = w
 title(rl, "Rechnungsliste", "Jede Rechnung eintragen. Sobald bezahlt: Zahlungsdatum eintragen – Status und Dashboard rechnen selbst.")
 header(rl, 4, "BCDEFGHI", ["Rechnungs-Nr.", "Rechnungsdatum", "Kunde", "Betrag (€)", "Fällig am", "Bezahlt am", "Status", "Tage überfällig"])

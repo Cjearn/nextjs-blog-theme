@@ -54,3 +54,13 @@ Repère : sur les modèles Google Sheets, les vendeurs se placent surtout entre 
 - Etsy : catégorie « Fichiers numériques », fichier livré = le ZIP.
 - Etsy exige d'indiquer si l'IA a servi à créer le produit : coche la déclaration d'aide de l'IA.
 - Images d'aperçu : facture, tableau de bord, rechnungsliste, « ce qui est inclus », compatibilité Excel / Google Sheets.
+
+## Images (dans cet ordre)
+1. rechnungsvorlage-kleinunternehmer-1.jpg — couverture (miniature dans les résultats Etsy)
+2. rechnungsvorlage-kleinunternehmer-2.jpg — la facture en 2 minutes
+3. rechnungsvorlage-kleinunternehmer-3.jpg — le tableau de bord et la limite de 25 000 €
+4. rechnungsvorlage-kleinunternehmer-4.jpg — tout ce qui est inclus
+5. rechnungsvorlage-kleinunternehmer-5.jpg — comment ça marche
+
+Format 2000 × 1600 px. Les propriétés de chaque JPEG (titre, objet, mots-clés EXIF/XMP) contiennent les mots-clés allemands.
+Texte alternatif à saisir sur Etsy pour chaque image : reprendre le titre de l'image (ex. « Rechnungsvorlage Kleinunternehmer – Excel & Google Sheets »).

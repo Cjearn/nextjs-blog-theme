@@ -1,0 +1,19 @@
+{
+  "name": "collage-reel-remotion",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render MonaLisa out/reel.mp4 --crf=16",
+    "render4k": "remotion render MonaLisa out/reel-4k.mp4 --scale=2 --crf=16",
+    "render8k": "remotion render MonaLisa out/reel-8k.mp4 --scale=4 --codec=h265 --crf=18 --concurrency=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.1.2"
+  }
+}

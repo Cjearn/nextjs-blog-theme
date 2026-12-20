@@ -180,3 +180,21 @@ l'utilisateur le demande**.
 - Un titre trop long passe sur 2 lignes, et un mot trop large est réduit
   automatiquement. Préfère 1 ou 2 mots.
 - Rendu trop lent : `--workers N`, ou moins de calques par scène.
+
+## Style « Studio » (Remotion, sans voix, calé sur le rythme)
+
+Deuxième moteur, pour le look « Reels Factory » : texte cinétique mot par mot sur chaque temps, détourages qui flottent en 3D, palette crème `#F4F1EA` / émeraude `#1F5C45` / citron `#C8F560`, sans-serif grasse (Inter 900) + serif italique (Instrument Serif). Modèle complet : `remotion-template/` (exemple : le vol de la Joconde).
+
+1. Copier `remotion-template/` dans `reels/<sujet>/remotion`, `npm install`, puis `bash scripts/fetch_fonts.sh` et ajouter `Inter.ttf`, `InstrumentSerif-Italic.ttf` (google/fonts sur raw.githubusercontent) dans `public/fonts/`.
+2. Images : `fetch_images.py` → `public/<id>/`. Détourer les sujets avec rembg (`isnet-general-use`) en PNG `cut_*.png`. Vérifier chaque détourage sur une planche (les photos de groupe et les bateaux lointains ratent souvent : les garder en carte).
+3. Musique : `python3 make_beat.py` (120 bpm = 15 images par temps à 30 i/s) écrit `music.wav`. Sons doux uniquement : pas de charleston, caisse claire filtrée, pas de saturation (les aigus « tch tch » piquent les oreilles). Gong sur la révélation, 2 temps de silence avant la chute.
+4. Script : liste `SHOTS` dans `MonaLisa.tsx`. Un plan = 4 à 8 temps, 2 à 4 mots-blocs, chaque mot a son temps `b`. Texte entre 10 % et 88 % de la hauteur.
+5. Vérifier : `node mlstills.mjs 0 100 400 …` (planche d'images) avant tout rendu complet. Le premier mot doit être visible à l'image 0.
+6. Rendu : `npx remotion render MonaLisa out/reel.mp4 --crf=16`, puis `loudnorm=I=-14:TP=-1.5`.
+
+### 4K / 8K
+
+Remotion dessine en vectoriel, donc le texte, les formes et les animations restent nets à toute taille : il suffit de multiplier la résolution au rendu.
+- 4K (2160×3840) : `--scale=2`.
+- 8K (4320×7680) : `--scale=4 --codec=h265 --crf=18 --concurrency=2` (H.264 ne monte pas proprement en 8K vertical ; compter ~10× le temps d'un rendu 1080p).
+- La limite, ce sont les photos : en 8K une image pleine largeur doit faire ≥ 4320 px. Télécharger en `--width 4000+` quand la source existe (Commons garde souvent les originaux), sinon agrandir les photos avant le rendu avec un upscaler IA (Real-ESRGAN `realesrgan-x4plus`, ou Topaz) puis remplacer les fichiers dans `public/`. Ne pas upscaler la vidéo finale : on re-rend en grand, c'est plus net.

@@ -7,7 +7,7 @@ from scipy.io import wavfile
 SR = 48000
 BPM = 120
 BEAT = 60 / BPM
-NBEATS = 92  # 46 s
+NBEATS = 84  # 42 s (voice-over is 40.2 s)
 N = int(SR * (NBEATS * BEAT + 2.0))
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(7)
@@ -98,39 +98,41 @@ prog = [[50, 57, 62, 65], [46, 53, 58, 62], [53, 57, 60, 65], [48, 55, 60, 64]]
 ost = [62, 65, 69, 65, 62, 65, 70, 65]
 
 accents = []
-DROP = (70, 72)  # beats of silence before the payoff
+DROP_T = (30.9, 32.05)  # seconds of silence before the payoff ("But…")
+GONGS_T = [17.32, 32.08]  # "A Louvre handyman", "Before"
 for b in range(NBEATS):
     t = b * BEAT
     bar = b // 4
     chord = prog[bar % 4]
-    if DROP[0] <= b < DROP[1]:
+    if DROP_T[0] - 0.01 <= t < DROP_T[1]:
         continue
     if b % 4 == 0:
         add(pad([hz(m) for m in chord], BEAT * 4), t, 0.5)
         add(pad([hz(chord[0] - 12)], BEAT * 4), t, 0.45)
     # kick: every beat from bar 2, boom on bar starts
-    if b >= 4 and b < 88:
+    if b >= 4 and b < 80:
         add(kick(boom=(b % 8 == 0)), t, 0.9 if b % 8 == 0 else 0.7)
     elif b < 4 and b % 2 == 0:
         add(kick(), t, 0.6)
-    if b >= 16 and b % 2 == 1 and b < 88:
+    if b >= 16 and b % 2 == 1 and b < 80:
         add(snare(), t, 0.55, 0.1)
     if b >= 8 and b < 88:
         pass  # hats removed (too harsh)
     # string-like ostinato on eighths
-    if b >= 4 and b < 88:
+    if b >= 4 and b < 80:
         for k in range(2):
             m = ost[(b * 2 + k) % 8] + (chord[0] - 50)
             add(pluck(hz(m)), t + k * BEAT / 2, 0.8 if k == 0 else 0.55, 0.25 * (1 if k else -1))
     accents.append({'b': b, 't': round(t, 3), 'strong': b % 4 == 0})
 
-add(gong(), 40 * BEAT, 0.9)
-add(gong(), 72 * BEAT, 1.0)
-add(kick(boom=True), 72 * BEAT, 1.1)
-add(riser(DROP[0] * BEAT - 66 * BEAT), 66 * BEAT, 0.8)
+add(gong(), GONGS_T[0], 0.9)
+add(kick(boom=True), GONGS_T[0], 0.9)
+add(gong(), GONGS_T[1], 1.0)
+add(kick(boom=True), GONGS_T[1], 1.1)
+add(riser(DROP_T[0] - 27.5), 27.5, 0.6)
 # final hit + tail
-add(kick(boom=True), 88 * BEAT, 1.0)
-add(pad([hz(m) for m in prog[0]], 3.5), 88 * BEAT, 0.7)
+add(kick(boom=True), 38.05, 1.0)
+add(pad([hz(m) for m in prog[0]], 3.5), 39.5, 0.7)
 
 # simple reverb (FFT conv with decaying noise IR)
 ir_n = int(SR * 1.6)
@@ -141,5 +143,5 @@ mix = np.stack([L2, R2], 1)
 mix = mix / (np.abs(mix).max() + 1e-9)
 mix = np.tanh(mix * 1.05) / np.tanh(1.05) * 0.89
 wavfile.write('public/ml/music.wav', SR, (mix * 32767).astype(np.int16))
-json.dump({'bpm': BPM, 'beat': BEAT, 'nbeats': NBEATS, 'gongs': [40, 72], 'drop': DROP}, open('public/ml/beats.json', 'w'))
+json.dump({'bpm': BPM, 'beat': BEAT, 'nbeats': NBEATS, 'gongs': GONGS_T, 'drop': DROP_T}, open('public/ml/beats.json', 'w'))
 print('ok', N / SR)

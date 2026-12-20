@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr" data-composition-variables='[]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root { --paper: #ECE2CD; --green: #78AA8C; --ground: #070b09; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #main { position: relative; width: 1080px; height: 1920px; overflow: hidden; --paper: #ECE2CD; --green: #78AA8C; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920">
+      <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1.html" data-start="0" data-duration="5.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2.html" data-start="5" data-duration="8.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:11"></div>
+      <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3.html" data-start="13" data-duration="9.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:12"></div>
+      <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4.html" data-start="22" data-duration="9.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:13"></div>
+      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="31" data-duration="10.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:14"></div>
+      <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="41" data-duration="9.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:15"></div>
+      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="50" data-duration="10.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:16"></div>
+      <div id="grain" data-composition-id="grain" data-composition-src="compositions/grain.html" data-start="0" data-duration="60" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:40"></div>
+      <div id="cap-s1" data-composition-id="cap-s1" data-composition-src="compositions/cap-s1.html" data-start="0" data-duration="5" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="cap-s2" data-composition-id="cap-s2" data-composition-src="compositions/cap-s2.html" data-start="5" data-duration="8" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="cap-s3" data-composition-id="cap-s3" data-composition-src="compositions/cap-s3.html" data-start="13" data-duration="9" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="cap-s4" data-composition-id="cap-s4" data-composition-src="compositions/cap-s4.html" data-start="22" data-duration="9" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="cap-s5" data-composition-id="cap-s5" data-composition-src="compositions/cap-s5.html" data-start="31" data-duration="10" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="cap-s6" data-composition-id="cap-s6" data-composition-src="compositions/cap-s6.html" data-start="41" data-duration="9" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="cap-s7" data-composition-id="cap-s7" data-composition-src="compositions/cap-s7.html" data-start="50" data-duration="10" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <audio id="voiceover" class="clip" src="assets/audio/voiceover.wav" data-start="0" data-duration="60" data-track-index="5" data-volume="1"></audio>
+      <audio id="ambience" class="clip" src="assets/audio/ambience.wav" data-start="0" data-duration="60" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="sfx0" class="clip" src="assets/audio/click_a.wav" data-start="21.70" data-duration="0.25" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="sfx1" class="clip" src="assets/audio/click_a.wav" data-start="35.03" data-duration="0.25" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="sfx2" class="clip" src="assets/audio/click_b.wav" data-start="36.82" data-duration="0.25" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="sfx3" class="clip" src="assets/audio/click_a.wav" data-start="38.41" data-duration="0.25" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="sfx4" class="clip" src="assets/audio/click_b.wav" data-start="39.95" data-duration="0.25" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="sfx5" class="clip" src="assets/audio/click_a.wav" data-start="47.32" data-duration="0.25" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="sfx6" class="clip" src="assets/audio/click_b.wav" data-start="48.40" data-duration="0.25" data-track-index="6" data-volume="0.5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

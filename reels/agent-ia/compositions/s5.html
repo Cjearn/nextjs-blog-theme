@@ -1,0 +1,85 @@
+<template>
+  <style>
+    
+#root{position:absolute;inset:0;overflow:hidden;font-family:Inter,sans-serif;color:var(--paper)}
+.cam{position:absolute;inset:0;transform-origin:540px 760px}
+.wall{position:absolute;inset:-60px;background:
+  linear-gradient(180deg,#0d1713 0%,#0a120f 55%,#070b09 100%)}
+.panels{position:absolute;inset:-60px;opacity:.55;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 180px)}
+.shaft{position:absolute;left:-200px;top:-300px;width:760px;height:1700px;transform:rotate(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(120,170,140,.07) 40%,rgba(120,170,140,.03) 70%,transparent)}
+.lamp{position:absolute;right:-180px;top:120px;width:760px;height:760px;border-radius:50%;
+  background:radial-gradient(circle,rgba(236,226,205,.10),rgba(236,226,205,0) 65%)}
+.desk{position:absolute;left:-60px;right:-60px;top:1290px;bottom:-60px;
+  background:linear-gradient(180deg,#2a2119 0,#1c160f 12%,#120e0a 100%);box-shadow:0 -2px 0 rgba(236,226,205,.10)}
+.desk:before{content:"";position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(178deg,rgba(255,255,255,.025) 0 3px,transparent 3px 26px)}
+.stand{position:absolute;left:470px;top:1060px;width:140px;height:220px;background:linear-gradient(90deg,#141714,#20241f 50%,#121512)}
+.foot{position:absolute;left:380px;top:1268px;width:320px;height:34px;border-radius:8px;background:linear-gradient(#262a24,#111310);box-shadow:0 18px 30px rgba(0,0,0,.6)}
+.keyboard{position:absolute;left:250px;top:1420px;width:580px;height:120px;border-radius:14px;background:linear-gradient(#24271f,#151711);
+  box-shadow:0 30px 40px rgba(0,0,0,.55);transform:perspective(900px) rotateX(48deg)}
+.keyboard:after{content:"";position:absolute;inset:16px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(236,226,205,.07) 0 34px,transparent 34px 40px),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 22px)}
+.monitor{position:absolute;left:66px;top:420px;width:948px;height:656px;border-radius:26px;background:#0c0e0c;
+  box-shadow:0 0 0 2px #1d211d inset,0 60px 90px rgba(0,0,0,.65),0 0 140px rgba(70,120,95,.10)}
+.screen{position:absolute;left:24px;top:24px;right:24px;bottom:24px;border-radius:12px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 40%,#13211b 0%,#0b1410 70%,#080d0b 100%)}
+.screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.05),transparent 35%)}
+.fg{position:absolute;inset:0;pointer-events:none}
+.plant{position:absolute;left:-120px;top:1120px;width:460px;filter:blur(5px);opacity:.95}
+.mug{position:absolute;right:-30px;top:1460px;width:230px;height:250px;border-radius:0 0 40px 40px;
+  background:linear-gradient(90deg,#1d1f1b,#3a3c35 45%,#191a17);filter:blur(4px);box-shadow:0 40px 60px rgba(0,0,0,.6)}
+.kw{position:absolute;left:120px;right:192px;top:300px;height:100px;text-align:center;font-family:'Playfair Display',serif;
+  font-size:80px;line-height:100px;letter-spacing:-1px;color:var(--paper)}
+.kw b{font-weight:400;color:var(--green)}
+.dim{position:absolute;inset:0;background:#000;pointer-events:none;opacity:0}
+#s1-dim{opacity:.35}
+
+.tool{position:absolute;width:396px;height:270px;border-radius:18px;padding:24px 28px;background:#0f1b16;border:1px solid rgba(120,170,140,.4);box-shadow:0 18px 30px rgba(0,0,0,.35)}
+.tool small{display:block;font-family:Inter;font-weight:700;font-size:24px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:20px}
+.ic{width:200px}
+.wave{display:flex;align-items:center;gap:10px;height:150px}
+.wave i{width:16px;border-radius:8px;background:#ECE2CD}
+.code div{height:16px;border-radius:8px;background:rgba(236,226,205,.55);margin:16px 0;transform-origin:0 50%}
+.code div:nth-child(2),.code div:nth-child(3){background:rgba(120,170,140,.8)}
+.rbar{margin-top:46px;height:22px;border-radius:11px;background:rgba(236,226,205,.12);overflow:hidden}
+#s5-prog{height:100%;width:100%;background:#78AA8C;transform-origin:0 50%}
+.rpct{margin-top:22px;font-family:Inter;font-size:30px;color:rgba(236,226,205,.75)}
+
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    
+  <div class="cam" id="s5-cam" data-layout-allow-overflow data-layout-ignore>
+    <div class="wall" id="s5-wall"><div class="panels"></div><div class="shaft"></div><div class="lamp"></div></div>
+    <div class="desk"></div>
+    <div class="stand"></div><div class="foot"></div>
+    <div class="keyboard"></div>
+    <div class="monitor" id="s5-mon"><div class="screen" id="s5-screen" data-layout-allow-overflow><div class="tool" id="s5-t0" style="left:40px;top:40px"><small>Images</small><svg viewBox="0 0 160 110" class="ic"><rect x="3" y="3" width="154" height="104" rx="10" fill="none" stroke="#ECE2CD" stroke-width="4"/><path d="M10 96 L60 46 L92 78 L112 58 L150 96Z" fill="#78AA8C"/><circle cx="118" cy="30" r="12" fill="#ECE2CD"/></svg></div><div class="tool" id="s5-t1" style="left:464px;top:40px"><small>Voix</small><div class="wave"><i id="s5-v0" style="height:20px"></i><i id="s5-v1" style="height:46px"></i><i id="s5-v2" style="height:70px"></i><i id="s5-v3" style="height:38px"></i><i id="s5-v4" style="height:84px"></i><i id="s5-v5" style="height:52px"></i><i id="s5-v6" style="height:28px"></i><i id="s5-v7" style="height:64px"></i><i id="s5-v8" style="height:40px"></i><i id="s5-v9" style="height:18px"></i><i id="s5-v10" style="height:56px"></i><i id="s5-v11" style="height:34px"></i></div></div><div class="tool" id="s5-t2" style="left:40px;top:330px"><small>Code</small><div class="code"><div id="s5-l0" style="width:70%"></div><div id="s5-l1" style="width:52%;margin-left:30px"></div><div id="s5-l2" style="width:62%;margin-left:30px"></div><div id="s5-l3" style="width:40%"></div></div></div><div class="tool" id="s5-t3" style="left:464px;top:330px"><small>Rendu</small><div class="rbar"><div id="s5-prog"></div></div><div class="rpct" id="s5-pct">rendu…</div></div></div></div>
+    <div class="fg" id="s5-fg"><svg class="plant" viewBox="0 0 460 820"><g fill="#0f2a1e">
+<path d="M220 820 C210 640 190 520 120 420 C170 470 205 520 232 600 C238 480 210 380 250 260 C250 380 262 470 250 600 C285 500 330 430 410 380 C350 460 300 540 270 820Z"/>
+<path d="M120 420 C60 360 30 300 10 220 C80 260 120 320 140 400Z" fill="#13331f"/>
+<path d="M250 260 C240 190 250 120 290 40 C310 120 300 190 262 270Z" fill="#163a26"/>
+<path d="M410 380 C440 330 470 300 520 280 C490 330 460 370 420 395Z" fill="#12301f"/>
+<path d="M170 560 C90 540 40 500 0 440 C80 450 140 490 185 540Z" fill="#0c2218"/></g></svg><div class="mug"></div></div>
+    <div class="dim" id="s5-dim"></div>
+  </div>
+  <div class="kw" id="s5-kw"><b>Outils</b></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+
+  tl.fromTo("#s5-cam", {scale: 1}, {scale: 1.045, duration: 10.60, ease: "none"}, 0);
+  tl.fromTo("#s5-wall", {x: 0}, {x: 14, duration: 10.60, ease: "none"}, 0);
+  tl.fromTo("#s5-fg", {x: 0, scale: 1.02}, {x: -46, scale: 1.07, duration: 10.60, ease: "none"}, 0);
+  tl.fromTo("#s5-cam", {opacity: 0, filter: "blur(14px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out"}, 0);
+  tl.fromTo("#s5-kw", {opacity: 0, y: 26, filter: "blur(10px)"}, {opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "expo.out"}, 2.09);
+  tl.fromTo("#s5-t0", {opacity: 0, y: 40, scale: 0.94, filter: "blur(8px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out"}, 3.98);
+  tl.fromTo("#s5-t1", {opacity: 0, y: 40, scale: 0.94, filter: "blur(8px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out"}, 5.77);
+  tl.fromTo("#s5-t2", {opacity: 0, y: 40, scale: 0.94, filter: "blur(8px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out"}, 7.36);
+  tl.fromTo("#s5-t3", {opacity: 0, y: 40, scale: 0.94, filter: "blur(8px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out"}, 8.90);
+
+  tl.fromTo("#s5-v0,#s5-v1,#s5-v2,#s5-v3,#s5-v4,#s5-v5,#s5-v6,#s5-v7,#s5-v8,#s5-v9,#s5-v10,#s5-v11", {scaleY: 0.25}, {scaleY: 1, duration: 0.35, stagger: {each: 0.05, yoyo: true, repeat: 7}, ease: "sine.inOut"}, 6.07);
+  tl.fromTo(["#s5-l0","#s5-l1","#s5-l2","#s5-l3"], {scaleX: 0}, {scaleX: 1, duration: 0.5, stagger: 0.25, ease: "power3.out"}, 7.66);
+  tl.fromTo("#s5-prog", {scaleX: 0}, {scaleX: 1, duration: 1.20, ease: "power2.inOut"}, 9.20);
+
+  window.__timelines["s5"] = tl;
+  </script>
+</template>

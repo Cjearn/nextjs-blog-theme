@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0}
+    .grp{position:absolute;left:120px;width:660px;top:1116px;height:128px;display:flex;align-items:center;justify-content:center;overflow:visible;opacity:0;visibility:hidden}
+    .grp p{max-width:640px;text-align:center;font-family:Inter,sans-serif;font-weight:700;font-size:40px;line-height:1.25;color:#ECE2CD;
+      padding:10px 22px;border-radius:14px;background:rgba(6,10,8,.42)}
+  </style>
+  <div id="root" data-composition-id="cap-s1" data-width="1080" data-height="1920">
+    <div class="grp" id="cg0"><p id="cgt0"><span id="cw0">Un</span> <span id="cw1">chatbot</span> <span id="cw2">répond</span> <span id="cw3">à</span> <span id="cw4">tes</span></p></div>
+    <div class="grp" id="cg1"><p id="cgt1"><span id="cw5">questions.</span></p></div>
+    <div class="grp" id="cg2"><p id="cgt2"><span id="cw6">Mais</span> <span id="cw7">un</span> <span id="cw8">agent</span> <span id="cw9">IA</span> <span id="cw10">peut</span></p></div>
+    <div class="grp" id="cg3"><p id="cgt3"><span id="cw11">aller</span> <span id="cw12">beaucoup</span> <span id="cw13">plus</span> <span id="cw14">loin.</span></p></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#cg0", {opacity: 1, visibility: "visible"}, 0.27);
+  tl.fromTo("#cgt0", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 0.27);
+  tl.to("#cgt0", {opacity: 0, duration: 0.12, ease: "power2.in"}, 1.27);
+  tl.set("#cg0", {opacity: 0, visibility: "hidden"}, 1.39);
+  tl.fromTo("#cw0", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 0.35);
+  tl.to("#cw0", {color: "#ECE2CD", duration: 0.15}, 0.52);
+  tl.fromTo("#cw1", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 0.52);
+  tl.to("#cw1", {color: "#ECE2CD", duration: 0.15}, 0.85);
+  tl.fromTo("#cw2", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 0.85);
+  tl.to("#cw2", {color: "#ECE2CD", duration: 0.15}, 1.09);
+  tl.fromTo("#cw3", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 1.16);
+  tl.fromTo("#cw4", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 1.29);
+  tl.set("#cg1", {opacity: 1, visibility: "visible"}, 1.41);
+  tl.fromTo("#cgt1", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 1.41);
+  tl.to("#cgt1", {opacity: 0, duration: 0.12, ease: "power2.in"}, 2.01);
+  tl.set("#cg1", {opacity: 0, visibility: "hidden"}, 2.13);
+  tl.fromTo("#cw5", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 1.49);
+  tl.to("#cw5", {color: "#ECE2CD", duration: 0.15}, 1.83);
+  tl.set("#cg2", {opacity: 1, visibility: "visible"}, 2.15);
+  tl.fromTo("#cgt2", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 2.15);
+  tl.to("#cgt2", {opacity: 0, duration: 0.12, ease: "power2.in"}, 3.09);
+  tl.set("#cg2", {opacity: 0, visibility: "hidden"}, 3.21);
+  tl.fromTo("#cw6", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 2.23);
+  tl.to("#cw6", {color: "#ECE2CD", duration: 0.15}, 2.47);
+  tl.fromTo("#cw7", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 2.47);
+  tl.to("#cw7", {color: "#ECE2CD", duration: 0.15}, 2.64);
+  tl.fromTo("#cw8", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 2.64);
+  tl.to("#cw8", {color: "#ECE2CD", duration: 0.15}, 2.90);
+  tl.fromTo("#cw9", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 2.90);
+  tl.fromTo("#cw10", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 3.07);
+  tl.set("#cg3", {opacity: 1, visibility: "visible"}, 3.23);
+  tl.fromTo("#cgt3", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.25, ease: "power3.out"}, 3.23);
+  tl.to("#cgt3", {opacity: 0, duration: 0.12, ease: "power2.in"}, 4.58);
+  tl.set("#cg3", {opacity: 0, visibility: "hidden"}, 4.70);
+  tl.fromTo("#cw11", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 3.31);
+  tl.to("#cw11", {color: "#ECE2CD", duration: 0.15}, 3.58);
+  tl.fromTo("#cw12", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 3.58);
+  tl.to("#cw12", {color: "#ECE2CD", duration: 0.15}, 3.95);
+  tl.fromTo("#cw13", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 3.95);
+  tl.to("#cw13", {color: "#ECE2CD", duration: 0.15}, 4.18);
+  tl.fromTo("#cw14", {color: "#ECE2CD"}, {color: "#9CC8AC", duration: 0.12}, 4.18);
+  tl.to("#cw14", {color: "#ECE2CD", duration: 0.15}, 4.40);
+  window.__timelines["cap-s1"] = tl;
+  </script>
+</template>

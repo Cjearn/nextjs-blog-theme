@@ -1,0 +1,980 @@
+{
+ "note": "Estimated timing for the placeholder voice-over. Replace with real word timestamps after recording (see README).",
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 5,
+   "keyword": null,
+   "text": "Un chatbot répond à tes questions. Mais un agent IA peut aller beaucoup plus loin."
+  },
+  {
+   "id": "s2",
+   "start": 5,
+   "end": 13,
+   "keyword": "Objectif",
+   "text": "Au lieu de simplement générer une réponse, il reçoit un objectif. Par exemple : créer une vidéo pour présenter une nouvelle marque."
+  },
+  {
+   "id": "s3",
+   "start": 13,
+   "end": 22,
+   "keyword": "Objectif",
+   "text": "Première étape : il comprend le brief. Il identifie le public, le ton, le format et le message principal."
+  },
+  {
+   "id": "s4",
+   "start": 22,
+   "end": 31,
+   "keyword": "Plan",
+   "text": "Ensuite, il construit un plan. Il imagine les scènes, écrit le texte et choisit le rythme de la vidéo."
+  },
+  {
+   "id": "s5",
+   "start": 31,
+   "end": 41,
+   "keyword": "Outils",
+   "text": "Puis il utilise différents outils : un générateur d’images, un système de voix, un éditeur de code et un moteur de rendu."
+  },
+  {
+   "id": "s6",
+   "start": 41,
+   "end": 50,
+   "keyword": "Vérification",
+   "text": "Enfin, il vérifie le résultat. Il détecte les erreurs, améliore les transitions et ajuste la vidéo."
+  },
+  {
+   "id": "s7",
+   "start": 50,
+   "end": 60,
+   "keyword": "Résultat",
+   "text": "La différence est simple : un chatbot te donne une réponse. Un agent IA transforme une intention en résultat."
+  }
+ ],
+ "words": [
+  {
+   "id": "w0",
+   "text": "Un",
+   "start": 0.35,
+   "end": 0.52,
+   "scene": "s1"
+  },
+  {
+   "id": "w1",
+   "text": "chatbot",
+   "start": 0.52,
+   "end": 0.85,
+   "scene": "s1"
+  },
+  {
+   "id": "w2",
+   "text": "répond",
+   "start": 0.85,
+   "end": 1.16,
+   "scene": "s1"
+  },
+  {
+   "id": "w3",
+   "text": "à",
+   "start": 1.16,
+   "end": 1.29,
+   "scene": "s1"
+  },
+  {
+   "id": "w4",
+   "text": "tes",
+   "start": 1.29,
+   "end": 1.49,
+   "scene": "s1"
+  },
+  {
+   "id": "w5",
+   "text": "questions.",
+   "start": 1.49,
+   "end": 1.93,
+   "scene": "s1"
+  },
+  {
+   "id": "w6",
+   "text": "Mais",
+   "start": 2.23,
+   "end": 2.47,
+   "scene": "s1"
+  },
+  {
+   "id": "w7",
+   "text": "un",
+   "start": 2.47,
+   "end": 2.64,
+   "scene": "s1"
+  },
+  {
+   "id": "w8",
+   "text": "agent",
+   "start": 2.64,
+   "end": 2.9,
+   "scene": "s1"
+  },
+  {
+   "id": "w9",
+   "text": "IA",
+   "start": 2.9,
+   "end": 3.07,
+   "scene": "s1"
+  },
+  {
+   "id": "w10",
+   "text": "peut",
+   "start": 3.07,
+   "end": 3.31,
+   "scene": "s1"
+  },
+  {
+   "id": "w11",
+   "text": "aller",
+   "start": 3.31,
+   "end": 3.58,
+   "scene": "s1"
+  },
+  {
+   "id": "w12",
+   "text": "beaucoup",
+   "start": 3.58,
+   "end": 3.95,
+   "scene": "s1"
+  },
+  {
+   "id": "w13",
+   "text": "plus",
+   "start": 3.95,
+   "end": 4.18,
+   "scene": "s1"
+  },
+  {
+   "id": "w14",
+   "text": "loin.",
+   "start": 4.18,
+   "end": 4.45,
+   "scene": "s1"
+  },
+  {
+   "id": "w15",
+   "text": "Au",
+   "start": 5.35,
+   "end": 5.53,
+   "scene": "s2"
+  },
+  {
+   "id": "w16",
+   "text": "lieu",
+   "start": 5.53,
+   "end": 5.79,
+   "scene": "s2"
+  },
+  {
+   "id": "w17",
+   "text": "de",
+   "start": 5.79,
+   "end": 5.98,
+   "scene": "s2"
+  },
+  {
+   "id": "w18",
+   "text": "simplement",
+   "start": 5.98,
+   "end": 6.45,
+   "scene": "s2"
+  },
+  {
+   "id": "w19",
+   "text": "générer",
+   "start": 6.45,
+   "end": 6.82,
+   "scene": "s2"
+  },
+  {
+   "id": "w20",
+   "text": "une",
+   "start": 6.82,
+   "end": 7.04,
+   "scene": "s2"
+  },
+  {
+   "id": "w21",
+   "text": "réponse,",
+   "start": 7.04,
+   "end": 7.45,
+   "scene": "s2"
+  },
+  {
+   "id": "w22",
+   "text": "il",
+   "start": 7.59,
+   "end": 7.78,
+   "scene": "s2"
+  },
+  {
+   "id": "w23",
+   "text": "reçoit",
+   "start": 7.78,
+   "end": 8.11,
+   "scene": "s2"
+  },
+  {
+   "id": "w24",
+   "text": "un",
+   "start": 8.11,
+   "end": 8.29,
+   "scene": "s2"
+  },
+  {
+   "id": "w25",
+   "text": "objectif.",
+   "start": 8.29,
+   "end": 8.73,
+   "scene": "s2"
+  },
+  {
+   "id": "w26",
+   "text": "Par",
+   "start": 9.07,
+   "end": 9.29,
+   "scene": "s2"
+  },
+  {
+   "id": "w27",
+   "text": "exemple",
+   "start": 9.29,
+   "end": 9.65,
+   "scene": "s2"
+  },
+  {
+   "id": "w28",
+   "text": ":",
+   "start": 9.65,
+   "end": 9.8,
+   "scene": "s2"
+  },
+  {
+   "id": "w29",
+   "text": "créer",
+   "start": 9.95,
+   "end": 10.24,
+   "scene": "s2"
+  },
+  {
+   "id": "w30",
+   "text": "une",
+   "start": 10.24,
+   "end": 10.46,
+   "scene": "s2"
+  },
+  {
+   "id": "w31",
+   "text": "vidéo",
+   "start": 10.46,
+   "end": 10.76,
+   "scene": "s2"
+  },
+  {
+   "id": "w32",
+   "text": "pour",
+   "start": 10.76,
+   "end": 11.02,
+   "scene": "s2"
+  },
+  {
+   "id": "w33",
+   "text": "présenter",
+   "start": 11.02,
+   "end": 11.46,
+   "scene": "s2"
+  },
+  {
+   "id": "w34",
+   "text": "une",
+   "start": 11.46,
+   "end": 11.68,
+   "scene": "s2"
+  },
+  {
+   "id": "w35",
+   "text": "nouvelle",
+   "start": 11.68,
+   "end": 12.08,
+   "scene": "s2"
+  },
+  {
+   "id": "w36",
+   "text": "marque.",
+   "start": 12.08,
+   "end": 12.45,
+   "scene": "s2"
+  },
+  {
+   "id": "w37",
+   "text": "Première",
+   "start": 13.35,
+   "end": 13.89,
+   "scene": "s3"
+  },
+  {
+   "id": "w38",
+   "text": "étape",
+   "start": 13.89,
+   "end": 14.28,
+   "scene": "s3"
+  },
+  {
+   "id": "w39",
+   "text": ":",
+   "start": 14.28,
+   "end": 14.48,
+   "scene": "s3"
+  },
+  {
+   "id": "w40",
+   "text": "il",
+   "start": 14.68,
+   "end": 14.92,
+   "scene": "s3"
+  },
+  {
+   "id": "w41",
+   "text": "comprend",
+   "start": 14.92,
+   "end": 15.46,
+   "scene": "s3"
+  },
+  {
+   "id": "w42",
+   "text": "le",
+   "start": 15.46,
+   "end": 15.71,
+   "scene": "s3"
+  },
+  {
+   "id": "w43",
+   "text": "brief.",
+   "start": 15.71,
+   "end": 16.15,
+   "scene": "s3"
+  },
+  {
+   "id": "w44",
+   "text": "Il",
+   "start": 16.59,
+   "end": 16.84,
+   "scene": "s3"
+  },
+  {
+   "id": "w45",
+   "text": "identifie",
+   "start": 16.84,
+   "end": 17.42,
+   "scene": "s3"
+  },
+  {
+   "id": "w46",
+   "text": "le",
+   "start": 17.42,
+   "end": 17.67,
+   "scene": "s3"
+  },
+  {
+   "id": "w47",
+   "text": "public,",
+   "start": 17.67,
+   "end": 18.16,
+   "scene": "s3"
+  },
+  {
+   "id": "w48",
+   "text": "le",
+   "start": 18.36,
+   "end": 18.6,
+   "scene": "s3"
+  },
+  {
+   "id": "w49",
+   "text": "ton,",
+   "start": 18.6,
+   "end": 18.95,
+   "scene": "s3"
+  },
+  {
+   "id": "w50",
+   "text": "le",
+   "start": 19.14,
+   "end": 19.39,
+   "scene": "s3"
+  },
+  {
+   "id": "w51",
+   "text": "format",
+   "start": 19.39,
+   "end": 19.83,
+   "scene": "s3"
+  },
+  {
+   "id": "w52",
+   "text": "et",
+   "start": 19.83,
+   "end": 20.08,
+   "scene": "s3"
+  },
+  {
+   "id": "w53",
+   "text": "le",
+   "start": 20.08,
+   "end": 20.32,
+   "scene": "s3"
+  },
+  {
+   "id": "w54",
+   "text": "message",
+   "start": 20.32,
+   "end": 20.81,
+   "scene": "s3"
+  },
+  {
+   "id": "w55",
+   "text": "principal.",
+   "start": 20.81,
+   "end": 21.45,
+   "scene": "s3"
+  },
+  {
+   "id": "w56",
+   "text": "Ensuite,",
+   "start": 22.35,
+   "end": 22.91,
+   "scene": "s4"
+  },
+  {
+   "id": "w57",
+   "text": "il",
+   "start": 23.12,
+   "end": 23.38,
+   "scene": "s4"
+  },
+  {
+   "id": "w58",
+   "text": "construit",
+   "start": 23.38,
+   "end": 23.99,
+   "scene": "s4"
+  },
+  {
+   "id": "w59",
+   "text": "un",
+   "start": 23.99,
+   "end": 24.25,
+   "scene": "s4"
+  },
+  {
+   "id": "w60",
+   "text": "plan.",
+   "start": 24.25,
+   "end": 24.66,
+   "scene": "s4"
+  },
+  {
+   "id": "w61",
+   "text": "Il",
+   "start": 25.12,
+   "end": 25.37,
+   "scene": "s4"
+  },
+  {
+   "id": "w62",
+   "text": "imagine",
+   "start": 25.37,
+   "end": 25.89,
+   "scene": "s4"
+  },
+  {
+   "id": "w63",
+   "text": "les",
+   "start": 25.89,
+   "end": 26.19,
+   "scene": "s4"
+  },
+  {
+   "id": "w64",
+   "text": "scènes,",
+   "start": 26.19,
+   "end": 26.71,
+   "scene": "s4"
+  },
+  {
+   "id": "w65",
+   "text": "écrit",
+   "start": 26.91,
+   "end": 27.32,
+   "scene": "s4"
+  },
+  {
+   "id": "w66",
+   "text": "le",
+   "start": 27.32,
+   "end": 27.58,
+   "scene": "s4"
+  },
+  {
+   "id": "w67",
+   "text": "texte",
+   "start": 27.58,
+   "end": 27.99,
+   "scene": "s4"
+  },
+  {
+   "id": "w68",
+   "text": "et",
+   "start": 27.99,
+   "end": 28.25,
+   "scene": "s4"
+  },
+  {
+   "id": "w69",
+   "text": "choisit",
+   "start": 28.25,
+   "end": 28.76,
+   "scene": "s4"
+  },
+  {
+   "id": "w70",
+   "text": "le",
+   "start": 28.76,
+   "end": 29.01,
+   "scene": "s4"
+  },
+  {
+   "id": "w71",
+   "text": "rythme",
+   "start": 29.01,
+   "end": 29.48,
+   "scene": "s4"
+  },
+  {
+   "id": "w72",
+   "text": "de",
+   "start": 29.48,
+   "end": 29.73,
+   "scene": "s4"
+  },
+  {
+   "id": "w73",
+   "text": "la",
+   "start": 29.73,
+   "end": 29.99,
+   "scene": "s4"
+  },
+  {
+   "id": "w74",
+   "text": "vidéo.",
+   "start": 29.99,
+   "end": 30.45,
+   "scene": "s4"
+  },
+  {
+   "id": "w75",
+   "text": "Puis",
+   "start": 31.35,
+   "end": 31.7,
+   "scene": "s5"
+  },
+  {
+   "id": "w76",
+   "text": "il",
+   "start": 31.7,
+   "end": 31.95,
+   "scene": "s5"
+  },
+  {
+   "id": "w77",
+   "text": "utilise",
+   "start": 31.95,
+   "end": 32.44,
+   "scene": "s5"
+  },
+  {
+   "id": "w78",
+   "text": "différents",
+   "start": 32.44,
+   "end": 33.09,
+   "scene": "s5"
+  },
+  {
+   "id": "w79",
+   "text": "outils",
+   "start": 33.09,
+   "end": 33.54,
+   "scene": "s5"
+  },
+  {
+   "id": "w80",
+   "text": ":",
+   "start": 33.54,
+   "end": 33.74,
+   "scene": "s5"
+  },
+  {
+   "id": "w81",
+   "text": "un",
+   "start": 34.18,
+   "end": 34.43,
+   "scene": "s5"
+  },
+  {
+   "id": "w82",
+   "text": "générateur",
+   "start": 34.43,
+   "end": 35.08,
+   "scene": "s5"
+  },
+  {
+   "id": "w83",
+   "text": "d’images,",
+   "start": 35.08,
+   "end": 35.68,
+   "scene": "s5"
+  },
+  {
+   "id": "w84",
+   "text": "un",
+   "start": 35.88,
+   "end": 36.12,
+   "scene": "s5"
+  },
+  {
+   "id": "w85",
+   "text": "système",
+   "start": 36.12,
+   "end": 36.62,
+   "scene": "s5"
+  },
+  {
+   "id": "w86",
+   "text": "de",
+   "start": 36.62,
+   "end": 36.87,
+   "scene": "s5"
+  },
+  {
+   "id": "w87",
+   "text": "voix,",
+   "start": 36.87,
+   "end": 37.27,
+   "scene": "s5"
+  },
+  {
+   "id": "w88",
+   "text": "un",
+   "start": 37.47,
+   "end": 37.72,
+   "scene": "s5"
+  },
+  {
+   "id": "w89",
+   "text": "éditeur",
+   "start": 37.72,
+   "end": 38.21,
+   "scene": "s5"
+  },
+  {
+   "id": "w90",
+   "text": "de",
+   "start": 38.21,
+   "end": 38.46,
+   "scene": "s5"
+  },
+  {
+   "id": "w91",
+   "text": "code",
+   "start": 38.46,
+   "end": 38.81,
+   "scene": "s5"
+  },
+  {
+   "id": "w92",
+   "text": "et",
+   "start": 38.81,
+   "end": 39.06,
+   "scene": "s5"
+  },
+  {
+   "id": "w93",
+   "text": "un",
+   "start": 39.06,
+   "end": 39.31,
+   "scene": "s5"
+  },
+  {
+   "id": "w94",
+   "text": "moteur",
+   "start": 39.31,
+   "end": 39.75,
+   "scene": "s5"
+  },
+  {
+   "id": "w95",
+   "text": "de",
+   "start": 39.75,
+   "end": 40.0,
+   "scene": "s5"
+  },
+  {
+   "id": "w96",
+   "text": "rendu.",
+   "start": 40.0,
+   "end": 40.45,
+   "scene": "s5"
+  },
+  {
+   "id": "w97",
+   "text": "Enfin,",
+   "start": 41.35,
+   "end": 41.84,
+   "scene": "s6"
+  },
+  {
+   "id": "w98",
+   "text": "il",
+   "start": 42.06,
+   "end": 42.33,
+   "scene": "s6"
+  },
+  {
+   "id": "w99",
+   "text": "vérifie",
+   "start": 42.33,
+   "end": 42.87,
+   "scene": "s6"
+  },
+  {
+   "id": "w100",
+   "text": "le",
+   "start": 42.87,
+   "end": 43.14,
+   "scene": "s6"
+  },
+  {
+   "id": "w101",
+   "text": "résultat.",
+   "start": 43.14,
+   "end": 43.8,
+   "scene": "s6"
+  },
+  {
+   "id": "w102",
+   "text": "Il",
+   "start": 44.29,
+   "end": 44.56,
+   "scene": "s6"
+  },
+  {
+   "id": "w103",
+   "text": "détecte",
+   "start": 44.56,
+   "end": 45.1,
+   "scene": "s6"
+  },
+  {
+   "id": "w104",
+   "text": "les",
+   "start": 45.1,
+   "end": 45.43,
+   "scene": "s6"
+  },
+  {
+   "id": "w105",
+   "text": "erreurs,",
+   "start": 45.43,
+   "end": 46.03,
+   "scene": "s6"
+  },
+  {
+   "id": "w106",
+   "text": "améliore",
+   "start": 46.24,
+   "end": 46.84,
+   "scene": "s6"
+  },
+  {
+   "id": "w107",
+   "text": "les",
+   "start": 46.84,
+   "end": 47.17,
+   "scene": "s6"
+  },
+  {
+   "id": "w108",
+   "text": "transitions",
+   "start": 47.17,
+   "end": 47.93,
+   "scene": "s6"
+  },
+  {
+   "id": "w109",
+   "text": "et",
+   "start": 47.93,
+   "end": 48.2,
+   "scene": "s6"
+  },
+  {
+   "id": "w110",
+   "text": "ajuste",
+   "start": 48.2,
+   "end": 48.69,
+   "scene": "s6"
+  },
+  {
+   "id": "w111",
+   "text": "la",
+   "start": 48.69,
+   "end": 48.96,
+   "scene": "s6"
+  },
+  {
+   "id": "w112",
+   "text": "vidéo.",
+   "start": 48.96,
+   "end": 49.45,
+   "scene": "s6"
+  },
+  {
+   "id": "w113",
+   "text": "La",
+   "start": 50.35,
+   "end": 50.59,
+   "scene": "s7"
+  },
+  {
+   "id": "w114",
+   "text": "différence",
+   "start": 50.59,
+   "end": 51.22,
+   "scene": "s7"
+  },
+  {
+   "id": "w115",
+   "text": "est",
+   "start": 51.22,
+   "end": 51.51,
+   "scene": "s7"
+  },
+  {
+   "id": "w116",
+   "text": "simple",
+   "start": 51.51,
+   "end": 51.95,
+   "scene": "s7"
+  },
+  {
+   "id": "w117",
+   "text": ":",
+   "start": 51.95,
+   "end": 52.14,
+   "scene": "s7"
+  },
+  {
+   "id": "w118",
+   "text": "un",
+   "start": 52.58,
+   "end": 52.82,
+   "scene": "s7"
+  },
+  {
+   "id": "w119",
+   "text": "chatbot",
+   "start": 52.82,
+   "end": 53.31,
+   "scene": "s7"
+  },
+  {
+   "id": "w120",
+   "text": "te",
+   "start": 53.31,
+   "end": 53.55,
+   "scene": "s7"
+  },
+  {
+   "id": "w121",
+   "text": "donne",
+   "start": 53.55,
+   "end": 53.94,
+   "scene": "s7"
+  },
+  {
+   "id": "w122",
+   "text": "une",
+   "start": 53.94,
+   "end": 54.23,
+   "scene": "s7"
+  },
+  {
+   "id": "w123",
+   "text": "réponse.",
+   "start": 54.23,
+   "end": 54.76,
+   "scene": "s7"
+  },
+  {
+   "id": "w124",
+   "text": "Un",
+   "start": 55.2,
+   "end": 55.44,
+   "scene": "s7"
+  },
+  {
+   "id": "w125",
+   "text": "agent",
+   "start": 55.44,
+   "end": 55.83,
+   "scene": "s7"
+  },
+  {
+   "id": "w126",
+   "text": "IA",
+   "start": 55.83,
+   "end": 56.07,
+   "scene": "s7"
+  },
+  {
+   "id": "w127",
+   "text": "transforme",
+   "start": 56.07,
+   "end": 56.7,
+   "scene": "s7"
+  },
+  {
+   "id": "w128",
+   "text": "une",
+   "start": 56.7,
+   "end": 56.99,
+   "scene": "s7"
+  },
+  {
+   "id": "w129",
+   "text": "intention",
+   "start": 56.99,
+   "end": 57.58,
+   "scene": "s7"
+  },
+  {
+   "id": "w130",
+   "text": "en",
+   "start": 57.58,
+   "end": 57.82,
+   "scene": "s7"
+  },
+  {
+   "id": "w131",
+   "text": "résultat.",
+   "start": 57.82,
+   "end": 58.4,
+   "scene": "s7"
+  }
+ ]
+}

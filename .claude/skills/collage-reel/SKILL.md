@@ -55,18 +55,23 @@ chute et un CTA.
 
 Les sources, par ordre de préférence :
 1. **Les fichiers de l'utilisateur.**
-2. **Wikimedia Commons, domaine public ou CC0** :
+2. **Archives libres de droits, sans clé** :
    `python3 <skill>/scripts/fetch_images.py "Titanic 1912" -n 4 -o assets/s1`
-   Fais tes requêtes en anglais, avec une époque ou une date. Le script écrit
-   `credits.json`. `--allow-by` accepte aussi les CC BY, à créditer alors dans la
-   légende du post.
+   Le script cherche d'abord dans la **Library of Congress** (millions de photos
+   d'archive, seulement celles marquées « No known restrictions on
+   publication »), puis dans **Wikimedia Commons** (domaine public ou CC0). Fais
+   tes requêtes en anglais, avec une époque ou une date. Le script écrit
+   `credits.json`. `--source loc|commons` force une source. `--allow-by` accepte
+   aussi les CC BY de Commons, à créditer alors dans la légende. Réseau
+   nécessaire : `www.loc.gov`, `tile.loc.gov`, et en option `commons.wikimedia.org`
+   et `upload.wikimedia.org`.
 3. **Génération d'image** (ElevenLabs `creative_generate_image`, vidIQ
    `vidiq_image_generate`, Flora…) avec un prompt du type *"vintage archival
    black and white photograph, 1920s, film grain, [sujet]"*. Ne génère jamais
    une fausse photo d'une personne réelle ou d'un événement réel présentée comme
    authentique.
 
-**Si `fetch_images.py` échoue** (code 3 = limite Wikimedia, ou réseau bloqué),
+**Si `fetch_images.py` ne trouve rien** (code 2 = rien de libre, code 3 = limite de débit ou réseau bloqué),
 ne t'arrête pas et ne relance pas en boucle. Passe tout de suite à l'option 3 pour
 toutes les scènes. Pour garder un style cohérent, utilise le même gabarit de
 prompt partout :

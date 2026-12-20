@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Find and download public-domain / CC0 archival pictures from Wikimedia Commons.
+Find and download public-domain / unrestricted archival pictures from the\nLibrary of Congress (no key needed) and Wikimedia Commons.
 
     python3 fetch_images.py "Titanic 1912" -n 4 -o assets/scene1
     python3 fetch_images.py "Paris 1920 street" -n 3 -o assets/s2 --allow-by
@@ -90,29 +90,9 @@ def search(query, limit, width):
     return pages
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("query")
-    ap.add_argument("-n", type=int, default=4, help="how many pictures to keep")
-    ap.add_argument("-o", "--out", default="assets")
-    ap.add_argument("--width", type=int, default=1600)
-    ap.add_argument("--min-side", type=int, default=700)
-    ap.add_argument("--allow-by", action="store_true", help="also keep CC BY / BY-SA (credit required)")
-    a = ap.parse_args()
-
-    os.makedirs(a.out, exist_ok=True)
-    cred_path = os.path.join(a.out, "credits.json")
-    credits = json.load(open(cred_path)) if os.path.exists(cred_path) else []
-    kept = 0
-    try:
-        pages = search(a.query, a.n, a.width)
-    except RateLimited:
-        print("Wikimedia rate limit (429). Set COLLAGE_REEL_UA with a contact, wait a few minutes, "
-              "or use user pictures / image generation instead.", file=sys.stderr)
-        sys.exit(3)
-    for p in pages:
-        if kept >= a.n:
-            break
+def commons_candidates(a):
+    """Yield (url, ext, credit dict) for free Wikimedia Commons files."""
+    for p in search(a.query, a.n, a.width):
         ii = (p.get("imageinfo") or [{}])[0]
         if ii.get("mime") not in ("image/jpeg", "image/png", "image/tiff", "image/webp"):
             continue
@@ -123,22 +103,7 @@ def main():
         free = bool(FREE.match(lic))
         if not free and not (a.allow_by and BY.match(lic)):
             continue
-        url = ii.get("thumburl") or ii.get("url")
-        ext = ".png" if ii.get("mime") == "image/png" else ".jpg"
-        slug = re.sub(r"[^a-z0-9]+", "_", a.query.lower()).strip("_")[:30]
-        name = f"{slug}_{kept + 1}{ext}"
-        path = os.path.join(a.out, name)
-        time.sleep(0.5)  # be polite to upload.wikimedia.org
-        try:
-            data = get(url)
-            with open(path, "wb") as f:
-                f.write(data)
-        except Exception as e:  # noqa
-            print(f"skip {p.get('title')}: {e}", file=sys.stderr)
-            continue
-        kept += 1
-        credits.append({
-            "file": name,
+        yield (ii.get("thumburl") or ii.get("url"), ".png" if ii.get("mime") == "image/png" else ".jpg", {
             "title": p.get("title"),
             "author": strip_tags(md.get("Artist", {}).get("value", "")),
             "license": lic,
@@ -147,11 +112,114 @@ def main():
             "date": strip_tags(md.get("DateTimeOriginal", {}).get("value", "")),
             "description": strip_tags(md.get("ImageDescription", {}).get("value", ""))[:200],
         })
-        print(f"{path}\t{lic}\t{p.get('title')}")
+
+
+LOC = "https://www.loc.gov/photos/"
+LOC_FREE = re.compile(r"no known restrictions|public domain|no known copyright", re.I)
+
+
+def loc_best_image(urls, min_side):
+    best, area = None, 0
+    for u in urls or []:
+        m = re.search(r"#h=(\d+)&w=(\d+)", u)
+        base = u.split("#")[0]
+        if not base.lower().endswith((".jpg", ".jpeg", ".png")) or not m:
+            continue
+        h, w = int(m.group(1)), int(m.group(2))
+        if h * w > area:
+            best, area, side = base, h * w, min(h, w)
+    if best and area and side >= min_side:
+        return best
+    return None
+
+
+def loc_candidates(a):
+    """Yield (url, ext, credit dict) for Library of Congress photos with no known restrictions."""
+    params = {"q": a.query, "fo": "json", "c": str(min(100, a.n * 8)), "fa": "online-format:image"}
+    data = json.loads(get(LOC + "?" + urllib.parse.urlencode(params)))
+    for r in data.get("results", []):
+        if r.get("access_restricted") or not r.get("unrestricted", True):
+            continue
+        img = loc_best_image(r.get("image_url"), a.min_side)
+        if not img:
+            continue
+        item_url = r.get("url") or r.get("id")
+        if not item_url:
+            continue
+        time.sleep(0.3)
+        try:
+            item = json.loads(get(item_url.rstrip("/") + "/?fo=json")).get("item", {})
+        except Exception:
+            continue
+        adv = item.get("rights_advisory") or item.get("rights_information") or ""
+        if isinstance(adv, list):
+            adv = " ".join(map(str, adv))
+        if not LOC_FREE.search(strip_tags(adv)):
+            continue
+        creator = item.get("creators") or item.get("contributor_names") or r.get("contributor") or ""
+        if isinstance(creator, list):
+            creator = ", ".join(c.get("title", str(c)) if isinstance(c, dict) else str(c) for c in creator[:2])
+        yield (img, ".png" if img.lower().endswith(".png") else ".jpg", {
+            "title": r.get("title"),
+            "author": strip_tags(str(creator)),
+            "license": strip_tags(adv),
+            "credit_required": False,
+            "source": item_url,
+            "date": r.get("date", ""),
+            "description": strip_tags(" ".join(r.get("description") or []))[:200],
+        })
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("query")
+    ap.add_argument("-n", type=int, default=4, help="how many pictures to keep")
+    ap.add_argument("-o", "--out", default="assets")
+    ap.add_argument("--source", choices=["auto", "loc", "commons"], default="auto",
+                    help="auto = Library of Congress first, then Wikimedia Commons")
+    ap.add_argument("--width", type=int, default=1600)
+    ap.add_argument("--min-side", type=int, default=700)
+    ap.add_argument("--allow-by", action="store_true", help="Commons: also keep CC BY / BY-SA (credit required)")
+    a = ap.parse_args()
+
+    os.makedirs(a.out, exist_ok=True)
+    cred_path = os.path.join(a.out, "credits.json")
+    credits = json.load(open(cred_path)) if os.path.exists(cred_path) else []
+    slug = re.sub(r"[^a-z0-9]+", "_", a.query.lower()).strip("_")[:30]
+    start = sum(1 for c in credits if c.get("file", "").startswith(slug + "_"))
+    kept = 0
+    sources = {"auto": ["loc", "commons"], "loc": ["loc"], "commons": ["commons"]}[a.source]
+    gens = {"loc": loc_candidates, "commons": commons_candidates}
+    rate_limited = False
+    for src in sources:
+        if kept >= a.n:
+            break
+        try:
+            for url, ext, meta in gens[src](a):
+                if kept >= a.n:
+                    break
+                name = f"{slug}_{start + kept + 1}{ext}"
+                path = os.path.join(a.out, name)
+                time.sleep(0.5)
+                try:
+                    data = get(url)
+                    with open(path, "wb") as f:
+                        f.write(data)
+                except Exception as e:  # noqa
+                    print(f"skip {meta.get('title')}: {e}", file=sys.stderr)
+                    continue
+                kept += 1
+                credits.append(dict(file=name, provider=src, **meta))
+                print(f"{path}\t{src}\t{meta['license'][:40]}\t{(meta.get('title') or '')[:70]}")
+        except RateLimited:
+            rate_limited = True
+            print(f"{src}: rate limited (429), skipping this source", file=sys.stderr)
+        except Exception as e:  # network blocked, bad JSON...
+            print(f"{src}: unavailable ({e}), skipping this source", file=sys.stderr)
     json.dump(credits, open(cred_path, "w"), indent=1, ensure_ascii=False)
     if kept == 0:
-        print("no free picture found: try English keywords, a broader query, or --allow-by", file=sys.stderr)
-        sys.exit(2)
+        print("no free picture found: try English keywords, a broader query, or image generation", file=sys.stderr)
+        sys.exit(3 if rate_limited else 2)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2 @@
+Elevation data: Mapzen / AWS Terrain Tiles (SRTM, ETOPO1, GEBCO)
+Satellite imagery: NASA Earth Observatory, Blue Marble Next Generation (via NASA GIBS)

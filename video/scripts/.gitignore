@@ -1,0 +1,8 @@
+data/
+tiles/
+sat/
+out/
+*.mp4
+run.log
+*.log
+__pycache__/

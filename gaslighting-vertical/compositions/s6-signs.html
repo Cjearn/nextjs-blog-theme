@@ -1,0 +1,84 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Inter', sans-serif; }
+    .w { display: inline-block; }
+    .red { color: #d11a27; }
+    .tag { display: inline-block; background: #d11a27; color: #fff; font: 400 76px/1 'League Gothic', sans-serif;
+      text-transform: uppercase; letter-spacing: 0.01em; padding: 14px 26px 10px; transform-origin: 0 50%; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    #g-wipe { position: absolute; inset: 0; background: #8f0f18; transform-origin: 50% 0; }
+    .sg { position: absolute; }
+    .ring { position: relative; width: 270px; height: 270px; }
+    .ring svg.r { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ring svg.r circle { fill: rgba(209,26,39,.06); stroke: #d11a27; stroke-width: 4; filter: drop-shadow(0 0 10px rgba(209,26,39,.85)); }
+    .ring svg.ic { position: absolute; left: 50px; top: 50px; width: 170px; height: 170px; }
+    .ic path { fill: none; stroke: #f2f0ee; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .ic path.fill { fill: #d11a27; stroke: #d11a27; }
+    .ic path.crack { stroke: #07070a; stroke-width: 5; }
+    .ic text { font: 900 34px 'Inter', sans-serif; fill: #f2f0ee; }
+    .lab { font: 700 46px/1.12 'Inter', sans-serif; letter-spacing: -0.02em; }
+    .lab span { display: block; color: #c9c4bf; font-weight: 500; }
+    #g-note { position: absolute; font: 500 30px/1.4 'Inter', sans-serif; color: #a9a49f; }
+    #g-note b { color: #f2f0ee; font-weight: 700; }
+    #g-note i { font: 500 28px/1.4 'JetBrains Mono', monospace; font-style: normal; color: #8e8a86; display: block; margin-top: 6px; }
+
+    #g-tag { position: absolute; left: 120px; top: 300px; }
+    .tag { font-size: 64px; }
+    .sg { left: 120px; display: flex; align-items: center; gap: 40px; width: 760px; }
+    #g0 { top: 410px; } #g1 { top: 650px; } #g2 { top: 890px; }
+    .ring { flex: none; width: 210px; height: 210px; }
+    .ring svg.ic { left: 39px; top: 39px; width: 132px; height: 132px; }
+    .lab { font-size: 48px; }
+    #g-note { left: 120px; width: 740px; top: 1105px; font-size: 28px; }
+  </style>
+  <div id="root" data-composition-id="s6-signs" data-width="1080" data-height="1920">
+    <div id="g-all">
+      <div id="g-tag"><span class="tag">Les signes d'alerte</span></div>
+      <div class="sg" id="g0"><div class="ring"><svg class="r" viewBox="0 0 270 270"><circle cx="135" cy="135" r="128" /></svg><svg class="ic" viewBox="0 0 100 100"><path d="M38 76 L38 64 C28 60 22 52 22 41 C22 27 33 18 47 18 C61 18 72 28 72 41 L78 52 L72 54 L72 62 C72 66 68 68 64 67 L58 66 L58 76" /><text x="47" y="50" text-anchor="middle">?</text></svg></div><div class="lab">Doute<span>permanent</span></div></div><div class="sg" id="g1"><div class="ring"><svg class="r" viewBox="0 0 270 270"><circle cx="135" cy="135" r="128" /></svg><svg class="ic" viewBox="0 0 100 100"><path d="M50 80 L22 52 C12 42 16 24 30 22 C40 21 46 27 50 33 C54 27 60 21 70 22 C84 24 88 42 78 52 Z" class="fill" /><path d="M50 33 L44 46 L54 54 L46 66 L50 80" class="crack" /></svg></div><div class="lab">Culpabilité<span>injustifiée</span></div></div><div class="sg" id="g2"><div class="ring"><svg class="r" viewBox="0 0 270 270"><circle cx="135" cy="135" r="128" /></svg><svg class="ic" viewBox="0 0 100 100"><path d="M50 50 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 1 1 8 8 a12 12 0 1 1 -12 -12 a16 16 0 1 1 16 16 a20 20 0 1 1 -20 -20 a24 24 0 1 1 24 24" /></svg></div><div class="lab">Confusion<span>fréquente</span></div></div>
+      <div id="g-note">Un désaccord n'est pas du gaslighting : <b>c'est la répétition qui alerte.</b><i>d'après Robin Stern (2007)</i></div>
+    </div>
+    <div id="g-wipe"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function glitch(sel, t, k = 1) {
+        const f = 1 / 30, xs = [-16, 11, -6, 0], sk = [10, -7, 3, 0];
+        xs.forEach((x, i) => tl.set(sel, {
+          x: x * k, skewX: sk[i] * k,
+          textShadow: i < 3 ? `${8 * k}px 0 rgba(209,26,39,.95), ${-7 * k}px 0 rgba(242,240,238,.35)` : 'none',
+        }, t + i * f));
+      }
+      function slices(sel, t) {
+        const f = 1 / 30;
+        const g = [[-40, 'inset(0 0 55% 0)'], [36, 'inset(40% 0 0 0)'], [-22, 'inset(20% 0 30% 0)'], [60, 'inset(0 0 70% 0)'], [-80, 'inset(60% 0 0 0)']];
+        g.forEach(([x, c], i) => tl.set(sel, { x, clipPath: c }, t + i * f));
+        tl.set(sel, { opacity: 0 }, t + g.length * f);
+      }
+      function words(sel, times) {
+        document.querySelectorAll(sel).forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(10px)', y: 14 },
+          { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.18, ease: 'power4.out' }, times[i]));
+      }
+
+      tl.fromTo('#g-wipe', { scaleY: 1 }, { scaleY: 0, duration: 0.4, ease: 'power3.out' }, 0);
+      tl.fromTo('#g-tag .tag', { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'expo.out' }, 0.25);
+      [2.0, 4.35, 7.25].forEach((t, i) => {
+        const g = '#g' + i;
+        tl.fromTo(g + ' .ring', { opacity: 0 }, { opacity: 1, duration: 0.1, ease: 'none' }, t);
+        tl.fromTo(g + ' svg.r circle', { strokeDasharray: 805, strokeDashoffset: 805 }, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.out' }, t);
+        tl.fromTo(g + ' .ic', { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.2)' }, t + 0.1);
+        tl.fromTo(g + ' .lab', { opacity: 0, y: 20, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }, t + 0.2);
+        tl.fromTo(g + ' .ring', { scale: 1 }, { scale: 1.08, duration: 0.12, ease: 'power2.out', yoyo: true, repeat: 1 }, t + 0.1);
+      });
+      // the confusion spiral keeps turning
+      tl.fromTo('#g2 .ic', { rotation: 0 }, { rotation: 300, duration: 3.2, ease: 'none', immediateRender: false }, 7.35);
+      tl.fromTo('#g-note', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'none' }, 4.8);
+      glitch('#g-all', 10.15, 1.2);
+      tl.to('#g-all', { scaleY: 0.01, opacity: 0, duration: 0.2, ease: 'power4.in' }, 10.3);
+
+      window.__timelines['s6-signs'] = tl;
+    })();
+  </script>
+</template>

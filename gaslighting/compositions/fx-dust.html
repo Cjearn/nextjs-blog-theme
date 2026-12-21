@@ -1,0 +1,34 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .dust { position: absolute; border-radius: 50%; background: #f2f0ee; }
+    .ember { position: absolute; border-radius: 50%; background: #ff3341; box-shadow: 0 0 8px #d11a27; }
+    #dust-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); }
+  </style>
+  <div id="root" data-composition-id="fx-dust" data-width="1920" data-height="1080" data-motion-blur="off">
+    <div id="dust-field" data-layout-ignore></div>
+    <div id="dust-vignette" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      // seeded particles: every position is a pure function of the seed and timeline time
+      let seed = 4242;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const field = document.getElementById('dust-field');
+      const W = 1920, H = 1080, DUR = 63.5;
+      const tl = gsap.timeline({ paused: true });
+      for (let i = 0; i < 64; i++) {
+        const d = document.createElement('div');
+        const ember = i % 6 === 0;
+        d.className = ember ? 'ember' : 'dust';
+        const size = ember ? 2 + rnd() * 3 : 1.5 + rnd() * 3.5;
+        Object.assign(d.style, { width: size + 'px', height: size + 'px', left: rnd() * W + 'px', top: rnd() * H + 'px' });
+        field.appendChild(d);
+        const drift = 40 + rnd() * 90;
+        const op = ember ? 0.35 + rnd() * 0.3 : 0.08 + rnd() * 0.22;
+        tl.fromTo(d, { x: 0, y: 0, opacity: op }, { x: (rnd() - 0.5) * drift, y: -drift * (ember ? 2 : 1), opacity: op, duration: DUR, ease: 'none' }, 0);
+      }
+      window.__timelines['fx-dust'] = tl;
+    })();
+  </script>
+</template>

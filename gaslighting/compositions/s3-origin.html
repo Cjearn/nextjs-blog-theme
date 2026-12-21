@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Inter', sans-serif; }
+    .w { display: inline-block; }
+    .red { color: #d11a27; }
+    .tag { display: inline-block; background: #d11a27; color: #fff; font: 400 76px/1 'League Gothic', sans-serif;
+      text-transform: uppercase; letter-spacing: 0.01em; padding: 14px 26px 10px; transform-origin: 0 50%; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    #o-head { font: 500 32px/1 'JetBrains Mono', monospace; color: #e0303c; letter-spacing: 0.08em; text-transform: uppercase; }
+    #o-line { position: absolute; background: linear-gradient(90deg, #d11a27, rgba(209,26,39,.25)); }
+    .o-node { position: absolute; }
+    .o-dot { width: 26px; height: 26px; border-radius: 50%; background: #d11a27; box-shadow: 0 0 24px rgba(209,26,39,.9); margin-bottom: 18px; }
+    .o-year { font: 400 190px/0.85 'League Gothic', sans-serif; }
+    .o-lab { font: 700 42px/1.2 'Inter', sans-serif; letter-spacing: -0.02em; margin-top: 14px; }
+    .o-lab .g { display: block; color: #a9a49f; font-weight: 500; font-size: 34px; margin-top: 6px; }
+    #o-poster-wrap { position: absolute; }
+    #o-poster { width: 100%; height: 100%; object-fit: cover; box-shadow: 0 40px 90px rgba(0,0,0,.8); }
+
+    #o-head { position: absolute; left: 160px; top: 150px; }
+    #o-line { left: 160px; top: 612px; width: 1100px; height: 4px; transform-origin: 0 50%; }
+    #o-n1 { left: 150px; top: 300px; width: 560px; }
+    #o-n2 { left: 760px; top: 300px; width: 560px; }
+    .o-node .o-dot { position: absolute; top: 300px; }
+    .o-node .o-lab { position: absolute; top: 352px; width: 520px; }
+    #o-poster-wrap { left: 1380px; top: 150px; width: 430px; height: 650px; }
+  </style>
+  <div id="root" data-composition-id="s3-origin" data-width="1920" data-height="1080">
+    <div id="o-all">
+      <div id="o-head">D'où vient le mot ?</div>
+      <div id="o-line"></div>
+      <div class="o-node" id="o-n1"><div class="o-dot"></div><div class="o-year">1938</div>
+        <div class="o-lab"><i>Gas Light</i><span class="g">pièce de théâtre, Patrick Hamilton</span></div></div>
+      <div class="o-node" id="o-n2"><div class="o-dot"></div><div class="o-year red">1944</div>
+        <div class="o-lab"><i>Gaslight</i><span class="g">adaptation au cinéma (MGM)</span></div></div>
+      <div id="o-poster-wrap"><img id="o-poster" src="assets/img/gaslight-poster.jpg" alt="Affiche du film Gaslight, 1944" /></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function glitch(sel, t, k = 1) {
+        const f = 1 / 30, xs = [-16, 11, -6, 0], sk = [10, -7, 3, 0];
+        xs.forEach((x, i) => tl.set(sel, {
+          x: x * k, skewX: sk[i] * k,
+          textShadow: i < 3 ? `${8 * k}px 0 rgba(209,26,39,.95), ${-7 * k}px 0 rgba(242,240,238,.35)` : 'none',
+        }, t + i * f));
+      }
+      function slices(sel, t) {
+        const f = 1 / 30;
+        const g = [[-40, 'inset(0 0 55% 0)'], [36, 'inset(40% 0 0 0)'], [-22, 'inset(20% 0 30% 0)'], [60, 'inset(0 0 70% 0)'], [-80, 'inset(60% 0 0 0)']];
+        g.forEach(([x, c], i) => tl.set(sel, { x, clipPath: c }, t + i * f));
+        tl.set(sel, { opacity: 0 }, t + g.length * f);
+      }
+      function words(sel, times) {
+        document.querySelectorAll(sel).forEach((w, i) => tl.fromTo(w, { opacity: 0, filter: 'blur(10px)', y: 14 },
+          { opacity: 1, filter: 'blur(0px)', y: 0, duration: 0.18, ease: 'power4.out' }, times[i]));
+      }
+
+      const V = false;
+      tl.fromTo('#o-head', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out' }, 0.05);
+      tl.fromTo('#o-line', V ? { scaleY: 0 } : { scaleX: 0 }, V ? { scaleY: 1, duration: 3.2, ease: 'power2.inOut' } : { scaleX: 1, duration: 3.2, ease: 'power2.inOut' }, 0.6);
+      [['#o-n1', 1.6], ['#o-n2', 4.2]].forEach(([n, t]) => {
+        tl.fromTo(n + ' .o-dot', { scale: 0 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' }, t);
+        tl.fromTo(n + ' .o-year', { opacity: 0, yPercent: 40, filter: 'blur(12px)' }, { opacity: 1, yPercent: 0, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out' }, t + 0.05);
+        tl.fromTo(n + ' .o-lab', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power3.out' }, t + 0.35);
+      });
+      // the poster swings in, turning in 3D
+      tl.fromTo('#o-poster-wrap', { opacity: 0, rotationY: -55, x: 160, transformPerspective: 1200 },
+        { opacity: 1, rotationY: -12, x: 0, duration: 0.9, ease: 'expo.out' }, 4.5);
+      tl.to('#o-poster-wrap', { rotationY: 6, y: -20, duration: 1.0, ease: 'none' }, 5.4);
+      // whip out
+      tl.to('#o-all', { x: -260, filter: 'blur(16px)', opacity: 0, duration: 0.3, ease: 'power3.in' }, 6.1);
+
+      window.__timelines['s3-origin'] = tl;
+    })();
+  </script>
+</template>

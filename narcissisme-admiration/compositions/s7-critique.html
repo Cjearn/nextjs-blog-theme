@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    .red { color: #d11a27; }
+    .w { display: inline-block; }
+    .box { position: absolute; left: 140px; width: 640px; text-align: center; direction: rtl; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; display: block; }
+    .cursor { position: absolute; width: 64px; height: 64px; z-index: 20; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+    #c-plate { left: 0; top: 0; width: 1080px; height: 1340px;
+      -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 98%); mask-image: linear-gradient(180deg, #000 60%, transparent 98%); }
+    #c-plate img { left: 0; top: 0; width: 1080px; height: 1477px; transform-origin: 554px 433px; }
+    #c-cracks { position: absolute; left: 354px; top: 233px; width: 400px; height: 400px; overflow: visible; transform-origin: 200px 200px; }
+    #c-cracks path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(255,255,255,.9)); }
+    #c-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    #c-shade { position: absolute; left: 0; top: 700px; width: 1080px; height: 700px; background: linear-gradient(180deg, rgba(7,7,10,0), rgba(7,7,10,.9) 45%, #07070a); }
+    #c-dark { position: absolute; inset: 0; background: #07070a; opacity: 0; }
+    #c-vig { position: absolute; inset: 0; box-shadow: inset 0 0 260px 40px rgba(209,26,39,.85); opacity: 0; }
+    .c-t { top: 860px; }
+    #c-q { font: 900 116px/1.35 'Noto Kufi Arabic', sans-serif; }
+    #c-w { font: 900 120px/1.35 'Noto Kufi Arabic', sans-serif; color: #d11a27; }
+    #c-w2 { display: block; font-size: 76px; color: #f2f0ee; }
+    #c-ask { top: 560px; font: 700 50px/1.4 'Cairo', sans-serif; color: #a9a39d; }
+    #c-def { top: 700px; font: 900 96px/1.35 'Noto Kufi Arabic', sans-serif; }
+    #c-att { top: 860px; font: 900 150px/1.3 'Noto Kufi Arabic', sans-serif; color: #d11a27; text-shadow: 0 10px 60px rgba(209,26,39,.5); }
+
+  </style>
+  <div id="root" data-composition-id="s7-critique" data-width="1080" data-height="1920">
+    <div class="plate" id="c-plate"><img id="c-img" src="assets/img/arnolfini.jpg" alt="Van Eyck, Les Époux Arnolfini" />
+      <svg id="c-cracks" viewBox="-200 -200 400 400"><path d="M0 0 L38 -22 L70 -30 L112 -64" pathLength="1"/><path d="M0 0 L-30 -34 L-44 -80 L-80 -118" pathLength="1"/><path d="M0 0 L46 18 L88 12 L130 40" pathLength="1"/><path d="M0 0 L-40 14 L-86 6 L-128 30" pathLength="1"/><path d="M0 0 L8 46 L-6 92 L12 134" pathLength="1"/><path d="M0 0 L-18 -42 L4 -88" pathLength="1"/><path d="M38 -22 L52 6" pathLength="1"/><path d="M-40 14 L-52 52" pathLength="1"/><path d="M8 46 L42 68" pathLength="1"/><path d="M0 0 L30 -48 L22 -100" pathLength="1"/></svg></div>
+    <div id="c-shade"></div>
+    <div id="c-flash"></div>
+    <div id="c-dark"></div>
+    <div id="c-vig"></div>
+    <div class="box c-t" id="c-q">والنقد؟</div>
+    <div class="box c-t" id="c-w"><span class="w" id="c-w1">جرح…</span><span class="w" id="c-w2">جرح نرجسي</span></div>
+    <div class="box" id="c-ask"><span class="w">وشنو</span> <span class="w">كيدير؟</span></div>
+    <div class="box" id="c-def"><span class="w">كيدافع</span> <span class="w">على</span> <span class="w">راسو…</span></div>
+    <div class="box" id="c-att"><span class="w">وكيهجم!</span></div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function click(sel, t) {
+        tl.to(sel, { scale: 0.82, duration: 0.06, ease: 'power2.in' }, t - 0.06);
+        tl.to(sel, { scale: 1, duration: 0.12, ease: 'back.out(3)' }, t);
+      }
+      function count(sel, from, to, t, d, ease, fmt) {
+        const el = document.querySelector(sel), o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: ease, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, t);
+      }
+      const hit = 2.0;
+      tl.fromTo('#c-plate', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'none' }, 0);
+      tl.fromTo('#c-img', { scale: 1.0 }, { scale: 1.75, duration: hit, ease: 'power2.inOut' }, 0);
+      tl.to('#c-img', { scale: 1.85, duration: 8.1 - hit, ease: 'none' }, hit);
+      tl.set('#c-cracks', { scale: 1.75 }, 0);
+      tl.fromTo('#c-q', { opacity: 0, y: 30, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'power3.out' }, 0.0);
+      tl.to('#c-q', { opacity: 0, duration: 0.2 }, hit - 0.25);
+      // the mirror cracks
+      tl.fromTo('#c-cracks path', { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, duration: 0.22, ease: 'power3.out', stagger: 0.015 }, hit);
+      tl.fromTo('#c-flash', { opacity: 0.55 }, { opacity: 0, duration: 0.35, ease: 'power2.out', immediateRender: false }, hit);
+      [[10, -6], [-8, 5], [5, -3], [0, 0]].forEach(([x, y], i) => tl.set('#c-plate', { x, y }, hit + i / 30));
+      tl.fromTo('#c-w1', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'expo.out' }, hit);
+      tl.fromTo('#c-w2', { opacity: 0, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.35, ease: 'power3.out' }, 2.42);
+      tl.to('#c-w', { opacity: 0, y: -40, duration: 0.3, ease: 'power2.in' }, 4.1);
+      tl.to('#c-dark', { opacity: 0.72, duration: 0.5 }, 4.1);
+      tl.fromTo(document.querySelectorAll('#c-ask .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 4.28);
+      tl.fromTo(document.querySelectorAll('#c-ask .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 4.66);
+      tl.fromTo('#c-def .w', { opacity: 0, scale: 1.25, filter: 'blur(12px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'expo.out', stagger: 0.3 }, 5.04);
+      tl.to(['#c-ask', '#c-def'], { opacity: 0, y: -140, duration: 0.4, ease: 'power2.inOut' }, 6.9);
+      tl.fromTo('#c-att .w', { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.28, ease: 'expo.out' }, 7.42);
+      tl.fromTo('#c-vig', { opacity: 1 }, { opacity: 0.25, duration: 0.55, ease: 'power2.out', immediateRender: false }, 7.42);
+      [[14, 0], [-10, 0], [6, 0], [0, 0]].forEach(([x], i) => tl.set('#c-att', { x }, 7.42 + 0.28 + i / 30));
+      tl.to(['#c-plate', '#c-shade', '#c-dark', '#c-vig', '#c-att', '#c-ask', '#c-def'], { opacity: 0, duration: 0.3 }, 7.8);
+
+      window.__timelines['s7-critique'] = tl;
+    })();
+  </script>
+</template>

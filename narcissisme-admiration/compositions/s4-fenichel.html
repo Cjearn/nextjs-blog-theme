@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    .red { color: #d11a27; }
+    .w { display: inline-block; }
+    .box { position: absolute; left: 140px; width: 640px; text-align: center; direction: rtl; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; display: block; }
+    .cursor { position: absolute; width: 64px; height: 64px; z-index: 20; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+    #f-plate { left: 0; top: 0; width: 1080px; height: 1320px;
+      -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%); mask-image: linear-gradient(180deg, #000 55%, transparent 98%); }
+    #f-plate img { left: 0; top: 0; height: 1320px; width: 2313px; }
+    #f-shade { position: absolute; left: 0; top: 560px; width: 1080px; height: 800px; background: linear-gradient(180deg, rgba(7,7,10,0), rgba(7,7,10,.88) 50%, #07070a); }
+    #f-a { top: 760px; }
+    #f-year { font: 400 230px/0.9 'League Gothic', sans-serif; letter-spacing: 0.02em; text-shadow: 0 10px 40px rgba(0,0,0,.7); }
+    #f-who { margin-top: 16px; font: 600 36px/1.4 'Cairo', sans-serif; color: #c9c4bf; }
+    #f-name { font: 900 70px/1.4 'Noto Kufi Arabic', sans-serif; }
+    #f-b { top: 840px; }
+    #f-say { font: 600 40px/1.4 'Cairo', sans-serif; color: #c9c4bf; }
+    #f-term { font: 900 84px/1.45 'Noto Kufi Arabic', sans-serif; color: #d11a27; text-shadow: 0 8px 40px rgba(209,26,39,.35); }
+    #f-en { font: italic 500 34px/1.3 'Inter', sans-serif; color: #9a9590; direction: ltr; margin-top: 4px; }
+
+  </style>
+  <div id="root" data-composition-id="s4-fenichel" data-width="1080" data-height="1920">
+    <div class="plate" id="f-plate"><img id="f-img" src="assets/img/waterhouse.jpg" alt="Waterhouse, Écho et Narcisse" /></div>
+    <div id="f-shade"></div>
+    <div class="box" id="f-a">
+      <div id="f-year">1900</div>
+      <div id="f-who"><span class="w">واحد</span> <span class="w">المحلل</span> <span class="w">النفسي</span></div>
+      <div id="f-name"><span class="w">أوتو</span> <span class="w">فينيكل</span></div>
+    </div>
+    <div class="box" id="f-b">
+      <div id="f-say"><span class="w">عطا</span> <span class="w">لهاد</span> <span class="w">الحاجة</span> <span class="w">سمية:</span></div>
+      <div id="f-term"><span class="w">«الإمداد</span> <span class="w">النرجسي»</span></div>
+      <div id="f-en">narcissistic supply</div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function click(sel, t) {
+        tl.to(sel, { scale: 0.82, duration: 0.06, ease: 'power2.in' }, t - 0.06);
+        tl.to(sel, { scale: 1, duration: 0.12, ease: 'back.out(3)' }, t);
+      }
+      function count(sel, from, to, t, d, ease, fmt) {
+        const el = document.querySelector(sel), o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: ease, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, t);
+      }
+      tl.fromTo('#f-plate', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'none' }, 0);
+      tl.fromTo('#f-img', { x: 0, scale: 1.06 }, { x: -1233, scale: 1.0, duration: 8.5, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#f-year', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'expo.out' }, -0.05);
+      count('#f-year', 1900, 1938, -0.05, 0.9, 'expo.out', n => String(n));
+      tl.fromTo(document.querySelectorAll('#f-who .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 1.75);
+      tl.fromTo(document.querySelectorAll('#f-who .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.59);
+      tl.fromTo(document.querySelectorAll('#f-who .w')[2], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.01);
+      tl.fromTo('#f-name .w', { opacity: 0, y: 30, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'power3.out', stagger: 0.3 }, 3.93);
+      tl.to('#f-a', { opacity: 0, y: -80, filter: 'blur(10px)', duration: 0.45, ease: 'power2.in' }, 4.55);
+      tl.fromTo(document.querySelectorAll('#f-say .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 4.71);
+      tl.fromTo(document.querySelectorAll('#f-say .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 5.35);
+      tl.fromTo(document.querySelectorAll('#f-say .w')[2], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 5.53);
+      tl.fromTo(document.querySelectorAll('#f-say .w')[3], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 5.91);
+      tl.fromTo('#f-term .w', { opacity: 0, scale: 1.4, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out', stagger: 0.56 }, 6.95);
+      tl.fromTo('#f-en', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 7.25);
+      tl.to(['#f-b', '#f-plate'], { opacity: 0, duration: 0.35, ease: 'power2.in' }, 8.15);
+
+      window.__timelines['s4-fenichel'] = tl;
+    })();
+  </script>
+</template>

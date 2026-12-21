@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    .red { color: #d11a27; }
+    .w { display: inline-block; }
+    .box { position: absolute; left: 140px; width: 640px; text-align: center; direction: rtl; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; display: block; }
+    .cursor { position: absolute; width: 64px; height: 64px; z-index: 20; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+    #e-wrap { top: 460px; }
+    #e-title { font: 400 156px/0.95 'League Gothic', sans-serif; letter-spacing: 0.02em; direction: ltr; }
+    #e-title span { display: inline-block; }
+    #e-rule { width: 320px; height: 7px; background: #d11a27; margin: 26px auto 0; }
+    #e-tag { margin-top: 30px; font: 800 52px/1.45 'Cairo', sans-serif; color: #d11a27; padding: 0 40px; }
+    #e-cred { top: 1010px; font: 500 28px/1.5 'Cairo', sans-serif; color: #8d8781; }
+
+  </style>
+  <div id="root" data-composition-id="s10-end" data-width="1080" data-height="1920">
+    <div class="box" id="e-wrap">
+      <div id="e-title"><span id="e-d">DARK</span><br><span id="e-p">PSYCHOLOGY</span></div>
+      <div id="e-rule"></div>
+      <div id="e-tag"><span class="w">باش</span> <span class="w">تفهم،</span> <span class="w">ماشي</span> <span class="w">باش</span> <span class="w">تحكم</span> <span class="w">على</span> <span class="w">الناس.</span></div>
+    </div>
+    <div class="box" id="e-cred">الصور: ويكيميديا كومنز (ملك عام)<br>كارافاجيو، «نرسيس» · ووترهاوس، «إيكو ونرسيس» (1903)<br>فان آيك، «زوجان أرنولفيني» (1434)<br>المصادر: ويكيبيديا</div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function click(sel, t) {
+        tl.to(sel, { scale: 0.82, duration: 0.06, ease: 'power2.in' }, t - 0.06);
+        tl.to(sel, { scale: 1, duration: 0.12, ease: 'back.out(3)' }, t);
+      }
+      function count(sel, from, to, t, d, ease, fmt) {
+        const el = document.querySelector(sel), o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: ease, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, t);
+      }
+      tl.fromTo('#e-d', { opacity: 0, scaleX: 1.6, filter: 'blur(14px)' }, { opacity: 1, scaleX: 1, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out' }, 0.19);
+      tl.fromTo('#e-p', { opacity: 0, scaleX: 1.6, filter: 'blur(14px)' }, { opacity: 1, scaleX: 1, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out' }, 0.62);
+      tl.fromTo('#e-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: 'expo.out' }, 1.0);
+      tl.fromTo(document.querySelectorAll('#e-tag .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 1.68);
+      tl.fromTo(document.querySelectorAll('#e-tag .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 1.8);
+      tl.fromTo(document.querySelectorAll('#e-tag .w')[2], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.22);
+      tl.fromTo(document.querySelectorAll('#e-tag .w')[3], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.96);
+      tl.fromTo(document.querySelectorAll('#e-tag .w')[4], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.12);
+      tl.fromTo(document.querySelectorAll('#e-tag .w')[5], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.42);
+      tl.fromTo(document.querySelectorAll('#e-tag .w')[6], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.58);
+      tl.fromTo('#e-cred', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 2.6);
+      tl.fromTo('#e-wrap', { scale: 1.04 }, { scale: 1, duration: 8.1, ease: 'power1.out' }, 0);
+      tl.to(['#e-wrap', '#e-cred'], { opacity: 0, duration: 0.6, ease: 'none' }, 7.5);
+
+      window.__timelines['s10-end'] = tl;
+    })();
+  </script>
+</template>

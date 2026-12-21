@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    .red { color: #d11a27; }
+    .w { display: inline-block; }
+    .box { position: absolute; left: 140px; width: 640px; text-align: center; direction: rtl; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; display: block; }
+    .cursor { position: absolute; width: 64px; height: 64px; z-index: 20; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+    #d-card { position: absolute; left: 140px; top: 296px; width: 640px; padding: 34px 34px 30px; direction: rtl;
+      background: linear-gradient(180deg, #141317, #0e0d10); border: 1px solid #2b282b; border-radius: 22px; box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+    #d-head { display: flex; align-items: baseline; gap: 22px; }
+    #d-dsm { white-space: nowrap; font: 400 112px/0.9 'League Gothic', sans-serif; color: #d11a27; direction: ltr; letter-spacing: 0.01em; }
+    #d-sub { font: 600 30px/1.3 'Cairo', sans-serif; color: #a9a39d; }
+    #d-div { height: 2px; background: #2f2b2e; margin: 22px 0 18px; transform-origin: 100% 50%; }
+    #d-h2 { font: 800 40px/1.35 'Cairo', sans-serif; margin-bottom: 12px; }
+    #d-h2 .hl { color: #d11a27; }
+    .d-row { position: relative; display: flex; align-items: center; gap: 18px; height: 60px; }
+    .d-hl { position: absolute; right: -14px; left: -14px; top: 6px; bottom: 6px; border-radius: 10px; background: rgba(209,26,39,.22); transform: scaleX(0); transform-origin: 100% 50%; }
+    .d-box { position: relative; flex: none; width: 34px; height: 34px; border: 2.5px solid #57514d; border-radius: 8px; }
+    .d-box svg { position: absolute; inset: 2px; width: 26px; height: 26px; overflow: visible; }
+    .d-tick { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; }
+    .d-txt { position: relative; font: 600 29px/1.2 'Cairo', sans-serif; color: #8d8781; white-space: nowrap; }
+    #d-stamp { position: absolute; left: -6px; top: 112px; font: 900 34px/1 'Cairo', sans-serif; color: #d11a27; border: 3px solid #d11a27;
+      padding: 10px 16px 12px; border-radius: 8px; transform: rotate(-7deg); background: rgba(7,7,10,.85); white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="s3-dsm" data-width="1080" data-height="1920">
+    <div id="d-card" data-layout-allow-overflow>
+      <div id="d-head"><div id="d-dsm">DSM-5</div><div id="d-sub"><span class="w">الكتاب</span> <span class="w">ديال</span> <span class="w">الأمراض</span> <span class="w">النفسية</span></div></div>
+      <div id="d-div"></div>
+      <div id="d-h2"><span class="w">العلامات</span> <span class="w">ديال</span> <span class="hl"><span class="w">الشخصية</span> <span class="w">النرجسية</span></span></div>
+      <div id="d-rows" data-layout-allow-overflow><div class="d-row" id="d-r0"><div class="d-hl" id="d-hl0"></div><div class="d-box" id="d-b0"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t0" d="M5 12.5 L10 17.5 L19 7"/></svg></div><div class="d-txt">كيحس براسو مهم بزاف</div></div><div class="d-row" id="d-r1"><div class="d-hl" id="d-hl1"></div><div class="d-box" id="d-b1"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t1" d="M5 12.5 L10 17.5 L19 7"/></svg></div><div class="d-txt">غارق فأحلام النجاح والقوة</div></div><div class="d-row" id="d-r2"><div class="d-hl" id="d-hl2"></div><div class="d-box" id="d-b2"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t2" d="M5 12.5 L10 17.5 L19 7"/></svg></div><div class="d-txt">كيشوف راسو خاص وفريد</div></div><div class="d-row" id="d-r3"><div class="d-hl" id="d-hl3"></div><div class="d-box" id="d-b3"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t3" d="M5 12.5 L10 17.5 L19 7"/></svg><svg class="cursor" id="d-cur" viewBox="0 0 24 24" style="left:9px;top:12px" data-layout-allow-overflow><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg></div><div class="d-txt">كيبغي الناس يعجبو بيه بزاف</div><div id="d-stamp">كثر من اللازم</div></div><div class="d-row" id="d-r4"><div class="d-hl" id="d-hl4"></div><div class="d-box" id="d-b4"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t4" d="M5 12.5 L10 17.5 L19 7"/></svg></div><div class="d-txt">كيحس بلي كلشي حق ليه</div></div><div class="d-row" id="d-r5"><div class="d-hl" id="d-hl5"></div><div class="d-box" id="d-b5"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t5" d="M5 12.5 L10 17.5 L19 7"/></svg></div><div class="d-txt">كيستغل الناس</div></div><div class="d-row" id="d-r6"><div class="d-hl" id="d-hl6"></div><div class="d-box" id="d-b6"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t6" d="M5 12.5 L10 17.5 L19 7"/></svg></div><div class="d-txt">ما كيحسش بالآخرين</div></div><div class="d-row" id="d-r7"><div class="d-hl" id="d-hl7"></div><div class="d-box" id="d-b7"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t7" d="M5 12.5 L10 17.5 L19 7"/></svg></div><div class="d-txt">كيحسد الناس ولا كيظن أنهم كيحسدوه</div></div><div class="d-row" id="d-r8"><div class="d-hl" id="d-hl8"></div><div class="d-box" id="d-b8"><svg viewBox="0 0 24 24"><path class="d-tick" id="d-t8" d="M5 12.5 L10 17.5 L19 7"/></svg></div><div class="d-txt">متكبر</div></div></div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function click(sel, t) {
+        tl.to(sel, { scale: 0.82, duration: 0.06, ease: 'power2.in' }, t - 0.06);
+        tl.to(sel, { scale: 1, duration: 0.12, ease: 'back.out(3)' }, t);
+      }
+      function count(sel, from, to, t, d, ease, fmt) {
+        const el = document.querySelector(sel), o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: ease, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, t);
+      }
+      tl.fromTo('#d-card', { opacity: 0, y: 80, rotationX: 18, transformPerspective: 1400 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.8, ease: 'expo.out' }, 0);
+      tl.fromTo('#d-dsm', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'expo.out' }, 0.46);
+      tl.fromTo(document.querySelectorAll('#d-sub .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 1.28);
+      tl.fromTo(document.querySelectorAll('#d-sub .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.12);
+      tl.fromTo(document.querySelectorAll('#d-sub .w')[2], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.46);
+      tl.fromTo(document.querySelectorAll('#d-sub .w')[3], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.82);
+      tl.fromTo('#d-div', { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'expo.out' }, 3.2);
+      tl.fromTo(document.querySelectorAll('#d-h2 .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 4.44);
+      tl.fromTo(document.querySelectorAll('#d-h2 .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 5.04);
+      tl.fromTo(document.querySelectorAll('#d-h2 .w')[2], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 5.12);
+      tl.fromTo(document.querySelectorAll('#d-h2 .w')[3], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 5.64);
+      tl.fromTo('.d-row', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: 'power3.out', stagger: 0.09 }, 3.94);
+      // pointer to criterion 4, click, tick
+      tl.fromTo('#d-cur', { x: -260, y: 420, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.0, ease: 'power3.inOut' }, 6.38);
+      click('#d-cur', 7.62);
+      tl.to('#d-b3', { backgroundColor: '#d11a27', borderColor: '#d11a27', duration: 0.12 }, 7.62);
+      tl.to('#d-t3', { strokeDashoffset: 0, duration: 0.25, ease: 'power2.out' }, 7.65);
+      tl.fromTo('#d-b3', { scale: 1.35 }, { scale: 1, duration: 0.4, ease: 'back.out(3)', immediateRender: false }, 7.62);
+      tl.to('#d-hl3', { scaleX: 1, duration: 0.45, ease: 'power3.out' }, 7.7);
+      tl.to('#d-r3 .d-txt', { color: '#ffffff', fontWeight: 800, duration: 0.2 }, 7.7);
+      tl.to('.d-row:not(#d-r3)', { opacity: 0.32, duration: 0.5 }, 7.8);
+      tl.to('#d-cur', { opacity: 0, duration: 0.3 }, 8.4);
+      tl.fromTo('#d-stamp', { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'expo.out' }, 8.34);
+      tl.fromTo('#d-r3', { scale: 1 }, { scale: 1.05, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, 8.67);
+      tl.to('#d-card', { opacity: 0, y: -60, filter: 'blur(8px)', duration: 0.3, ease: 'power2.in' }, 9.45);
+
+      window.__timelines['s3-dsm'] = tl;
+    })();
+  </script>
+</template>

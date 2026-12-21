@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    .red { color: #d11a27; }
+    .w { display: inline-block; }
+    .box { position: absolute; left: 140px; width: 640px; text-align: center; direction: rtl; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; display: block; }
+    .cursor { position: absolute; width: 64px; height: 64px; z-index: 20; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+    #g5-wrap { position: absolute; left: 180px; top: 430px; width: 560px; height: 560px; }
+    #g5-svg { position: absolute; inset: 0; width: 560px; height: 560px; overflow: visible; }
+    #g5-track { fill: none; stroke: #1d1b1f; stroke-width: 24; }
+    #g5-fill { fill: none; stroke: #f2f0ee; stroke-width: 24; stroke-linecap: round; stroke-dasharray: 1319.5; transform: rotate(-90deg); transform-origin: 280px 280px; filter: drop-shadow(0 0 18px rgba(242,240,238,.45)); }
+    #g5-pct { position: absolute; left: 0; top: 168px; width: 560px; text-align: center; font: 400 170px/1 'League Gothic', sans-serif; direction: ltr; }
+    #g5-lbl { position: absolute; left: 0; top: 352px; width: 560px; text-align: center; font: 700 36px/1.3 'Cairo', sans-serif; color: #a9a39d; direction: rtl; }
+    .g5-seg { fill: none; stroke: #4a1418; stroke-width: 24; opacity: 0; }
+
+    .pill { position: absolute; top: 300px; height: 92px; padding: 0 36px; border-radius: 46px; font: 800 46px/92px 'Cairo', sans-serif;
+      background: #f2f0ee; color: #07070a; direction: rtl; white-space: nowrap; box-shadow: 0 14px 40px rgba(0,0,0,.5); }
+    #p-a { left: 470px; }
+    #p-b { left: 160px; }
+    #p-txt { top: 1050px; font: 800 50px/1.45 'Cairo', sans-serif; }
+
+  </style>
+  <div id="root" data-composition-id="s5-supply" data-width="1080" data-height="1920">
+    <div id="g5-wrap" data-layout-allow-overflow>
+      <svg id="g5-svg" viewBox="0 0 560 560"><circle id="g5-track" cx="280" cy="280" r="210"/>
+        <circle id="g5-fill" cx="280" cy="280" r="210" style="stroke-dashoffset:1319.5"/><path class="g5-seg" id="g5-s0" d="M286.4 70.1 A210 210 0 0 1 379.4 95.0"/><path class="g5-seg" id="g5-s1" d="M390.5 101.4 A210 210 0 0 1 458.6 169.5"/><path class="g5-seg" id="g5-s2" d="M465.0 180.6 A210 210 0 0 1 489.9 273.6"/><path class="g5-seg" id="g5-s3" d="M489.9 286.4 A210 210 0 0 1 465.0 379.4"/><path class="g5-seg" id="g5-s4" d="M458.6 390.5 A210 210 0 0 1 390.5 458.6"/><path class="g5-seg" id="g5-s5" d="M379.4 465.0 A210 210 0 0 1 286.4 489.9"/><path class="g5-seg" id="g5-s6" d="M273.6 489.9 A210 210 0 0 1 180.6 465.0"/><path class="g5-seg" id="g5-s7" d="M169.5 458.6 A210 210 0 0 1 101.4 390.5"/><path class="g5-seg" id="g5-s8" d="M95.0 379.4 A210 210 0 0 1 70.1 286.4"/><path class="g5-seg" id="g5-s9" d="M70.1 273.6 A210 210 0 0 1 95.0 180.6"/><path class="g5-seg" id="g5-s10" d="M101.4 169.5 A210 210 0 0 1 169.5 101.4"/><path class="g5-seg" id="g5-s11" d="M180.6 95.0 A210 210 0 0 1 273.6 70.1"/></svg>
+      <div id="g5-pct">0%</div>
+      <div id="g5-lbl">قيمة الذات</div>
+    </div>
+    <div class="pill" id="p-a" data-layout-ignore>الاهتمام</div>
+    <div class="pill" id="p-b" data-layout-ignore>الإعجاب</div>
+    <div class="box" id="p-txt"><span class="w">بلا</span> <span class="w">بيهم…</span> <span class="w">ما</span> <span class="w">كيحسش</span> <span class="w red">بقيمتو</span></div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function click(sel, t) {
+        tl.to(sel, { scale: 0.82, duration: 0.06, ease: 'power2.in' }, t - 0.06);
+        tl.to(sel, { scale: 1, duration: 0.12, ease: 'back.out(3)' }, t);
+      }
+      function count(sel, from, to, t, d, ease, fmt) {
+        const el = document.querySelector(sel), o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: ease, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, t);
+      }
+      tl.fromTo('#g5-wrap', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' }, 0);
+      [['#p-a', 0.72, 0, 46], ['#p-b', 1.48, 46, 100]].forEach(([p, t, a, b]) => {
+        tl.fromTo(p, { opacity: 0, y: -60, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(2.5)' }, t);
+        tl.to(p, { x: p === '#p-a' ? -160 : 150, y: 300, scale: 0.15, opacity: 0, duration: 0.5, ease: 'power3.in' }, t + 0.45);
+        tl.fromTo('#g5-fill', { strokeDashoffset: 1319.5 * (1 - a / 100) }, { strokeDashoffset: 1319.5 * (1 - b / 100), duration: 0.7, ease: 'expo.out', immediateRender: false }, t + 0.95);
+        count('#g5-pct', a, b, t + 0.95, 0.7, 'expo.out', n => n + '%');
+        tl.fromTo('#g5-wrap', { scale: 1.06 }, { scale: 1, duration: 0.4, ease: 'power2.out', immediateRender: false }, t + 0.95);
+      });
+      tl.fromTo(document.querySelectorAll('#p-txt .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.72);
+      tl.fromTo(document.querySelectorAll('#p-txt .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.3);
+      tl.fromTo(document.querySelectorAll('#p-txt .w')[2], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.68);
+      tl.fromTo(document.querySelectorAll('#p-txt .w')[3], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 4.12);
+      tl.fromTo(document.querySelectorAll('#p-txt .w')[4], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 4.7);
+      tl.fromTo('#g5-fill', { filter: 'drop-shadow(0 0 18px rgba(242,240,238,.45))' }, { filter: 'drop-shadow(0 0 40px rgba(242,240,238,.9))', duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, 4.7);
+      tl.to('#p-txt', { opacity: 0, duration: 0.3 }, 5.2);
+
+      window.__timelines['s5-supply'] = tl;
+    })();
+  </script>
+</template>

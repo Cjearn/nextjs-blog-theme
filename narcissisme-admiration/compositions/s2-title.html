@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    .red { color: #d11a27; }
+    .w { display: inline-block; }
+    .box { position: absolute; left: 140px; width: 640px; text-align: center; direction: rtl; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; display: block; }
+    .cursor { position: absolute; width: 64px; height: 64px; z-index: 20; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+    #t-glow { position: absolute; left: -200px; top: 380px; width: 1480px; height: 900px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(209,26,39,.22), rgba(209,26,39,0) 60%); }
+    #t-wrap { top: 540px; }
+    .t-mask { overflow: hidden; padding: 10px 0 30px; }
+    .t-ln { display: block; font: 900 150px/1.25 'Noto Kufi Arabic', sans-serif;
+      background: linear-gradient(100deg, #f2f0ee 0%, #f2f0ee 40%, #ffffff 48%, #ffd6d9 50%, #ffffff 52%, #f2f0ee 60%, #f2f0ee 100%);
+      background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #t-rule { width: 300px; height: 8px; background: #d11a27; margin: 18px auto 0; transform-origin: 100% 50%; }
+    #t-sub { margin-top: 30px; font: 800 54px/1.4 'Cairo', sans-serif; }
+
+  </style>
+  <div id="root" data-composition-id="s2-title" data-width="1080" data-height="1920">
+    <div id="t-glow"></div>
+    <div class="box" id="t-wrap">
+      <div class="t-mask"><span class="t-ln" id="t-a">الحاجة</span></div>
+      <div class="t-mask"><span class="t-ln" id="t-b">للإعجاب</span></div>
+      <div id="t-rule"></div>
+      <div id="t-sub"><span class="w">صفة</span> <span class="w">من</span> <span class="w">صفات</span> <span class="w red">النرجسي</span></div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function click(sel, t) {
+        tl.to(sel, { scale: 0.82, duration: 0.06, ease: 'power2.in' }, t - 0.06);
+        tl.to(sel, { scale: 1, duration: 0.12, ease: 'back.out(3)' }, t);
+      }
+      function count(sel, from, to, t, d, ease, fmt) {
+        const el = document.querySelector(sel), o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: ease, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, t);
+      }
+      tl.fromTo('#t-glow', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, 0);
+      tl.fromTo('#t-a', { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: 'expo.out' }, 0.05);
+      tl.fromTo('#t-b', { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: 'expo.out' }, 1.08);
+      tl.fromTo('#t-wrap', { scale: 1.1 }, { scale: 1, duration: 4.2, ease: 'power2.out' }, 0);
+      tl.fromTo('.t-ln', { backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0', duration: 1.2, ease: 'power2.inOut' }, 1.95);
+      tl.fromTo('#t-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'expo.out' }, 2.1);
+      tl.fromTo(document.querySelectorAll('#t-sub .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.1);
+      tl.fromTo(document.querySelectorAll('#t-sub .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.02);
+      tl.fromTo(document.querySelectorAll('#t-sub .w')[2], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.16);
+      tl.fromTo(document.querySelectorAll('#t-sub .w')[3], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 3.56);
+      tl.to('#t-wrap', { opacity: 0, scale: 0.94, filter: 'blur(10px)', duration: 0.35, ease: 'power2.in' }, 4.2);
+      tl.to('#t-glow', { opacity: 0, duration: 0.4 }, 4.15);
+
+      window.__timelines['s2-title'] = tl;
+    })();
+  </script>
+</template>

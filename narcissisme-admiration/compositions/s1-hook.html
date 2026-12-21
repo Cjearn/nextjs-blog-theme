@@ -1,0 +1,89 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    .red { color: #d11a27; }
+    .w { display: inline-block; }
+    .box { position: absolute; left: 140px; width: 640px; text-align: center; direction: rtl; }
+    .plate { position: absolute; overflow: hidden; }
+    .plate img { position: absolute; display: block; }
+    .cursor { position: absolute; width: 64px; height: 64px; z-index: 20; filter: drop-shadow(0 6px 10px rgba(0,0,0,.6)); }
+    #h-plate { left: 0; top: 0; width: 1080px; height: 1308px;
+      -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 99%); mask-image: linear-gradient(180deg, #000 62%, transparent 99%); }
+    #h-plate img { left: 0; top: 0; width: 1080px; height: 1308px; transform-origin: 50% 30%; }
+    #h-shade { position: absolute; left: 0; top: 520px; width: 1080px; height: 800px; background: linear-gradient(180deg, rgba(7,7,10,0) 0, rgba(7,7,10,.82) 45%, #07070a 100%); }
+    .h-line { top: 760px; font: 900 92px/1.35 'Noto Kufi Arabic', sans-serif; text-shadow: 0 6px 30px rgba(0,0,0,.8); }
+    #h-l2 { font-size: 76px; }
+    #h-l3 { font-size: 124px; color: #d11a27; }
+    #h-like { position: absolute; left: 290px; top: 1050px; width: 340px; height: 118px; border-radius: 59px;
+      background: rgba(20,19,22,.82); border: 2px solid rgba(242,240,238,.14); box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      display: flex; align-items: center; gap: 26px; padding: 0 36px; direction: ltr; }
+    #h-heart-wrap { position: relative; width: 70px; height: 70px; flex: none; }
+    #h-heart { position: absolute; inset: 0; width: 70px; height: 70px; }
+    #h-heart path { fill: transparent; stroke: #f2f0ee; stroke-width: 1.8; }
+    #h-ring { position: absolute; left: -25px; top: -25px; width: 120px; height: 120px; border-radius: 50%; border: 4px solid #d11a27; opacity: 0; }
+    #h-count { font: 400 92px/1 'League Gothic', sans-serif; letter-spacing: 0.02em; width: 190px; text-align: left; font-variant-numeric: tabular-nums; }
+    .h-fly { position: absolute; width: 46px; height: 46px; opacity: 0; }
+    .h-fly path { fill: #d11a27; }
+
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920">
+    <div class="plate" id="h-plate"><img id="h-img" src="assets/img/caravage.jpg" alt="Le Caravage, Narcisse" /></div>
+    <div id="h-shade"></div>
+    <div class="box h-line" id="h-l1"><span class="w">شوف</span> <span class="w">فيا.</span></div>
+    <div class="box h-line" id="h-l2"><span class="w">قول</span> <span class="w">ليا</span> <span class="w">راني</span> <span class="w red">واعر.</span></div>
+    <div class="box h-line" id="h-l3"><span class="w">عاودها.</span></div>
+    <div id="h-like" data-layout-allow-overflow>
+      <div id="h-heart-wrap"><div id="h-ring"></div><svg id="h-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="cursor" id="h-cur" viewBox="0 0 24 24" style="left:34px;top:35px" data-layout-allow-overflow><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.6 L11 13.8 L18 13.8 Z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+      <div id="h-count">0</div>
+      <svg class="h-fly" id="h-f0" viewBox="0 0 24 24" style="left:20px;top:-10px" data-layout-allow-overflow><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="h-fly" id="h-f1" viewBox="0 0 24 24" style="left:70px;top:-10px" data-layout-allow-overflow><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="h-fly" id="h-f2" viewBox="0 0 24 24" style="left:130px;top:-10px" data-layout-allow-overflow><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="h-fly" id="h-f3" viewBox="0 0 24 24" style="left:200px;top:-10px" data-layout-allow-overflow><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="h-fly" id="h-f4" viewBox="0 0 24 24" style="left:250px;top:-10px" data-layout-allow-overflow><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="h-fly" id="h-f5" viewBox="0 0 24 24" style="left:40px;top:-10px" data-layout-allow-overflow><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="h-fly" id="h-f6" viewBox="0 0 24 24" style="left:160px;top:-10px" data-layout-allow-overflow><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><svg class="h-fly" id="h-f7" viewBox="0 0 24 24" style="left:280px;top:-10px" data-layout-allow-overflow><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function click(sel, t) {
+        tl.to(sel, { scale: 0.82, duration: 0.06, ease: 'power2.in' }, t - 0.06);
+        tl.to(sel, { scale: 1, duration: 0.12, ease: 'back.out(3)' }, t);
+      }
+      function count(sel, from, to, t, d, ease, fmt) {
+        const el = document.querySelector(sel), o = { v: from };
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: ease, onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } }, t);
+      }
+      tl.fromTo('#h-plate', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'none' }, 0);
+      tl.fromTo('#h-img', { scale: 1.14 }, { scale: 1.0, duration: 5.1, ease: 'power1.out' }, 0);
+      tl.fromTo(document.querySelectorAll('#h-l1 .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 0.4);
+      tl.fromTo(document.querySelectorAll('#h-l1 .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 0.72);
+      tl.to('#h-l1', { opacity: 0, y: -40, filter: 'blur(8px)', duration: 0.3, ease: 'power2.in' }, 1.4);
+      tl.fromTo(document.querySelectorAll('#h-l2 .w')[0], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 1.24);
+      tl.fromTo(document.querySelectorAll('#h-l2 .w')[1], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 1.5);
+      tl.fromTo(document.querySelectorAll('#h-l2 .w')[2], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 1.8);
+      tl.fromTo(document.querySelectorAll('#h-l2 .w')[3], { opacity: 0, y: 18, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: 'power3.out' }, 2.06);
+      tl.to('#h-l2', { opacity: 0, y: -40, filter: 'blur(8px)', duration: 0.3, ease: 'power2.in' }, 3.15);
+      tl.fromTo('#h-l3 .w', { opacity: 0, scale: 1.6, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }, 3.47);
+      // like button rises, the pointer comes in and clicks
+      tl.fromTo('#h-like', { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'expo.out' }, 0.9);
+      tl.fromTo('#h-cur', { x: 360, y: 420, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.9, ease: 'power3.inOut' }, 1.4);
+      [[2.46, 1], [3.47, 2]].forEach(([t, n]) => {
+        click('#h-cur', t);
+        tl.set('#h-count', { textContent: String(n) }, t);
+        tl.fromTo('#h-heart', { scale: 1.45 }, { scale: 1, duration: 0.45, ease: 'elastic.out(1.2, 0.4)', immediateRender: false }, t);
+        tl.fromTo('#h-ring', { scale: 0.4, opacity: 1 }, { scale: 1.5, opacity: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, t);
+      });
+      tl.set('#h-heart path', { fill: '#d11a27', stroke: '#d11a27' }, 2.46);
+      // "again": the count runs away, hearts float up
+      count('#h-count', 2, 9999, 3.65, 1.35, 'power2.in', n => n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'K' : String(n));
+      [3.35, 3.55, 3.75, 3.95, 4.15].forEach((t, i) => click('#h-cur', t + 0.06));
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => tl.fromTo('#h-f' + i, { y: 0, opacity: 0, scale: 0.6 },
+        { y: -260 - 40 * (i % 3), x: (i % 2 ? 1 : -1) * (14 + 6 * i), opacity: 0.95, scale: 1, duration: 0.8, ease: 'power2.out' }, 3.35 + i * 0.12));
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => tl.to('#h-f' + i, { opacity: 0, duration: 0.35 }, 4.15 + i * 0.12));
+      tl.to('#h-cur', { opacity: 0, duration: 0.25 }, 4.5);
+      tl.to(['#h-like', '#h-l3'], { opacity: 0, scale: 1.08, filter: 'blur(10px)', duration: 0.35, ease: 'power2.in' }, 4.72);
+      tl.to('#h-plate', { opacity: 0, duration: 0.4 }, 4.7);
+
+      window.__timelines['s1-hook'] = tl;
+    })();
+  </script>
+</template>

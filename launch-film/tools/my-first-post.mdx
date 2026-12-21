@@ -1,0 +1,20 @@
+---
+title: I shipped my blog in one Markdown file
+description: "No templates to fight. One .mdx file in the posts folder, and the theme does the rest."
+date: Dec 21 2026
+---
+
+Every post on this blog is a single MDX file. Front matter on top, words underneath.
+
+## What lives in the file
+
+- a **title**, a description and a date
+- plain Markdown for everything else
+- React components, when I need one
+
+```js
+// themes.js
+const THEME = process.env.BLOG_THEME || 'default';
+```
+
+> Change one variable and the whole blog changes colour.

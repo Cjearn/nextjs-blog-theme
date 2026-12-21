@@ -1,0 +1,227 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #12151c;
+      font-family: 'Inter', sans-serif;
+    }
+    #s3-shots {
+      position: absolute;
+      left: 483px;
+      top: 0;
+      width: 1437px;
+      height: 1080px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0px, #000 380px);
+      mask-image: linear-gradient(90deg, transparent 0px, #000 380px);
+    }
+    .s3-shot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1437px;
+      height: 1080px;
+      overflow: hidden;
+      clip-path: inset(0 100% 0 0);
+    }
+    .s3-shot img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s3-bar {
+      position: absolute;
+      top: 0;
+      left: -140px;
+      width: 140px;
+      height: 1080px;
+    }
+    #s3-env {
+      position: absolute;
+      left: 110px;
+      top: 300px;
+      width: 640px;
+    }
+    #s3-src {
+      font: 500 28px/1 'JetBrains Mono', monospace;
+      color: #8b93a1;
+    }
+    #s3-key {
+      margin-top: 34px;
+      height: 60px;
+      font: 700 56px/60px 'JetBrains Mono', monospace;
+      color: #ffffff;
+      white-space: pre;
+    }
+    .s3-slot {
+      position: relative;
+      overflow: hidden;
+    }
+    #s3-val {
+      height: 150px;
+      line-height: 150px;
+      margin-top: 6px;
+    }
+    .s3-v {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font: 900 132px/150px 'Inter', sans-serif;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+    }
+    #s3-fontrow {
+      margin-top: 42px;
+      display: flex;
+      font: 500 34px/44px 'JetBrains Mono', monospace;
+      color: #8b93a1;
+      white-space: pre;
+    }
+    #s3-fval {
+      width: 220px;
+      height: 44px;
+    }
+    .s3-f {
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #ffffff;
+    }
+    #s3-facts {
+      margin-top: 60px;
+      font: 700 40px/1.2 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+      color: #c9ced8;
+    }
+    #s3-flood {
+      position: absolute;
+      inset: 0;
+      background: #eef0f3;
+      transform-origin: 100% 50%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-themes" data-width="1920" data-height="1080">
+    <div id="s3-shots" data-layout-allow-overflow></div>
+
+    <div id="s3-env">
+      <div id="s3-src">// utils/tailwind-preset.js reads</div>
+      <div id="s3-key"></div>
+      <div id="s3-val" class="s3-slot" data-motion-blur="off" data-layout-allow-overflow data-layout-allow-overlap></div>
+      <div id="s3-fontrow"><span>BLOG_FONT_HEADINGS=</span><span id="s3-fval" class="s3-slot" data-motion-blur="off" data-layout-allow-overflow data-layout-allow-overlap></span></div>
+      <div id="s3-facts"><span class="s3-fw">5 colour themes</span> <span class="s3-fw">·</span> <span class="s3-fw">3 font stacks</span></div>
+    </div>
+
+    <div id="s3-flood"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const THEMES = {
+        default: { c: '#7D7AFF', font: 'sans-serif' },
+        bejamas: { c: '#FF8585', font: 'sans-serif' },
+        netlify: { c: '#00A354', font: 'sans-serif' },
+        reddie: { c: '#FF4D4D', font: 'serif' },
+        greenie: { c: '#C78500', font: 'monospace' },
+      };
+      // swap times (scene seconds). Scene starts at 16.3 s; the music drop is 21.0 s = 4.7 here.
+      const EVENTS = [
+        ['default', 0.0], ['bejamas', 2.7], ['netlify', 3.7], ['reddie', 4.7], ['greenie', 5.7],
+        ['default', 6.7], ['bejamas', 7.2], ['netlify', 7.7], ['reddie', 8.2], ['greenie', 8.7], ['default', 9.2],
+      ];
+
+      // build one shot, one value word and one font word per event (static, deterministic)
+      const shots = document.getElementById('s3-shots');
+      const val = document.getElementById('s3-val');
+      const fval = document.getElementById('s3-fval');
+      EVENTS.forEach(([name], i) => {
+        const s = document.createElement('div');
+        s.className = 's3-shot';
+        s.id = 's3-shot-' + i;
+        s.style.zIndex = i + 1;
+        s.innerHTML = '<img src="assets/captures/home-' + name + '-dark.png" alt="Home page, ' + name + ' theme" style="left:-' + 0 + 'px">' +
+          '<div class="s3-bar" style="background:' + THEMES[name].c + '"></div>';
+        shots.appendChild(s);
+        const v = document.createElement('div');
+        v.className = 's3-v';
+        v.id = 's3-v-' + i;
+        v.textContent = name;
+        v.style.color = THEMES[name].c;
+        val.appendChild(v);
+        const f = document.createElement('div');
+        f.className = 's3-f';
+        f.id = 's3-f-' + i;
+        f.textContent = THEMES[name].font;
+        fval.appendChild(f);
+      });
+
+      // ---- whip in: the env block lands blurred and sharpens
+      tl.set('#s3-flood', { scaleX: 0 }, 0);
+      tl.fromTo('#s3-env', { x: 260, filter: 'blur(14px)', opacity: 0 },
+        { x: 0, filter: 'blur(0px)', opacity: 1, duration: 0.3, ease: 'expo.out' }, 0);
+
+      // ---- type BLOG_THEME= one key at a time
+      const key = document.getElementById('s3-key');
+      const keyText = 'BLOG_THEME=';
+      const keyChars = [...keyText].map((c) => {
+        const sp = document.createElement('span');
+        sp.textContent = c;
+        sp.style.opacity = 0;
+        key.appendChild(sp);
+        return sp;
+      });
+      keyChars.forEach((sp, i) => tl.set(sp, { opacity: 1 }, 0.25 + i * 0.06));
+
+      // ---- per event: the shot wipes on behind its colour bar; the value rolls like a slot
+      gsap.set('.s3-v, .s3-f', { yPercent: 100 });
+      EVENTS.forEach(([name, t], i) => {
+        const fast = i >= 5;
+        const d = fast ? 0.3 : 0.4;
+        if (i === 0) {
+          // the first shot arrives with the whip from the previous scene: open, blurred, sharpening
+          tl.fromTo('#s3-shot-0', { clipPath: 'inset(0 0% 0 0)', x: 420, filter: 'blur(16px)' },
+            { clipPath: 'inset(0 0% 0 0)', x: 0, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }, 0);
+          tl.set('#s3-shot-0 .s3-bar', { opacity: 0 }, 0);
+        } else {
+          tl.fromTo('#s3-shot-' + i, { clipPath: 'inset(0 100% 0 0)' },
+            { clipPath: 'inset(0 0% 0 0)', duration: d, ease: 'power2.inOut' }, t);
+          tl.fromTo('#s3-shot-' + i + ' .s3-bar', { x: 0 },
+            { x: 1437 + 140, duration: d, ease: 'power2.inOut' }, t);
+        }
+        // value word: first one blurs in, later ones roll
+        const tv = i === 0 ? 1.0 : t; // the first value is typed after its key
+        tl.fromTo('#s3-v-' + i, { yPercent: 100 }, { yPercent: 0, duration: 0.2, ease: 'power3.inOut' }, tv);
+        if (i > 0) tl.fromTo('#s3-v-' + (i - 1), { yPercent: 0 }, { yPercent: -100, duration: 0.2, ease: 'power3.inOut' }, t);
+        // font word changes only when the value changes
+        const prevFont = i > 0 ? THEMES[EVENTS[i - 1][0]].font : null;
+        if (i === 0 || prevFont !== THEMES[name].font) {
+          tl.fromTo('#s3-f-' + i, { yPercent: 100 }, { yPercent: 0, duration: 0.2, ease: 'power3.inOut' }, i === 0 ? 1.2 : t);
+          if (i > 0) {
+            // hide whichever earlier font word is showing
+            for (let j = i - 1; j >= 0; j--) {
+              const fj = THEMES[EVENTS[j][0]].font;
+              const pj = j > 0 ? THEMES[EVENTS[j - 1][0]].font : null;
+              if (j === 0 || pj !== fj) { tl.fromTo('#s3-f-' + j, { yPercent: 0 }, { yPercent: -100, duration: 0.2, ease: 'power3.inOut' }, t); break; }
+            }
+          }
+        }
+      });
+      // the font row starts showing once its first word is in
+      tl.fromTo('#s3-fontrow', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'none' }, 1.2);
+
+      // ---- facts land after the drop and hold
+      tl.fromTo('.s3-fw', { opacity: 0, filter: 'blur(6px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power4.out', stagger: 0.08 }, 5.9);
+
+      // ---- exit: the desk colour floods in from the right
+      tl.fromTo('#s3-flood', { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power2.inOut' }, 9.8);
+
+      window.__timelines['s3-themes'] = tl;
+    })();
+  </script>
+</template>

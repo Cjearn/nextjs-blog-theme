@@ -1,0 +1,22 @@
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+const require = createRequire('/opt/node22/lib/node_modules/');
+const { chromium } = require('playwright');
+const APP='/tmp/claude-0/s/951861979717/scratchpad/app';
+(await import('node:fs')).rmSync(APP+'/.next',{recursive:true,force:true});
+const srv=spawn('npx',['next','dev','-p','3200'],{cwd:APP,env:{...process.env,NEXT_TELEMETRY_DISABLED:'1'},stdio:'ignore',detached:true});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+for(let i=0;i<90;i++){try{if((await fetch('http://localhost:3200')).ok)break}catch{};await wait(1000)}
+const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1600,height:900},colorScheme:'dark'});
+await ctx.addInitScript(()=>localStorage.setItem('theme','dark'));
+const p=await ctx.newPage();
+const box=async s=>{const e=await p.$(s);return e?await e.boundingBox():null};
+await p.goto('http://localhost:3200/',{waitUntil:'networkidle'});await wait(1000);
+console.log('home h1',await box('main h1'));console.log('home li1',await box('main li'));
+await p.goto('http://localhost:3200/posts/my-first-post',{waitUntil:'networkidle'});await wait(1000);
+console.log('post h1',await box('h1'));
+const btns=await p.$$('footer button');for(const x of btns)console.log('btn',await x.boundingBox(), await x.getAttribute('aria-label'));
+console.log('scrollH', await p.evaluate(()=>document.documentElement.scrollHeight));
+await p.evaluate(()=>document.querySelectorAll('style, link[rel=stylesheet]').forEach(n=>n.remove()));await wait(300);
+console.log('raw h1',await box('h1'));
+await b.close();process.kill(-srv.pid);

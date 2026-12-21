@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Inter', sans-serif; }
+    #tr-cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    #tr-head { position: absolute; left: 120px; top: 325px; width: 760px; }
+    #tr-title { font: 400 130px/0.9 'League Gothic', sans-serif; text-transform: uppercase; letter-spacing: 0.01em; }
+    #tr-title span { display: block; }
+    #tr-title .red { color: #d11a27; }
+    #tr-cite { margin-top: 22px; font: 500 28px/1 'JetBrains Mono', monospace; color: #8e8a86; }
+    #tr-desc { margin-top: 26px; font: 700 40px/1.2 'Inter', sans-serif; letter-spacing: -0.02em; color: #d8d4d0; }
+    .tr-w { display: inline-block; }
+    #tr-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .tr-edge { fill: none; stroke: #d11a27; stroke-width: 3; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    .tr-dot { fill: #d11a27; }
+    .tr-lab { position: absolute; width: 400px; margin-left: -200px; text-align: center; font: 700 38px/1 'Inter', sans-serif; letter-spacing: -0.02em; }
+    #tr-fill { fill: #d11a27; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3-triad" data-width="1080" data-height="1920">
+    <div id="tr-cam">
+      <div id="tr-head">
+        <div id="tr-title"><span class="tr-t">La triade</span><span class="tr-t red">noire</span></div>
+        <div id="tr-cite">Paulhus &amp; Williams, 2002</div>
+        <div id="tr-desc"><span class="tr-w">Trois</span> <span class="tr-w">traits</span> <span class="tr-w">de</span> <span class="tr-w">personnalité</span> <span class="tr-w">étudiés</span> <span class="tr-w">par</span> <span class="tr-w">la</span> <span class="tr-w">recherche.</span></div>
+      </div>
+      <svg id="tr-svg" viewBox="0 0 1080 1920">
+        <polygon id="tr-fill" points="540,900 300,1150 760,1150" />
+        <path class="tr-edge" id="tr-e1" pathLength="100" d="M540 900 L300 1150" />
+        <path class="tr-edge" id="tr-e2" pathLength="100" d="M300 1150 L760 1150" />
+        <path class="tr-edge" id="tr-e3" pathLength="100" d="M760 1150 L540 900" />
+        <circle class="tr-dot" id="tr-d1" cx="540" cy="900" r="13" />
+        <circle class="tr-dot" id="tr-d2" cx="300" cy="1150" r="13" />
+        <circle class="tr-dot" id="tr-d3" cx="760" cy="1150" r="13" />
+      </svg>
+      <div class="tr-lab" id="tr-l1" style="left:540px; top:830px">Narcissisme</div>
+      <div class="tr-lab" id="tr-l2" style="left:300px; top:1184px">Machiavélisme</div>
+      <div class="tr-lab" id="tr-l3" style="left:760px; top:1184px">Psychopathie</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('.tr-t', { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power4.out', stagger: 0.25 }, 0.34);
+      tl.fromTo('#tr-cite', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'none' }, 1.9);
+      tl.fromTo(document.querySelectorAll('#tr-desc .tr-w')[0], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 4.58);
+      tl.fromTo(document.querySelectorAll('#tr-desc .tr-w')[1], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 4.92);
+      tl.fromTo(document.querySelectorAll('#tr-desc .tr-w')[2], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 5.06);
+      tl.fromTo(document.querySelectorAll('#tr-desc .tr-w')[3], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 5.22);
+      tl.fromTo(document.querySelectorAll('#tr-desc .tr-w')[4], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 5.96);
+      tl.fromTo(document.querySelectorAll('#tr-desc .tr-w')[5], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 6.6);
+      tl.fromTo(document.querySelectorAll('#tr-desc .tr-w')[6], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 6.76);
+      tl.fromTo(document.querySelectorAll('#tr-desc .tr-w')[7], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 6.88);
+      const corners = [['#tr-e1', '#tr-d1', '#tr-l1', 7.96], ['#tr-e2', '#tr-d2', '#tr-l2', 9.18], ['#tr-e3', '#tr-d3', '#tr-l3', 10.36]];
+      corners.forEach(([e, d, l, t]) => {
+        tl.fromTo(d, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, t);
+        tl.fromTo(l, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power4.out' }, t + 0.05);
+        tl.to(e, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut', autoRound: false }, t + 0.1);
+      });
+      tl.fromTo('#tr-fill', { opacity: 0 }, { opacity: 0.12, duration: 0.5, ease: 'none' }, 10.9);
+      // dive into the Narcissisme corner
+      tl.fromTo('#tr-cam', { scale: 1, x: 0, y: 0 }, { scale: 6, x: 540 - 6 * 540, y: 960 - 6 * 850, duration: 0.75, ease: 'power3.in' }, 11.05);
+      tl.to('#tr-cam', { opacity: 0, duration: 0.15, ease: 'none' }, 11.65);
+      window.__timelines['s3-triad'] = tl;
+    })();
+  </script>
+</template>

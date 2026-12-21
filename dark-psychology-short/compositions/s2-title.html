@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Inter', sans-serif; }
+    #t2-cam { position: absolute; inset: 0; transform-origin: 540px 700px; }
+    .t2-row { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; font-family: 'League Gothic', sans-serif; text-transform: uppercase; }
+    #t2-dark { top: 430px; font-size: 250px; line-height: 250px; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 3px #d11a27; }
+    #t2-psy { top: 660px; font-size: 168px; line-height: 168px; letter-spacing: 0.01em; color: #f2f0ee; }
+    .t2-mask { display: inline-block; overflow: hidden; vertical-align: top; }
+    .t2-l { display: inline-block; }
+    .t2-sub { position: absolute; left: 120px; width: 760px; text-align: center; font: 700 48px/1.15 'Inter', sans-serif; letter-spacing: -0.02em; }
+    #t2-s1 { top: 900px; color: #8e8a86; }
+    #t2-s2 { top: 970px; color: #f2f0ee; }
+    #t2-s2 b { color: #d11a27; }
+    .t2-w { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="s2-title" data-width="1080" data-height="1920">
+    <div id="t2-cam">
+      <div class="t2-row" id="t2-dark"></div>
+      <div class="t2-row" id="t2-psy"></div>
+      <div class="t2-sub" id="t2-s1"><span class="t2-w">Un</span> <span class="t2-w">terme</span> <span class="t2-w">populaire.</span></div>
+      <div class="t2-sub" id="t2-s2"><span class="t2-w"><b>Pas</b></span> <span class="t2-w">une</span> <span class="t2-w">discipline</span> <span class="t2-w">scientifique.</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      function build(id, word) {
+        const row = document.getElementById(id);
+        [...word].forEach((c) => {
+          const m = document.createElement('span'); m.className = 't2-mask';
+          const l = document.createElement('span'); l.className = 't2-l'; l.textContent = c;
+          m.appendChild(l); row.appendChild(m);
+        });
+        return row.querySelectorAll('.t2-l');
+      }
+      const dark = build('t2-dark', 'Dark');
+      const psy = build('t2-psy', 'Psychology');
+      tl.fromTo(dark, { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: 'expo.out', stagger: 0.07 }, 0.05);
+      tl.fromTo(psy, { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: 'expo.out', stagger: 0.05 }, 0.3);
+      tl.fromTo('#t2-cam', { scale: 1 }, { scale: 1.05, duration: 5.0, ease: 'none' }, 0);
+      tl.fromTo(document.querySelectorAll('#t2-s1 .t2-w')[0], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 1.64);
+      tl.fromTo(document.querySelectorAll('#t2-s1 .t2-w')[1], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 1.86);
+      tl.fromTo(document.querySelectorAll('#t2-s1 .t2-w')[2], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 2.08);
+      tl.fromTo(document.querySelectorAll('#t2-s2 .t2-w')[0], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 3.26);
+      tl.fromTo(document.querySelectorAll('#t2-s2 .t2-w')[1], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 3.88);
+      tl.fromTo(document.querySelectorAll('#t2-s2 .t2-w')[2], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 4.1);
+      tl.fromTo(document.querySelectorAll('#t2-s2 .t2-w')[3], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 4.52);
+      tl.to('#t2-cam', { scale: 9, duration: 0.6, ease: 'power3.in' }, 5.05);
+      tl.to('#t2-cam', { opacity: 0, duration: 0.2, ease: 'none' }, 5.45);
+      window.__timelines['s2-title'] = tl;
+    })();
+  </script>
+</template>

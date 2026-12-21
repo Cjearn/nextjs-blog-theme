@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    #g7-lampwrap { position: absolute; inset: 0; overflow: hidden; }
+    #g7-lamp { position: absolute; left: -540px; top: 0; width: 2160px; height: 2876px; transform-origin: 50% 75%; }
+    #g7-dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+    #g7-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #07070a 0%, #07070a 30%, rgba(7,7,10,.88) 48%, rgba(7,7,10,.3) 64%, rgba(7,7,10,.75) 100%); }
+    #g7-poster { position: absolute; left: 360px; top: 1300px; width: 360px; height: 544px; object-fit: cover; box-shadow: 0 40px 90px rgba(0,0,0,.75); }
+    #g7-text { position: absolute; left: 120px; top: 330px; width: 760px; direction: rtl; text-align: right; }
+    #g7-title { font: 900 104px/1.3 'Noto Kufi Arabic', sans-serif; }
+    #g7-title .red { color: #d11a27; }
+    #g7-rule { width: 220px; height: 6px; background: #d11a27; margin: 4px 0 16px auto; transform-origin: 100% 50%; }
+    .g7-l { font: 700 40px/1.4 'Cairo', sans-serif; margin-bottom: 8px; }
+    .g7-grey { color: #b4afaa; font-weight: 500; }
+    .g7-l .red { color: #e0303c; }
+  </style>
+  <div id="root" data-composition-id="s7-gaslight" data-width="1080" data-height="1920">
+    <div id="g7-lampwrap" data-layout-allow-overflow>
+      <img id="g7-lamp" src="assets/img/lamp-mantles.jpg" alt="مصابيح غاز مشعولة" />
+      <div id="g7-dim"></div>
+    </div>
+    <div id="g7-shade"></div>
+    <img id="g7-poster" src="assets/img/gaslight-poster.jpg" alt="ملصق فيلم Gaslight، 1944" />
+    <div id="g7-text">
+      <div id="g7-title">الغاز<span class="red">لايتينغ</span></div>
+      <div id="g7-rule"></div>
+      <div class="g7-l g7-grey" id="g7-a">تقنية، ماشي صفة.</div>
+      <div class="g7-l" id="g7-b">الكلمة جاية من الفيلم <bdi>«Gaslight»</bdi> (1944).</div>
+      <div class="g7-l" id="g7-c">الضو ديال لامبات الغاز كينقص…</div>
+      <div class="g7-l" id="g7-d">…وراجلها كيقول ليها راكي غير كتخيلي.</div>
+      <div class="g7-l" id="g7-e">الهدف: يخليك <span class="red">تشك</span> فالواقع ديالك.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#g7-lamp', { y: -1060, opacity: 0 }, { y: -1060, opacity: 1, duration: 0.5, ease: 'none' }, 0);
+      tl.fromTo('#g7-lampwrap', { scale: 1.0 }, { scale: 1.12, duration: 16.8, ease: 'none' }, 0);
+      tl.fromTo('#g7-title', { opacity: 0, scaleX: 1.35, transformOrigin: '100% 50%', filter: 'blur(12px)' },
+        { opacity: 1, scaleX: 1, filter: 'blur(0px)', duration: 0.7, ease: 'expo.out' }, 0.15);
+      tl.fromTo('#g7-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'expo.out' }, 0.5);
+      tl.fromTo('#g7-poster', { y: 200, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.8, ease: 'expo.out' }, 5.42);
+      tl.fromTo('#g7-poster', { x: 0 }, { x: -20, duration: 10, ease: 'none' }, 5.42);
+      const lines = [['#g7-a', 1.72], ['#g7-b', 3.86], ['#g7-c', 7.98], ['#g7-d', 10.3], ['#g7-e', 13.54]];
+      lines.forEach(([sel, t]) => tl.fromTo(sel, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power4.out' }, t));
+      const tf = 9.76;
+      [[0, 0.35], [0.1, 0.1], [0.2, 0.45], [0.3, 0.25]].forEach(([d, v]) => tl.set('#g7-dim', { opacity: v }, tf + d));
+      tl.to('#g7-dim', { opacity: 0.62, duration: 0.8, ease: 'power2.inOut' }, tf + 0.35);
+      tl.to('#g7-dim', { opacity: 1, duration: 0.35, ease: 'power3.in' }, 16.4);
+      tl.to(['#g7-text', '#g7-poster', '#g7-shade'], { opacity: 0, duration: 0.3, ease: 'power3.in' }, 16.45);
+      window.__timelines['s7-gaslight'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Cairo', sans-serif; }
+    .rtl { direction: rtl; }
+    #m5-plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1320px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0,0,0,.45) 60%, transparent 94%);
+      mask-image: linear-gradient(180deg, #000 30%, rgba(0,0,0,.45) 60%, transparent 94%); }
+    #m5-img { position: absolute; left: 0; top: -60px; width: 1080px; height: 1389px; transform-origin: 505px 290px; }
+    #m5-text { position: absolute; left: 140px; top: 660px; width: 620px; direction: rtl; text-align: right; }
+    #m5-title { font: 900 104px/1.3 'Noto Kufi Arabic', sans-serif; }
+    #m5-rule { width: 220px; height: 6px; background: #d11a27; margin: 6px 0 16px auto; transform-origin: 100% 50%; }
+    .m5-line { font: 700 42px/1.35 'Cairo', sans-serif; }
+    #m5-trait { margin-top: 16px; font: 500 36px/1.4 'Cairo', sans-serif; color: #d8d4d0; }
+    #m5-cite { margin-top: 16px; font: 500 28px/1.45 'Cairo', sans-serif; color: #a39e99; }
+    .m5-w { display: inline-block; }
+    #m5-wipe { position: absolute; inset: 0; background: #8f0f18; }
+  </style>
+  <div id="root" data-composition-id="s5-machiavel" data-width="1080" data-height="1920">
+    <div id="m5-all">
+      <div id="m5-plate" data-layout-allow-overflow><img id="m5-img" src="assets/img/machiavel.jpg" alt="سانتي دي تيتو، صورة ميكيافيلي" /></div>
+      <div id="m5-text">
+        <div id="m5-title">الميكيافيلية</div>
+        <div id="m5-rule"></div>
+        <div class="m5-line"><span class="m5-w">جاية</span> <span class="m5-w">من</span> <span class="m5-w">ميكيافيلي،</span> <span class="m5-w">اللي</span> <span class="m5-w">كتب</span></div>
+        <div class="m5-line"><span class="m5-w">كتاب</span> <span class="m5-w">«الأمير»</span> <span class="m5-w">(1532).</span></div>
+        <div id="m5-trait">الصفة: كيتلاعب بالناس بدم بارد<br />باش يوصل للي بغا.</div>
+        <div id="m5-cite">سانتي دي تيتو، صورة نيكولو ميكيافيلي<br />(القرن 16)</div>
+      </div>
+    </div>
+    <div id="m5-wipe"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set('#m5-wipe', { transformOrigin: '50% 0%' }, 0);
+      tl.fromTo('#m5-wipe', { scaleY: 1 }, { scaleY: 0, duration: 0.4, ease: 'power3.out' }, 0);
+      tl.fromTo('#m5-img', { scale: 1.0, y: -40 }, { scale: 1.38, y: 0, duration: 11.6, ease: 'power1.inOut' }, 0);
+      tl.fromTo('#m5-text', { y: 14 }, { y: -14, duration: 11.6, ease: 'none' }, 0);
+      tl.fromTo('#m5-title', { opacity: 0, scaleX: 1.35, transformOrigin: '100% 50%', filter: 'blur(12px)' },
+        { opacity: 1, scaleX: 1, filter: 'blur(0px)', duration: 0.7, ease: 'expo.out' }, 0.25);
+      tl.fromTo('#m5-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'expo.out' }, 0.6);
+      tl.fromTo(document.querySelectorAll('.m5-w')[0], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 1.18);
+      tl.fromTo(document.querySelectorAll('.m5-w')[1], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 1.9);
+      tl.fromTo(document.querySelectorAll('.m5-w')[2], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 1.98);
+      tl.fromTo(document.querySelectorAll('.m5-w')[3], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 2.66);
+      tl.fromTo(document.querySelectorAll('.m5-w')[4], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 3.0);
+      tl.fromTo(document.querySelectorAll('.m5-w')[5], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 3.42);
+      tl.fromTo(document.querySelectorAll('.m5-w')[6], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 3.8);
+      tl.fromTo(document.querySelectorAll('.m5-w')[7], { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16, ease: 'power4.out' }, 4.5);
+      tl.fromTo('#m5-trait', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.25, ease: 'power4.out' }, 6.88);
+      tl.fromTo('#m5-cite', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'none' }, 7.48);
+      const f = 1 / 30;
+      const g = [[-40, 'inset(0 0 55% 0)'], [36, 'inset(40% 0 0 0)'], [-22, 'inset(20% 0 30% 0)'], [60, 'inset(0 0 70% 0)'], [-80, 'inset(60% 0 0 0)']];
+      g.forEach(([x, c], i) => tl.set('#m5-all', { x, clipPath: c }, 11.35 + i * f));
+      tl.set('#m5-all', { opacity: 0 }, 11.35 + g.length * f);
+      window.__timelines['s5-machiavel'] = tl;
+    })();
+  </script>
+</template>

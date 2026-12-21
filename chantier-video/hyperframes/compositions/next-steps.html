@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <body>
+    <template id="scene-template">
+    <!-- SCÈNE 6 — Prochaines étapes (35 → 41 s) : la caméra avance vers les niveaux à venir
+         (silhouettes « plan » en pointillés) ; timeline horizontale, étape active en orange. -->
+    <div id="steps-root" class="scene" data-composition-id="next-steps" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <style>
+        #steps-track, #steps-line { position: absolute; height: 4px; border-radius: 4px; }
+        #steps-track { background: rgba(158,172,193,.2); }
+        #steps-line { background: linear-gradient(90deg, var(--construction), #7fb2e5); box-shadow: 0 0 16px rgba(127,178,229,.7); transform-origin: 0 50%; }
+        .node { position: absolute; width: 34px; height: 34px; border-radius: 34px; background: var(--night); border: 3px solid #7fb2e5; }
+        .node.active { background: var(--safety); border-color: var(--safety); }
+        .node.done { border-color: var(--progress); }
+        .step { position: absolute; }
+        .step .tag { display: inline-block; font-size: 20px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--night); background: var(--safety); border-radius: 6px; padding: 4px 10px; margin-bottom: 10px; }
+        .step .label { font-size: 28px; font-weight: 600; line-height: 1.15; }
+        .step.active .label { font-size: 32px; font-weight: 700; }
+        .step .date { font-size: 24px; color: var(--grey); margin-top: 6px; }
+        .step.active .date { color: var(--safety); }
+        .steps-empty { position: absolute; font-size: 34px; color: var(--grey); }
+      </style>
+      <div id="steps-track"></div>
+      <div id="steps-line"></div>
+      <script>
+        (function () {
+          var HF = window.HF, P = HF.P, L = HF.L, E = HF.E;
+          var S = HF.scene('next-steps').start, D = 6;
+          var root = document.getElementById('steps-root');
+          var tl = gsap.timeline({ paused: true });
+          var sc = HF.scrim(root, tl, 0, D + 0.5, 'bottom');
+          root.insertBefore(sc, root.firstChild);
+          HF.header(root, tl, L.steps.header, 'Prochaines étapes', 'Ce qui arrive ensuite', 0.1);
+          var line = L.steps.line;
+          var sched = E.stepSchedule(P);
+          var steps = P.nextSteps.slice(0, sched.length);
+          var active = E.activeStepIndex(P);
+          var track = HF.place(document.getElementById('steps-track'), { x: line.x, y: line.y, w: line.w });
+          var glow = HF.place(document.getElementById('steps-line'), { x: line.x, y: line.y, w: line.w });
+          if (!steps.length) {
+            track.style.display = 'none'; glow.style.display = 'none';
+            var em = HF.place(HF.el('div', 'steps-empty', root, 'Aucune étape planifiée renseignée'), { x: line.x, y: line.y });
+            HF.fadeUp(tl, em, 0.8);
+          }
+          tl.fromTo(glow, { scaleX: 0 }, { scaleX: 1, duration: 2.6, ease: 'power2.inOut' }, 0.6);
+          var n = steps.length;
+          steps.forEach(function (st, i) {
+            var x = n === 1 ? line.x + line.w / 2 : line.x + (line.w * i) / (n - 1);
+            var isActive = i === active;
+            var node = HF.place(HF.el('div', 'node' + (isActive ? ' active' : st.status === 'done' ? ' done' : ''), root), { x: x - 17, y: line.y - 15 });
+            var w = Math.min(340, line.w / Math.max(1, n - 1) - 20);
+            var align = n === 1 ? 'center' : i === 0 ? 'left' : i === n - 1 ? 'right' : 'center';
+            var left = align === 'left' ? x - 20 : align === 'right' ? x - w + 20 : x - w / 2;
+            var box = HF.place(HF.el('div', 'step' + (isActive ? ' active' : ''), root), { x: left, y: line.y + 38, w: w });
+            box.style.textAlign = align;
+            if (isActive) HF.el('div', 'tag', box, 'Prochaine étape');
+            HF.el('div', 'label clamp-2', box, st.label);
+            HF.el('div', 'date', box, st.date || 'Date à confirmer');
+            var t0 = sched[i].enter - S;
+            tl.fromTo(node, { scale: 0 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, t0);
+            HF.fadeUp(tl, box, t0 + 0.1, 0.5, 18);
+            if (isActive) tl.fromTo(node, { boxShadow: '0 0 0 6px rgba(242,140,40,0.25)' }, { boxShadow: '0 0 0 14px rgba(242,140,40,0.12)', duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 5 }, t0 + 0.5);
+          });
+          tl.to(root, { opacity: 0, duration: 0.4 }, D - 0.4);
+          window.__timelines = window.__timelines || {};
+          window.__timelines['next-steps'] = tl;
+        })();
+      </script>
+    </div>
+    </template>
+  </body>
+</html>

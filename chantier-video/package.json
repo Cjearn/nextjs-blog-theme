@@ -1,0 +1,34 @@
+{
+  "name": "chantier-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Générateur de vidéos de suivi de chantier (Remotion + HyperFrames) à partir de fichiers JSON.",
+  "type": "module",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "dev": "npm run sync-data && remotion studio src/index.ts",
+    "render": "npm run sync-data && remotion render src/index.ts ProjectProgress out/project-progress.mp4",
+    "render:vertical": "npm run sync-data && remotion render src/index.ts ProjectProgressVertical out/project-progress-vertical.mp4",
+    "render:batch": "node scripts/render-batch.mjs data",
+    "srt": "node scripts/make-srt.mjs",
+    "hf:build": "node scripts/build-hyperframes.mjs",
+    "hf:preview": "npm run hf:build && cd hyperframes && npx --yes hyperframes@0.10.44 preview",
+    "hf:check": "npm run hf:build && cd hyperframes && npx --yes hyperframes@0.10.44 check",
+    "hf:render": "npm run hf:build && cd hyperframes && npx --yes hyperframes@0.10.44 render -o ../out/hyperframes-demo.mp4",
+    "demo-photos": "node scripts/make-demo-photos.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "remotion": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "esbuild": "0.25.12",
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.44",
+    "typescript": "5.9.3"
+  }
+}

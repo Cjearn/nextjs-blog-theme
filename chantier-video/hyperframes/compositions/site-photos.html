@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+  <body>
+    <template id="scene-template">
+    <!-- SCÈNE 4 — Photos du chantier (22 → 29 s) : panneaux inclinés en perspective, ratio respecté
+         (cadre 4:3, recadrage propre par object-fit: cover), date / zone / légende issues du JSON. -->
+    <div id="photos-root" class="scene" data-composition-id="site-photos" data-start="0" data-duration="7" data-width="1920" data-height="1080">
+      <style>
+        .photo-card { position: absolute; transform-origin: 50% 100%; }
+        .photo-card .frame { background: var(--paper); padding: 14px 14px 18px; border-radius: 16px; box-shadow: 0 40px 80px rgba(3,8,20,.55); }
+        .photo-card .img { width: 100%; overflow: hidden; border-radius: 8px; background: #1a2a4a; position: relative; }
+        .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .photo-card .date { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 8px; background: rgba(11,23,48,.78); color: var(--paper); font-size: 22px; font-weight: 600; }
+        .photo-card .cap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 14px; color: #0b1730; }
+        .photo-card .cap b { font-size: 28px; font-weight: 700; }
+        .photo-card .cap span { font-size: 24px; font-weight: 600; color: var(--construction); white-space: nowrap; }
+        .photo-empty { position: absolute; border-radius: 22px; border: 2px dashed rgba(245,241,232,.35); background: rgba(31,78,121,.25); display: grid; place-items: center; text-align: center; }
+        .photo-empty .t { font-size: 38px; font-weight: 600; margin-top: 18px; }
+      </style>
+      <template id="tpl-photo">
+        <div class="photo-card">
+          <div class="frame">
+            <div class="img"><img alt="" /><div class="date"></div></div>
+            <div class="cap"><b class="clamp-1"></b><span></span></div>
+          </div>
+        </div>
+      </template>
+      <script>
+        (function () {
+          var HF = window.HF, P = HF.P, L = HF.L, E = HF.E;
+          var S = HF.scene('site-photos').start, D = 7;
+          var root = document.getElementById('photos-root');
+          root.style.perspective = '1800px';
+          var tl = gsap.timeline({ paused: true });
+          HF.header(root, tl, L.photos.header, 'Photos du chantier', 'Visite du site', 0.1, D - 0.4);
+
+          if (!P.photos.length) {
+            var r = E.photoRects(L, 1)[0];
+            var box = HF.place(HF.el('div', 'photo-empty', root), r);
+            var inner = HF.el('div', '', box);
+            var ic = HF.icon('camera', 72, '#9EACC1'); ic.style.display = 'inline-block'; inner.appendChild(ic);
+            HF.el('div', 't', inner, 'Photos du chantier à ajouter');
+            tl.fromTo(box, { opacity: 0, rotationX: 8 }, { opacity: 1, rotationX: 0, duration: 0.7, ease: 'power3.out' }, 0.5);
+            HF.fadeOut(tl, box, D - 0.4);
+          }
+          E.photoSchedule(P).forEach(function (sl) {
+            var ph = P.photos[sl.index];
+            var r = E.photoRects(L, sl.count)[sl.slot];
+            var n = HF.fromTemplate(root, 'tpl-photo');
+            root.appendChild(n);
+            HF.place(n, { x: r.x, y: r.y, w: r.w });
+            n.querySelector('.img').style.height = r.h + 'px';
+            var img = n.querySelector('img');
+            img.src = ph.src;
+            img.alt = ph.label || 'Photo du chantier';
+            var date = n.querySelector('.date');
+            if (ph.date) date.textContent = ph.date; else date.remove();
+            n.querySelector('.cap b').textContent = ph.label || '';
+            n.querySelector('.cap span').textContent = ph.zone || '';
+            var tilt = sl.count === 1 ? 0 : (sl.slot - (sl.count - 1) / 2) * -7;
+            var t0 = sl.enter - S;
+            tl.fromTo(n, { opacity: 0, y: 60, rotationY: tilt * 0.6, rotationX: 4 }, { opacity: 1, y: 0, rotationY: tilt, rotationX: 0, duration: 0.8, ease: 'power3.out' }, t0);
+            // flottement lent + léger travelling dans la photo (Ken Burns), sans déformation
+            tl.to(n, { y: -8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: 1 }, t0 + 0.8);
+            tl.fromTo(img, { scale: 1.04 }, { scale: 1.1, duration: Math.max(1, sl.exit - sl.enter), ease: 'none' }, t0);
+            HF.fadeOut(tl, n, sl.exit - S - 0.45, 0.45);
+          });
+          window.__timelines = window.__timelines || {};
+          window.__timelines['site-photos'] = tl;
+        })();
+      </script>
+    </div>
+    </template>
+  </body>
+</html>

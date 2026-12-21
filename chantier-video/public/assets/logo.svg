@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160">
+  <!-- Logo de démonstration (fictif) — remplacez ce fichier par le logo du client. -->
+  <g transform="translate(16 16)">
+    <path d="M64 0 L128 128 H100 L64 52 L28 128 H0 Z" fill="#F5F1E8"/>
+    <path d="M64 70 L86 128 H42 Z" fill="#F28C28"/>
+  </g>
+  <text x="168" y="92" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="6" fill="#F5F1E8">ATLAS</text>
+  <text x="170" y="136" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="9.5" fill="#9EACC1">CONSTRUCTION</text>
+</svg>

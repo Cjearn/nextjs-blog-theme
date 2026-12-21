@@ -1,0 +1,51 @@
+1
+00:00:00,500 --> 00:00:04,700
+Rapport d’avancement — Résidence Atlas, Semaine 24
+
+2
+00:00:05,500 --> 00:00:07,517
+Avancement global : 68 %
+
+3
+00:00:07,567 --> 00:00:09,583
+221 jours écoulés
+
+4
+00:00:09,633 --> 00:00:11,650
+Livraison estimée : 30 septembre 2026
+
+5
+00:00:12,900 --> 00:00:15,450
+Structure du niveau 4 terminée (100 %)
+
+6
+00:00:15,500 --> 00:00:18,050
+Réseaux électriques installés (80 %)
+
+7
+00:00:18,100 --> 00:00:20,650
+Façade nord en cours (55 %)
+
+8
+00:00:22,500 --> 00:00:28,700
+Photos du chantier : Façade nord, Structure niveau 4
+
+9
+00:00:29,700 --> 00:00:34,650
+Retard fournisseur aluminium — en cours : Livraison reprogrammée au 15 juin
+
+10
+00:00:36,000 --> 00:00:38,400
+Prochaine étape : Pose des fenêtres — 17 juin 2026
+
+11
+00:00:38,450 --> 00:00:40,800
+Ensuite : Second œuvre (24 juin 2026), Finitions intérieures (8 juillet 2026)
+
+12
+00:00:41,400 --> 00:00:42,500
+Prochaine mise à jour : 19 juin 2026
+
+13
+00:00:42,700 --> 00:00:45,000
+Résidence Atlas — Rapport d’avancement hebdomadaire

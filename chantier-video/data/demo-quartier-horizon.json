@@ -1,0 +1,38 @@
+{
+  "projectName": "Quartier Horizon — Lots B & C",
+  "clientName": "Société fictive de démonstration",
+  "week": "Semaine 31",
+  "reportDate": "31 juillet 2026",
+  "overallProgress": 41,
+  "estimatedDelivery": "15 mars 2027",
+  "nextUpdate": "7 août 2026",
+  "location": "Rabat, Maroc",
+  "buildings": [
+    { "name": "Lot B", "floors": 5, "progress": 52 },
+    { "name": "Lot C", "floors": 7, "progress": 30 }
+  ],
+  "completedWorks": [
+    { "label": "Coulage du plancher haut R+3 du Lot B", "category": "structure", "status": "completed", "progress": 100, "building": "Lot B" },
+    { "label": "Réseaux d'évacuation des eaux usées posés au rez-de-chaussée et au premier étage", "category": "plomberie", "status": "completed", "progress": 100 },
+    { "label": "Cloisons R+1 du Lot B", "category": "cloisons", "status": "in-progress", "progress": 40, "building": "Lot B" },
+    { "label": "Gaines électriques Lot C", "category": "electricity", "status": "in-progress", "progress": 25, "building": "Lot C" },
+    { "label": "Ravalement pignon est", "category": "facade", "status": "in-progress", "progress": 10 }
+  ],
+  "nextSteps": [
+    { "label": "Plancher R+4 Lot C", "date": "10 août 2026", "status": "next" },
+    { "label": "Menuiseries extérieures Lot B", "date": "24 août 2026", "status": "planned" },
+    { "label": "Second œuvre Lot B", "date": "14 septembre 2026", "status": "planned" },
+    { "label": "Aménagement extérieur", "date": "janvier 2027", "status": "planned" },
+    { "label": "Réception prévisionnelle", "date": "15 mars 2027", "status": "planned" }
+  ],
+  "issues": [
+    { "label": "Accès chantier limité", "status": "resolved", "description": "Nouvelle entrée ouverte rue des Orangers" },
+    { "label": "Retard fournisseur", "status": "in-progress", "severity": "medium", "description": "Livraison des menuiseries décalée d'une semaine" },
+    { "label": "Validation technique requise", "status": "attention", "severity": "high", "description": "Note de calcul des balcons en attente du bureau de contrôle" }
+  ],
+  "photos": [],
+  "brand": {
+    "primaryColor": "#1F4E79",
+    "accentColor": "#F28C28"
+  }
+}

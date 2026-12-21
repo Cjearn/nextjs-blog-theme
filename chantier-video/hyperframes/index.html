@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Rapport d’avancement de chantier — HyperFrames</title>
+    <!-- Tout est local : aucun CDN, aucune police distante. -->
+    <script src="vendor/gsap.min.js"></script>
+    <script src="lib/site-engine.js"></script>
+    <script src="lib/project-data.js"></script>
+    <script src="lib/hf-ui.js"></script>
+    <style>
+      :root {
+        --night: #0b1730; --construction: #1f4e79; --concrete: #d8d4cc; --safety: #f28c28;
+        --progress: #44c486; --alert: #e85d5d; --paper: #f5f1e8; --grey: #9eacc1;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--night); color: var(--paper);
+        font-family: "Inter", "Helvetica Neue", Arial, "Liberation Sans", sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      .scene { position: absolute; inset: 0; }
+      #site svg { display: block; }
+
+      /* ---- typographie & cartes (partagées par toutes les compositions) ---- */
+      .eyebrow { font-size: 24px; letter-spacing: .12em; white-space: nowrap; text-transform: uppercase; font-weight: 600; color: var(--grey); }
+      .eyebrow.accent { color: var(--safety); }
+      .mask { overflow: hidden; padding-bottom: 6px; }
+      .h-title { font-size: 56px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+      .scene-header { position: absolute; }
+      .clamp-1, .clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+      .clamp-1 { -webkit-line-clamp: 1; } .clamp-2 { -webkit-line-clamp: 2; }
+      .card { position: absolute; border-radius: 20px; color: var(--paper);
+        background: linear-gradient(160deg, rgba(20,38,72,.94), rgba(11,23,48,.94));
+        border: 1px solid rgba(245,241,232,.13); box-shadow: 0 24px 60px rgba(3,8,20,.45), inset 0 1px 0 rgba(255,255,255,.06); }
+      .icon { display: block; flex: none; line-height: 0; }
+      .bar { position: relative; height: 10px; border-radius: 10px; background: rgba(158,172,193,.18); overflow: hidden; }
+      .bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 10px; }
+      .scrim { position: absolute; inset: 0; pointer-events: none; }
+      .scrim-right { background: linear-gradient(90deg, rgba(11,23,48,0) 42%, rgba(11,23,48,.82) 58%); }
+      .scrim-bottom { background: linear-gradient(180deg, rgba(11,23,48,0) 58%, rgba(11,23,48,.9) 82%); }
+      .num { font-variant-numeric: tabular-nums; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="project-progress" data-start="0" data-duration="45" data-width="1920" data-height="1080" data-fps="30">
+      <!-- Maquette 3D isométrique : recalculée par le moteur à partir du temps de la timeline -->
+      <div id="site" class="clip" data-start="0" data-duration="45" data-track-index="0"></div>
+
+      <!-- Scènes (sous-compositions) -->
+      <div id="scene-intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="5" data-track-index="1"></div>
+      <div id="scene-overview" class="clip" data-composition-id="project-overview" data-composition-src="compositions/project-overview.html" data-start="5" data-duration="7" data-track-index="1"></div>
+      <div id="scene-works" class="clip" data-composition-id="completed-works" data-composition-src="compositions/completed-works.html" data-start="12" data-duration="10" data-track-index="1"></div>
+      <div id="scene-photos" class="clip" data-composition-id="site-photos" data-composition-src="compositions/site-photos.html" data-start="22" data-duration="7" data-track-index="1"></div>
+      <div id="scene-issues" class="clip" data-composition-id="issues" data-composition-src="compositions/issues.html" data-start="29" data-duration="6" data-track-index="1"></div>
+      <div id="scene-steps" class="clip" data-composition-id="next-steps" data-composition-src="compositions/next-steps.html" data-start="35" data-duration="6" data-track-index="1"></div>
+      <div id="scene-outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="41" data-duration="4" data-track-index="1"></div>
+
+      <!-- Bandeau projet · semaine + progression dans le rapport -->
+      <div id="scene-bar" class="clip" data-composition-id="project-bar" data-composition-src="compositions/project-bar.html" data-start="5" data-duration="36.4" data-track-index="2"></div>
+
+      <!-- Sons : pistes écrites par `npm run hf:build` uniquement si data.audio fournit des fichiers
+           (musique, whoosh de transition, clic de validation, alerte discrète, voix off). -->
+      <!-- AUDIO:START -->
+      <!-- Aucun fichier son fourni dans data.audio : aucune piste générée. -->
+      <!-- AUDIO:END -->
+
+      <script>
+        (function () {
+          var HF = window.HF, E = HF.E, P = HF.P, L = HF.L;
+          document.body.style.fontFamily = P.brand.fontFamily;
+          var site = document.getElementById('site');
+          var tl = gsap.timeline({ paused: true });
+
+          // Maquette : un « proxy » temps interpolé linéairement de 0 à 45 s.
+          // Le modificateur redessine la scène pour la valeur exacte demandée par le seek.
+          var clock = { t: 0 };
+          var last = -1;
+          function draw(t) {
+            var q = Math.round(t * 30) / 30;
+            if (q === last) return;
+            last = q;
+            site.innerHTML = E.renderSite(P, q, L);
+          }
+          draw(0);
+          tl.to(clock, { t: 45, duration: 45, ease: 'none', modifiers: { t: function (v) { draw(Number(v)); return v; } } }, 0);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines['project-progress'] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </div>
+  </body>
+</html>

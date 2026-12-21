@@ -1,0 +1,10 @@
+{
+  "name": "chantier-video-hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.44 preview",
+    "check": "npx --yes hyperframes@0.10.44 check",
+    "render": "npx --yes hyperframes@0.10.44 render -o ../out/hyperframes-demo.mp4"
+  }
+}

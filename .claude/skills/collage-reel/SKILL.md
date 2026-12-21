@@ -1,6 +1,6 @@
 ---
 name: collage-reel
-description: Crée une vidéo verticale (Reel, TikTok, Short) en animation collage éditoriale "façon Vox" à partir d'un texte ou d'un sujet. Photos d'archive libres de droits en papier déchiré ou détourées en sticker, textures papier et trame, caméra 2.5D en parallaxe, gros titres qui rebondissent, étiquettes rouges, transitions zoom + whoosh, voix off scène par scène, musique, sous-titres, master −14 LUFS, 1080×1920. Utiliser pour "fais-moi une vidéo comme ça" (collage, archives, Vox, histoire, explainer animé), "anime mon texte avec des images d'archive", "vidéo collage pour mon compte", "explainer historique en Reel".
+description: Crée une vidéo verticale (Reel, TikTok, Short) en animation collage éditoriale "façon Vox" à partir d'un texte ou d'un sujet. Photos d'archive libres de droits en papier déchiré ou détourées en sticker, textures papier et trame, caméra 2.5D en parallaxe, gros titres qui rebondissent, étiquettes rouges, transitions zoom (sans whoosh), voix off scène par scène, musique, sous-titres, master −14 LUFS, 1080×1920. Utiliser pour "fais-moi une vidéo comme ça" (collage, archives, Vox, histoire, explainer animé), "anime mon texte avec des images d'archive", "vidéo collage pour mon compte", "explainer historique en Reel".
 ---
 
 # Collage Reel : animation collage éditoriale verticale
@@ -207,3 +207,6 @@ Le hook le plus fort est une question à laquelle le spectateur répond tout seu
 3. **Mystère** : « Qu'est-ce qui a changé ? Quelqu'un l'a volée. »
 
 À l'écran : la question se tape lettre par lettre, un blanc « ____ » se remplit avec la réponse sur un temps fort, puis le retournement arrive barré ou en rouge. Tout fait affirmé dans le hook doit être vérifié (au moins une source sérieuse) : pas de chiffre inventé.
+
+## Règle son : aucun bruit de « page qui se plie »
+L'utilisateur ne veut **aucun** whoosh, swish, froissement ou « ch ch ch » de bruit filtré, qui sonne comme une page qu'on plie. C'est valable pour les transitions, les apparitions et les pops papier. Les changements de scène se font sur la musique seule (un temps fort ou un silence). Les seuls effets permis sont un coup grave et doux (kick ou gong sans clic) sur une révélation. Pas de bruit blanc et rien au-dessus de 5 kHz dans les effets.

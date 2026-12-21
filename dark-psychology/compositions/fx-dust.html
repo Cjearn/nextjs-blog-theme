@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .dust {
+      position: absolute;
+      border-radius: 50%;
+      background: #f2f0ee;
+    }
+    #dust-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="fx-dust" data-width="1920" data-height="1080" data-motion-blur="off">
+    <div id="dust-field" data-layout-ignore></div>
+    <div id="dust-vignette" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      // Seeded dust: every position is a pure function of the seed and timeline time.
+      let seed = 1337;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const field = document.getElementById('dust-field');
+      const root = document.querySelector('[data-composition-id="fx-dust"]');
+      const W = Number(root.dataset.width), H = Number(root.dataset.height);
+      const DUR = 60;
+      const tl = gsap.timeline({ paused: true });
+      for (let i = 0; i < 46; i++) {
+        const d = document.createElement('div');
+        d.className = 'dust';
+        const size = 1.5 + rnd() * 3.5;
+        const x0 = rnd() * W, y0 = rnd() * H;
+        const drift = 30 + rnd() * 70; // px over the whole film
+        Object.assign(d.style, { width: size + 'px', height: size + 'px', left: x0 + 'px', top: y0 + 'px' });
+        field.appendChild(d);
+        const op = 0.08 + rnd() * 0.22;
+        tl.fromTo(d, { x: 0, y: 0, opacity: op }, { x: (rnd() - 0.5) * drift, y: -drift, opacity: op, duration: DUR, ease: 'none' }, 0);
+      }
+      window.__timelines['fx-dust'] = tl;
+    })();
+  </script>
+</template>

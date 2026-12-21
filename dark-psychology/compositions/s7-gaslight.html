@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Inter', sans-serif; }
+    #g7-lampwrap { position: absolute; inset: 0; overflow: hidden; }
+    #g7-lamp { position: absolute; left: 0; top: 0; width: 1920px; height: 2556px; transform-origin: 50% 75%; }
+    #g7-dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+    #g7-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,7,10,.92) 0%, rgba(7,7,10,.7) 45%, rgba(7,7,10,0) 70%); }
+    #g7-poster { position: absolute; left: 1290px; top: 150px; width: 520px; height: 786px; object-fit: cover;
+      box-shadow: 0 40px 90px rgba(0,0,0,.75); }
+    #g7-text { position: absolute; left: 110px; top: 150px; width: 1080px; }
+    #g7-title { font: 400 190px/0.9 'League Gothic', sans-serif; text-transform: uppercase; letter-spacing: 0.01em; }
+    #g7-title .red { color: #d11a27; }
+    #g7-rule { width: 260px; height: 6px; background: #d11a27; margin: 24px 0 34px; transform-origin: 0 50%; }
+    .g7-l { font: 700 46px/1.25 'Inter', sans-serif; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .g7-grey { color: #a9a49f; font-weight: 400; }
+    .g7-l em { font-style: italic; }
+    .g7-l b { color: #e0303c; }
+  </style>
+  <div id="root" data-composition-id="s7-gaslight" data-width="1920" data-height="1080">
+    <div id="g7-lampwrap" data-layout-allow-overflow>
+      <img id="g7-lamp" src="assets/img/lamp-mantles.jpg" alt="Manchons d'une lampe à gaz allumés" />
+      <div id="g7-dim"></div>
+    </div>
+    <div id="g7-shade"></div>
+    <img id="g7-poster" src="assets/img/gaslight-poster.jpg" alt="Affiche du film Gaslight, 1944" />
+    <div id="g7-text">
+      <div id="g7-title">Gas<span class="red">lighting</span></div>
+      <div id="g7-rule"></div>
+      <div class="g7-l g7-grey" id="g7-a">Une tactique, pas un trait.</div>
+      <div class="g7-l" id="g7-b">Le mot vient du film <em>Gaslight</em> (1944).</div>
+      <div class="g7-l" id="g7-c">Les lampes à gaz faiblissent…</div>
+      <div class="g7-l" id="g7-d">…son mari lui dit qu'elle imagine tout.</div>
+      <div class="g7-l" id="g7-e">Le but : te faire <b>douter</b> de ta réalité.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the lamp lights up out of the black, the camera creeps toward the flames
+      tl.fromTo('#g7-lamp', { y: -1430, scale: 1.0, opacity: 0 }, { y: -1430, scale: 1.0, opacity: 1, duration: 0.5, ease: 'none' }, 0);
+      tl.fromTo('#g7-lampwrap', { scale: 1.0 }, { scale: 1.1, duration: 8, ease: 'none' }, 0);
+      tl.fromTo('#g7-title', { opacity: 0, scaleX: 1.35, transformOrigin: '0% 50%', filter: 'blur(12px)' },
+        { opacity: 1, scaleX: 1, filter: 'blur(0px)', duration: 0.7, ease: 'expo.out' }, 0.15);
+      tl.fromTo('#g7-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'expo.out' }, 0.5);
+      // the poster slides in as an object in front of the light (parallax against the lamp)
+      tl.fromTo('#g7-poster', { x: 260, opacity: 0, filter: 'blur(10px)' }, { x: 0, opacity: 1, filter: 'blur(0px)', duration: 0.8, ease: 'expo.out' }, 1.45);
+      tl.fromTo('#g7-poster', { y: 10 }, { y: -30, duration: 6.5, ease: 'none' }, 1.45);
+      const lines = [['#g7-a', 0.8], ['#g7-b', 1.6], ['#g7-c', 2.7], ['#g7-d', 3.7], ['#g7-e', 4.9]];
+      lines.forEach(([s, t]) => tl.fromTo(s, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power4.out' }, t));
+      // the lamps dim — with a flicker — exactly when the line says so
+      [[2.75, 0.35], [2.85, 0.1], [2.95, 0.45], [3.05, 0.25]].forEach(([t, v]) => tl.set('#g7-dim', { opacity: v }, t));
+      tl.to('#g7-dim', { opacity: 0.62, duration: 0.8, ease: 'power2.inOut' }, 3.1);
+      // blackout at the end of the scene
+      tl.to('#g7-dim', { opacity: 1, duration: 0.35, ease: 'power3.in' }, 7.6);
+      tl.to(['#g7-text', '#g7-poster', '#g7-shade'], { opacity: 0, duration: 0.3, ease: 'power3.in' }, 7.65);
+      window.__timelines['s7-gaslight'] = tl;
+    })();
+  </script>
+</template>

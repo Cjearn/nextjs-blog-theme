@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Inter', sans-serif; }
+    #m5-all { position: absolute; inset: 0; }
+    #m5-plate { position: absolute; left: 0; top: 0; width: 1100px; height: 1080px; overflow: hidden;
+      -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 280px); mask-image: linear-gradient(270deg, transparent 0, #000 280px); }
+    #m5-img { position: absolute; left: 0; top: 0; width: 1100px; height: 1415px; transform-origin: 517px 230px; }
+    #m5-text { position: absolute; left: 1040px; top: 300px; width: 780px; }
+    #m5-title { font: 400 170px/0.9 'League Gothic', sans-serif; text-transform: uppercase; letter-spacing: 0.01em; }
+    #m5-rule { width: 260px; height: 6px; background: #d11a27; margin: 26px 0 30px; transform-origin: 0 50%; }
+    .m5-line { font: 700 46px/1.18 'Inter', sans-serif; letter-spacing: -0.02em; }
+    #m5-trait { margin-top: 34px; font: 400 38px/1.25 'Inter', sans-serif; color: #c9c4bf; }
+    #m5-cite { margin-top: 40px; font: 500 28px/1.4 'JetBrains Mono', monospace; color: #8e8a86; }
+    .m5-w { display: inline-block; }
+    #m5-wipe { position: absolute; inset: 0; background: #8f0f18; transform-origin: 50% 0; }
+  </style>
+  <div id="root" data-composition-id="s5-machiavel" data-width="1920" data-height="1080">
+    <div id="m5-all">
+      <div id="m5-plate" data-layout-allow-overflow>
+        <img id="m5-img" src="assets/img/machiavel.jpg" alt="Santi di Tito, portrait de Machiavel" />
+      </div>
+      <div id="m5-text">
+        <div id="m5-title">Machiavélisme</div>
+        <div id="m5-rule"></div>
+        <div class="m5-line"><span class="m5-w">De</span> <span class="m5-w">Machiavel,</span> <span class="m5-w">auteur</span></div>
+        <div class="m5-line"><span class="m5-w">du</span> <span class="m5-w">Prince</span> <span class="m5-w">(1532).</span></div>
+        <div id="m5-trait">Le trait : manipuler froidement<br />pour arriver à ses fins.</div>
+        <div id="m5-cite">Santi di Tito, Portrait de<br />Nicolas Machiavel (XVIe siècle)</div>
+      </div>
+    </div>
+    <div id="m5-wipe"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // the red wipe from the previous scene leaves through the top
+      tl.fromTo('#m5-wipe', { scaleY: 1 }, { scaleY: 0, duration: 0.4, ease: 'power3.out' }, 0);
+      // slow push into his face; the text drifts against it (parallax)
+      tl.fromTo('#m5-img', { scale: 1.0, y: -40 }, { scale: 1.38, y: 0, duration: 7.0, ease: 'power1.inOut' }, 0);
+      tl.fromTo('#m5-text', { y: 14 }, { y: -14, duration: 7.0, ease: 'none' }, 0);
+      tl.fromTo('#m5-title', { opacity: 0, scaleX: 1.35, transformOrigin: '0% 50%', filter: 'blur(12px)' },
+        { opacity: 1, scaleX: 1, filter: 'blur(0px)', duration: 0.7, ease: 'expo.out' }, 0.3);
+      tl.fromTo('#m5-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'expo.out' }, 0.65);
+      tl.fromTo('.m5-w', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power4.out', stagger: 0.09 }, 0.95);
+      tl.fromTo('#m5-trait', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.25, ease: 'power4.out' }, 2.9);
+      tl.fromTo('#m5-cite', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'none' }, 3.5);
+      // glitch transition out: slices jump, then the frame cuts
+      const f = 1 / 30;
+      const g = [[-40, 'inset(0 0 55% 0)'], [36, 'inset(40% 0 0 0)'], [-22, 'inset(20% 0 30% 0)'], [60, 'inset(0 0 70% 0)'], [-80, 'inset(60% 0 0 0)']];
+      g.forEach(([x, c], i) => tl.set('#m5-all', { x, clipPath: c }, 6.75 + i * f));
+      tl.set('#m5-all', { opacity: 0 }, 6.75 + g.length * f);
+      window.__timelines['s5-machiavel'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #07070a; color: #f2f0ee; font-family: 'Inter', sans-serif; }
+    #tr-cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    #tr-head { position: absolute; left: 110px; top: 300px; width: 720px; }
+    #tr-title { font: 400 150px/0.9 'League Gothic', sans-serif; text-transform: uppercase; letter-spacing: 0.01em; }
+    #tr-title span { display: block; }
+    #tr-title .red { color: #d11a27; }
+    #tr-cite { margin-top: 28px; font: 500 30px/1 'JetBrains Mono', monospace; color: #8e8a86; }
+    #tr-desc { margin-top: 34px; font: 700 42px/1.2 'Inter', sans-serif; letter-spacing: -0.02em; color: #d8d4d0; }
+    .tr-w { display: inline-block; }
+    #tr-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    .tr-edge { fill: none; stroke: #d11a27; stroke-width: 3; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    .tr-dot { fill: #d11a27; }
+    .tr-lab { position: absolute; width: 400px; margin-left: -200px; text-align: center; font: 700 42px/1 'Inter', sans-serif; letter-spacing: -0.02em; }
+    #tr-fill { fill: #d11a27; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3-triad" data-width="1920" data-height="1080">
+    <div id="tr-cam">
+      <div id="tr-head">
+        <div id="tr-title"><span class="tr-t">La triade</span><span class="tr-t red">noire</span></div>
+        <div id="tr-cite">Paulhus &amp; Williams, 2002</div>
+        <div id="tr-desc"><span class="tr-w">Trois</span> <span class="tr-w">traits</span> <span class="tr-w">de</span> <span class="tr-w">personnalité</span> <span class="tr-w">étudiés</span> <span class="tr-w">par</span> <span class="tr-w">la</span> <span class="tr-w">recherche.</span></div>
+      </div>
+      <svg id="tr-svg" viewBox="0 0 1920 1080">
+        <polygon id="tr-fill" points="1330,210 1000,790 1660,790" />
+        <path class="tr-edge" id="tr-e1" pathLength="100" d="M1330 210 L1000 790" />
+        <path class="tr-edge" id="tr-e2" pathLength="100" d="M1000 790 L1660 790" />
+        <path class="tr-edge" id="tr-e3" pathLength="100" d="M1660 790 L1330 210" />
+        <circle class="tr-dot" id="tr-d1" cx="1330" cy="210" r="14" />
+        <circle class="tr-dot" id="tr-d2" cx="1000" cy="790" r="14" />
+        <circle class="tr-dot" id="tr-d3" cx="1660" cy="790" r="14" />
+      </svg>
+      <div class="tr-lab" id="tr-l1" style="left:1330px; top:140px">Narcissisme</div>
+      <div class="tr-lab" id="tr-l2" style="left:1000px; top:830px">Machiavélisme</div>
+      <div class="tr-lab" id="tr-l3" style="left:1660px; top:830px">Psychopathie</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('.tr-t', { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power4.out', stagger: 0.15 }, 0.1);
+      tl.fromTo('#tr-cite', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'none' }, 0.6);
+      tl.fromTo('.tr-w', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power4.out', stagger: 0.08 }, 1.0);
+      // the diagram draws itself, one trait per corner
+      const corners = [['#tr-e1', '#tr-d1', '#tr-l1'], ['#tr-e2', '#tr-d2', '#tr-l2'], ['#tr-e3', '#tr-d3', '#tr-l3']];
+      corners.forEach(([e, d, l], i) => {
+        const t = 1.2 + i * 0.7;
+        tl.fromTo(d, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.35, ease: 'back.out(2)' }, t);
+        tl.fromTo(l, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power4.out' }, t + 0.05);
+        tl.to(e, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut', autoRound: false }, t + 0.1);
+      });
+      tl.fromTo('#tr-fill', { opacity: 0 }, { opacity: 0.12, duration: 0.5, ease: 'none' }, 3.4);
+      // dive into the Narcissisme corner: the camera takes us to the first word
+      tl.fromTo('#tr-cam', { scale: 1, x: 0, y: 0 }, { scale: 6, x: 960 - 6 * 1330, y: 540 - 6 * 160, duration: 0.75, ease: 'power3.in' }, 6.25);
+      tl.to('#tr-cam', { opacity: 0, duration: 0.15, ease: 'none' }, 6.85);
+      window.__timelines['s3-triad'] = tl;
+    })();
+  </script>
+</template>

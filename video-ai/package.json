@@ -1,7 +1,7 @@
 {
   "name": "video-ai",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Reel vertical de 15 s, en Remotion et TypeScript",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -10,6 +10,9 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.551",
+    "@remotion/fonts": "4.0.551",
+    "@remotion/layout-utils": "4.0.551",
+    "@remotion/media": "4.0.551",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.551"
@@ -24,6 +27,9 @@
   },
   "scripts": {
     "dev": "remotion studio",
+    "soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-soundtrack.mts",
+    "render": "remotion render Reel out/reel.mp4",
+    "cover": "remotion still Reel out/cover.png --frame=30",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"

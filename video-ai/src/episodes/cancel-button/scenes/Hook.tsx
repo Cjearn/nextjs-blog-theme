@@ -105,7 +105,7 @@ export const Hook: React.FC<SceneProps> = ({ duration }) => {
       <Cursor
         stops={[
           { at: 0, x: 930, y: 1330 },
-          { at: clicks[0] - 3, x: 640, y: 1035, travel: 17 },
+          { at: clicks[0] - 3, x: 780, y: 1050, travel: 17 },
           { at: money + 4, x: 1130, y: 1500, travel: 12 },
         ]}
         clicks={clicks}

@@ -15,6 +15,8 @@ import {
   type PlayerName,
 } from "./episodes/sleepy-squad/config";
 import { SleepySquad, SquadCard } from "./episodes/sleepy-squad/Episode";
+import { totalFrames as munchyFrames } from "./episodes/feed-munchy/config";
+import { FeedMunchy } from "./episodes/feed-munchy/Episode";
 import {
   cards as zooCards,
   totalFrames as zooFrames,
@@ -133,5 +135,12 @@ export const RemotionRoot: React.FC = () => (
         />
       ))}
     </Folder>
+    <Composition
+      id="FeedMunchy"
+      component={FeedMunchy}
+      durationInFrames={munchyFrames}
+      calculateMetadata={waitForZooFont}
+      {...format}
+    />
   </>
 );

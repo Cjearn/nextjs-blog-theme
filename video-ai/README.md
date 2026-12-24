@@ -192,3 +192,15 @@ acquis, enregistrés sur l'appareil seulement. En anglais, de 3 à 6 ans.
 Contenu (mots, couleurs, conseils) en haut du script. Voix : modifier
 `voices.json`, puis `python games/generate-voices.py <dossier du modèle>
 games/feed-munchy`.
+
+Le Reel `FeedMunchy` (38,5 s) met le jeu en vidéo : trois questions avec compte
+à rebours, puis une lettre à attraper en mettant pause.
+
+```bash
+npm run munchy:soundtrack # musique, bruitages et voix
+npm run munchy:render     # out/feed-munchy.mp4
+npm run munchy:cover      # out/feed-munchy-cover.png
+```
+
+Questions, lettres et rythme : `src/episodes/feed-munchy/config.ts`. Phrases :
+`voice.json` à côté, vers `public/audio/feed-munchy-voice`.

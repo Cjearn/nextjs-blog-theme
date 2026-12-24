@@ -1,0 +1,48 @@
+{
+  "speakers": { "munchy": { "voice": "af_heart", "speed": 1.0 } },
+  "lines": [
+    {
+      "id": "hook",
+      "speaker": "munchy",
+      "text": "I'm so hungry! Can you feed me? Point to the answer!",
+      "speed": 1.05
+    },
+    {
+      "id": "ask-count",
+      "speaker": "munchy",
+      "text": "Three cookies, please!"
+    },
+    { "id": "yes-count", "speaker": "munchy", "text": "One, two, three! Yum!" },
+    {
+      "id": "ask-letter",
+      "speaker": "munchy",
+      "text": "Can you find the letter S?"
+    },
+    { "id": "yes-letter", "speaker": "munchy", "text": "Yum! S is for sun!" },
+    {
+      "id": "ask-shape",
+      "speaker": "munchy",
+      "text": "The blue star, please!"
+    },
+    {
+      "id": "yes-shape",
+      "speaker": "munchy",
+      "text": "Yes! The blue star! Yum!"
+    },
+    {
+      "id": "pause",
+      "speaker": "munchy",
+      "text": "Now pause the video to catch a secret letter!"
+    },
+    {
+      "id": "find",
+      "speaker": "munchy",
+      "text": "Then find something that starts with it!"
+    },
+    {
+      "id": "end",
+      "speaker": "munchy",
+      "text": "My tummy is full! Thank you! Come and play with me!"
+    }
+  ]
+}

@@ -41,7 +41,10 @@
     "squad:cover": "remotion still SleepySquad out/sleepy-squad-cover.png --frame=6",
     "zoo:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-sleepy-zoo.mts",
     "zoo:render": "remotion render SleepyZoo out/sleepy-zoo.mp4",
-    "zoo:cover": "remotion still SleepyZoo out/sleepy-zoo-cover.png --frame=6"
+    "zoo:cover": "remotion still SleepyZoo out/sleepy-zoo-cover.png --frame=6",
+    "munchy:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-munchy.mts",
+    "munchy:render": "remotion render FeedMunchy out/feed-munchy.mp4",
+    "munchy:cover": "remotion still FeedMunchy out/feed-munchy-cover.png --frame=6"
   },
   "allowScripts": {
     "esbuild": false

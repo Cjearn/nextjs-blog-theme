@@ -35,7 +35,10 @@
     "lint": "eslint src && tsc",
     "cancel:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-cancel-button.mts",
     "cancel:render": "remotion render CancelButton out/cancel-button.mp4",
-    "cancel:cover": "remotion still CancelButton out/cancel-button-cover.png --frame=53"
+    "cancel:cover": "remotion still CancelButton out/cancel-button-cover.png --frame=53",
+    "squad:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-sleepy-squad.mts",
+    "squad:render": "remotion render SleepySquad out/sleepy-squad.mp4",
+    "squad:cover": "remotion still SleepySquad out/sleepy-squad-cover.png --frame=6"
   },
   "allowScripts": {
     "esbuild": false

@@ -9,6 +9,12 @@ import {
   frames,
   totalFrames as cancelFrames,
 } from "./episodes/cancel-button/timeline";
+import {
+  cards,
+  totalFrames as squadFrames,
+  type PlayerName,
+} from "./episodes/sleepy-squad/config";
+import { SleepySquad, SquadCard } from "./episodes/sleepy-squad/Episode";
 import { fontReady } from "./font";
 import { Reel } from "./Reel";
 import { Benefits } from "./scenes/Benefits";
@@ -70,6 +76,26 @@ export const RemotionRoot: React.FC = () => (
           durationInFrames={frames[key]}
           calculateMetadata={waitForFont}
           defaultProps={{ duration: frames[key] }}
+          {...format}
+        />
+      ))}
+    </Folder>
+    <Composition
+      id="SleepySquad"
+      component={SleepySquad}
+      durationInFrames={squadFrames}
+      calculateMetadata={waitForFont}
+      {...format}
+    />
+    <Folder name="SleepySquad-Cards">
+      {(Object.keys(cards) as PlayerName[]).map((name) => (
+        <Composition
+          key={name}
+          id={`SquadCard-${name}`}
+          component={SquadCard}
+          durationInFrames={1}
+          calculateMetadata={waitForFont}
+          defaultProps={{ name }}
           {...format}
         />
       ))}

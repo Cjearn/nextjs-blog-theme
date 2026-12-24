@@ -138,3 +138,20 @@ public/            police, son, images : voir public/README.md
 - Musique : synthétisée par les scripts du dossier `scripts/`, sans aucun échantillon.
 - Voix off : Kokoro-82M, licence Apache 2.0.
 - Remotion : gratuit jusqu'à 3 personnes, licence payante pour les entreprises plus grandes.
+
+## Jeu de pause : The Sleepy Squad
+
+Reel de 18,7 s (`SleepySquad`) : un ballon se balance devant une cloche, et une
+carte joueur apparaît pendant 3 images à chaque contact. Il faut mettre pause au
+bon moment. La fin s'enchaîne avec le début.
+
+```bash
+npm run squad:soundtrack # musique et cloches, après un changement de rythme
+npm run squad:render     # out/sleepy-squad.mp4
+npm run squad:cover      # out/sleepy-squad-cover.png
+```
+
+Joueurs, mots secrets, ordre des cartes et textes sont dans
+`src/episodes/sleepy-squad/config.ts` ; les dessins dans `Player.tsx` et les
+gags dans `Card.tsx`. `REVEAL` règle la difficulté : 1 = 3 images, 2 = 5 images.
+Messi sort 2 fois sur 20 : garder la mention « 1 in 10 » exacte si `order` change.

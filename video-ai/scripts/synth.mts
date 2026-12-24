@@ -226,7 +226,12 @@ export const createTrack = (total: number) => {
   };
 
   /** Mixe la piste et l'écrit dans public/audio/. */
-  const write = (name: string, level = 0.6, voice: VoiceClip[] = []) => {
+  const write = (
+    name: string,
+    level = 0.6,
+    voice: VoiceClip[] = [],
+    fadeOut = 0.35, // presque nul pour une vidéo qui tourne en boucle
+  ) => {
     // Réverbération de Schroeder, simple et courte
     const wet = send.map((input, channel) => {
       const out = new Float64Array(size);
@@ -268,7 +273,7 @@ export const createTrack = (total: number) => {
     const DRIVE = 1.25;
     const mixed = [0, 1].map((c) =>
       Float64Array.from({ length: size }, (_, i) => {
-        const fade = Math.min(1, (size - i) / (0.35 * RATE));
+        const fade = Math.min(1, (size - i) / (fadeOut * RATE));
         const sum = dry[c][i] + music[c][i] * duck[i] + wet[c][i] * 0.5;
         return Math.tanh(sum * DRIVE) * fade;
       }),

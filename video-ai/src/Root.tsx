@@ -1,6 +1,14 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { format } from "./config";
+import {
+  CancelButton,
+  scenes as cancelScenes,
+} from "./episodes/cancel-button/Episode";
+import {
+  frames,
+  totalFrames as cancelFrames,
+} from "./episodes/cancel-button/timeline";
 import { fontReady } from "./font";
 import { Reel } from "./Reel";
 import { Benefits } from "./scenes/Benefits";
@@ -42,6 +50,26 @@ export const RemotionRoot: React.FC = () => (
           durationInFrames={frames}
           calculateMetadata={waitForFont}
           defaultProps={{ duration: frames }}
+          {...format}
+        />
+      ))}
+    </Folder>
+    <Composition
+      id="CancelButton"
+      component={CancelButton}
+      durationInFrames={cancelFrames}
+      calculateMetadata={waitForFont}
+      {...format}
+    />
+    <Folder name="CancelButton-Scenes">
+      {cancelScenes.map(({ key, name, component }) => (
+        <Composition
+          key={key}
+          id={`CancelButton-${name}`}
+          component={component}
+          durationInFrames={frames[key]}
+          calculateMetadata={waitForFont}
+          defaultProps={{ duration: frames[key] }}
           {...format}
         />
       ))}

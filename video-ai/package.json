@@ -32,7 +32,10 @@
     "cover": "remotion still Reel out/cover.png --frame=30",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "cancel:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-cancel-button.mts",
+    "cancel:render": "remotion render CancelButton out/cancel-button.mp4",
+    "cancel:cover": "remotion still CancelButton out/cancel-button-cover.png --frame=64"
   },
   "allowScripts": {
     "esbuild": false

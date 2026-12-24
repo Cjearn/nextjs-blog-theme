@@ -1,4 +1,37 @@
-# Reel vertical de 15 s (Remotion)
+# Vidéos verticales (Remotion)
+
+Ce projet contient deux vidéos 1080×1920 à 30 images par seconde :
+
+| Vidéo                                                           | Durée | Export                  | Fichier à modifier                     |
+| --------------------------------------------------------------- | ----- | ----------------------- | -------------------------------------- |
+| `CancelButton` : « Designed to Trick You », épisode 1 (anglais) | 45 s  | `npm run cancel:render` | `src/episodes/cancel-button/config.ts` |
+| `Reel` : démonstration « une seule priorité » (français)        | 15 s  | `npm run render`        | `src/config.ts`                        |
+
+## Épisode 1 : « This cancel button cost Amazon $2.5 billion »
+
+Un curseur géant est le personnage : il clique, se perd, puis redessine l'écran.
+Rose et rouge = le monde du piège. Vert menthe = le design honnête.
+
+| Temps     | Scène    | À l'écran                                                  |
+| --------- | -------- | ---------------------------------------------------------- |
+| 0 à 4 s   | Hook     | Chaque clic sur « Cancel » fait bondir la facture          |
+| 4 à 8 s   | Join     | Un clic, et le bouton avale l'écran                        |
+| 8 à 18 s  | Leave    | Quatre pages s'empilent, puis le bilan : 4, 6, 15          |
+| 18 à 24 s | Name     | La caméra recule : c'était un labyrinthe, « Iliad »        |
+| 24 à 31 s | Trick    | « Stay » crie, « leave » chuchote, et la musique se tait   |
+| 31 à 40 s | Redesign | Le curseur supprime, aligne, et obtient deux boutons égaux |
+| 40 à 45 s | CTA      | « Which app should I fix next? »                           |
+
+- `npm run cancel:cover` exporte l'image de couverture.
+- Après un changement de `durations` ou de `cues`, lance `npm run cancel:soundtrack`.
+- `@youraccount` est à remplacer dans `texts.cta.handle`.
+
+**Sources.** Accord de 2,5 milliards de dollars entre Amazon et la FTC (septembre 2025, sans
+reconnaissance de faute). Quatre pages, six clics, quinze options et le nom « Iliad » :
+plainte de la FTC de 2023. Les écrans montrés sont des illustrations originales, pas ceux
+d'Amazon. Garde les deux notes affichées à l'écran.
+
+## Reel de démonstration de 15 s
 
 Vidéo 1080×1920, 30 images par seconde, 15 secondes, pour Instagram Reels et TikTok.
 Les images, les mouvements et la musique sont générés en code.
@@ -58,9 +91,12 @@ src/
   motion.ts        courbes d'animation communes
   font.ts          police et ajustement automatique de la taille
   scenes/          un composant par scène
+  episodes/        un dossier par épisode de la série
   components/      fond, caméra, texte cinétique, transition, motifs
 scripts/
-  generate-soundtrack.mts   compose la musique
+  synth.mts                 instruments synthétisés, communs aux deux musiques
+  generate-soundtrack.mts   compose la musique du Reel
+  generate-cancel-button.mts   compose la musique de l'épisode 1
 public/            police, son, images : voir public/README.md
 ```
 
@@ -77,5 +113,5 @@ public/            police, son, images : voir public/README.md
 ## Droits
 
 - Police Bricolage Grotesque : licence SIL Open Font (`public/fonts/LICENSE-OFL.txt`).
-- Musique : synthétisée par `scripts/generate-soundtrack.mts`, sans aucun échantillon.
+- Musique : synthétisée par les scripts du dossier `scripts/`, sans aucun échantillon.
 - Remotion : gratuit jusqu'à 3 personnes, licence payante pour les entreprises plus grandes.

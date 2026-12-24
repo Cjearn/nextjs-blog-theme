@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feed Munchy</title>
+<meta name="claude:search" content="A learning game for children aged about 3 to 6. A hungry turquoise monster asks aloud for cookies: the child counts them out from 1 to 10, finds letters A to Z, or picks colours and shapes. Spoken in English, with gentle help after a mistake, a new hat after five rounds, and a grown-ups page showing what the child knows and what to practise. Also: kids' counting game, alphabet game, preschool game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a1238;--pink:#ff8fab;--deep:#e8557f;--sun:#ffd23f;--table:#fff3df}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--pink);color:var(--ink);font:600 18px/1.35 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid #1c4fd6;outline-offset:3px;border-radius:18px}
+svg{display:block}
+[hidden]{display:none!important}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;background:repeating-linear-gradient(90deg,#ff9cb5 0 44px,#ff8fab 44px 88px)}
+.round{position:fixed;top:12px;width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:0 5px 0 #c23c66;display:grid;place-items:center;z-index:4}
+#home{left:14px}#mute{right:14px}
+#dots{position:fixed;top:26px;left:80px;right:80px;display:flex;gap:9px;justify-content:center;z-index:3}
+#dots i{width:26px;height:26px;border-radius:50%;background:#fff7}
+#dots i.on{background:var(--sun);box-shadow:inset 0 0 0 5px #fff}
+#top{position:relative;display:flex;justify-content:center;align-items:flex-end;padding-top:62px}
+#pal{height:100%;max-width:100%;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;margin-bottom:-14px}
+#pal svg{width:100%;height:100%;overflow:visible}
+#ask{position:absolute;top:70px;left:max(14px,calc(50% - 340px));background:#fff;border-radius:30px;padding:8px 18px;min-width:104px;display:grid;place-items:center;box-shadow:0 6px 0 #c23c6655;z-index:2}
+#ask::after{content:"";position:absolute;right:16px;bottom:-20px;border:12px solid transparent;border-top-color:#fff;border-left-color:#fff}
+#ask b{font-size:clamp(58px,13vh,104px);line-height:.95;font-weight:800}
+#ask .row{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:120px;padding-bottom:4px}
+#ask .row svg{width:20px;height:20px}#ask .row.many{gap:2px;max-width:84px}#ask .row.many svg{width:15px;height:15px}
+#ask>svg{width:clamp(72px,15vh,116px);height:clamp(72px,15vh,116px)}
+#table{position:relative;background:var(--table);border-top:14px solid #fff;box-shadow:0 -10px 0 var(--deep);padding:14px max(14px,4vw) max(16px,3vh);display:grid;gap:10px;justify-items:center;min-height:44vh;align-content:center}
+#plate{display:flex;gap:12px;align-items:center;width:100%;max-width:640px}
+#dish{flex:1;min-height:clamp(66px,12vh,100px);border-radius:60px;background:#fff;box-shadow:inset 0 0 0 7px #8fd6ef,0 5px 0 #d9c5a5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:10px 24px}
+#dish button{width:clamp(34px,6.2vh,54px);height:clamp(34px,6.2vh,54px)}
+#dish button.lit{scale:1.3}
+#eat{flex:none;min-width:98px;height:74px;border-radius:26px;background:var(--sun);box-shadow:0 7px 0 #d6930f;font-size:30px;font-weight:800;padding:0 18px}
+#eat:disabled{opacity:.45;cursor:default}
+#eat:active:enabled,.mode:active{translate:0 5px;box-shadow:none}
+#items{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;max-width:760px}
+#items button{width:var(--s);height:var(--s);transition:scale .15s}
+#items button.gone{visibility:hidden}
+#items button:active{scale:.9}
+#items svg,#dish svg{width:100%;height:100%}
+.hint{animation:wiggle .7s ease-in-out infinite}
+h1{margin:0;font-weight:800;font-size:clamp(38px,min(11vw,8vh),70px);line-height:1;color:var(--ink);text-align:center}
+#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:640px}
+.mode{border-radius:28px;color:#fff;padding:14px 6px 10px;display:grid;justify-items:center;gap:4px;font-size:clamp(18px,4.6vw,24px);font-weight:800;line-height:1.1}
+.mode svg{width:min(82px,18vw,12vh);height:min(82px,18vw,12vh)}
+.mode:nth-child(1){background:#c8323f;box-shadow:0 7px 0 #8e1d2c}.mode:nth-child(2){background:#1c5fd0;box-shadow:0 7px 0 #0f3e90}.mode:nth-child(3){background:#7a3cc9;box-shadow:0 7px 0 #532591}
+#adult{min-height:44px;padding:6px 16px;text-decoration:underline;text-underline-offset:4px}
+#word{position:absolute;top:70px;right:max(14px,calc(50% - 340px));background:var(--ink);color:#fff;border-radius:30px;padding:10px 20px;text-align:center;font-size:clamp(24px,4vh,34px);font-weight:800;line-height:1.1;z-index:2}
+#word span{display:block;font-size:2em;line-height:1.15}
+#book{position:fixed;inset:0;z-index:8;background:#fff;overflow:auto;user-select:text;-webkit-user-select:text}
+#book>div{max-width:720px;margin:auto;padding:22px max(18px,4vw) 48px}
+#book h2{font-size:clamp(30px,7vw,42px);line-height:1.05;margin:0 60px 16px 0;font-weight:800}
+#book h3{font-size:22px;margin:26px 0 6px;font-weight:800;line-height:1.2}
+#book p{margin:6px 0;max-width:62ch;font-size:17px}
+#shut{position:absolute;top:16px;right:16px;width:50px;height:50px;border-radius:50%;background:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chips span{min-width:42px;padding:5px 12px;border-radius:14px;text-align:center;font-weight:800;background:#d5f3ef}
+.chips .no{background:#ffe1a1}
+.tip{background:#ffe3ea;border-radius:24px;padding:14px 20px;margin-top:26px}
+#book .tip h3{margin-top:0}
+.go{display:inline-block;margin:10px 10px 0 0;padding:11px 20px;min-height:48px;border-radius:18px;background:var(--ink);color:#fff;font-weight:800;text-decoration:none}
+.go.soft{background:#f1e6ee;color:var(--ink)}
+#gate{display:flex;gap:12px;margin-top:18px}
+#gate button{width:84px;height:72px;border-radius:22px;background:var(--sun);font-size:28px;font-weight:800}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-origin:0 240px}
+.party .bob{animation:party .6s ease-in-out infinite}
+.nope{animation:nope .5s ease-in-out}
+.chew{animation:chew .24s ease-in-out infinite;transform-origin:0 40px}
+@keyframes bob{50%{transform:scale(1.025,.975)}}
+@keyframes party{25%{transform:translateY(-22px) rotate(-5deg)}75%{transform:translateY(-22px) rotate(5deg)}}
+@keyframes nope{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
+@keyframes chew{50%{transform:scaleY(.35)}}
+@keyframes wiggle{25%{rotate:-8deg}75%{rotate:8deg}}
+@media(max-height:520px) and (orientation:landscape){#app{grid-template:minmax(0,1fr)/minmax(0,5fr) minmax(0,7fr)}#table{min-height:0;border-top:0;border-left:12px solid #fff;box-shadow:none;padding-top:64px}#ask{left:12px}#ask b{font-size:54px}#word{right:4px;top:64px}#dots{left:44%}#dots i{background:#f0d9b4}#dots i.on{box-shadow:inset 0 0 0 5px #e9b21a}#pal{margin-bottom:0}h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div id="ask" aria-live="polite" hidden></div>
+    <button id="pal" aria-label="Munchy the monster. Tap to hear the question again."></button>
+    <div id="word" hidden></div>
+  </div>
+  <div id="table">
+    <h1 id="title">Feed Munchy</h1>
+    <div id="modes"></div>
+    <button id="adult">For grown-ups</button>
+    <div id="plate" hidden><div id="dish" aria-label="Plate"></div><button id="eat">Eat!</button></div>
+    <div id="items" hidden></div>
+    <button id="more" class="go" hidden>Play again</button>
+  </div>
+</div>
+<div id="dots" hidden></div>
+<button id="home" class="round" aria-label="Home" hidden></button>
+<button id="mute" class="round" aria-label="Sound" aria-pressed="true"></button>
+<div id="book" role="dialog" aria-label="For grown-ups" hidden><button id="shut" aria-label="Close"></button><div id="page"></div></div>
+<script src="voices.js"></script>
+<script>
+{
+// ---------- Content: change it here ----------
+const PAGE = '1pauseclub';
+const ROUNDS = 5;
+const LETTERS = 'ABCMSTDFHLOPRGNEIKUWJVYZQX'; // the order in which letters join the game
+const WORDS = { A:['apple','🍎'], B:['bear','🐻'], C:['cat','🐱'], D:['dog','🐶'], E:['egg','🥚'], F:['fish','🐟'], G:['grapes','🍇'], H:['house','🏠'], I:['ice cream','🍦'], J:['juice','🧃'], K:['key','🔑'], L:['lion','🦁'], M:['moon','🌙'], N:['nose','👃'], O:['octopus','🐙'], P:['panda','🐼'], Q:['queen','👸'], R:['robot','🤖'], S:['sun','☀️'], T:['tiger','🐯'], U:['umbrella','☂️'], V:['violin','🎻'], W:['watermelon','🍉'], X:['fox','🦊'], Y:['yo-yo','🪀'], Z:['zebra','🦓'] };
+const COLOURS = { red:['#e8343f','#b81f30'], blue:['#2f7be8','#1c57b5'], yellow:['#ffd02e','#dfa20c'], green:['#35ad4f','#227f37'], purple:['#8b46d6','#642ba6'], orange:['#ff8a1f','#d9660a'] };
+const SHAPES = {
+  star:'M50 6 L62 36 L95 38 L69 59 L78 92 L50 73 L22 92 L31 59 L5 38 L38 36 Z',
+  heart:'M50 90 C8 60 4 36 12 22 C22 6 42 10 50 27 C58 10 78 6 88 22 C96 36 92 60 50 90 Z',
+  circle:'M50 8 A42 42 0 1 1 49.9 8 Z', square:'M14 14 H86 V86 H14 Z', triangle:'M50 10 L93 86 H7 Z' };
+const TIPS = {
+  count:['Count everything together','Stairs on the way up, socks in the wash, slices of banana. Touch each thing as you say its number, then ask “How many is that?”'],
+  abc:['Go on a letter hunt','Pick one letter on a cereal box or a street sign and look for it all day. Start with the first letter of your child’s name.'],
+  shape:['Spot shapes in the room','“Can you find something round? Something blue?” Take turns: let your child ask you too.'] };
+
+const INK = '#3a1238', $ = id => document.getElementById(id);
+const any = a => a[Math.floor(Math.random()*a.length)], mix = a => a.map(v => [Math.random(),v]).sort((x,y) => x[0]-y[0]).map(v => v[1]);
+const wait = ms => new Promise(r => setTimeout(r,ms));
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---------- Saved on this device only ----------
+let mem = { seen:{}, max:3, hats:0, hat:-1, sound:true };
+try { mem = { ...mem, ...JSON.parse(localStorage.getItem('munchy') || '{}') } } catch {}
+const save = () => { try { localStorage.setItem('munchy', JSON.stringify(mem)) } catch {} };
+const mark = (key,ok) => { mem.seen[key] = [...(mem.seen[key] || []), ok ? 1 : 0].slice(-3); save() };
+const knows = key => { const s = mem.seen[key] || []; return s.length > 1 && s.at(-1) && s.at(-2) };
+const shaky = key => { const s = mem.seen[key] || []; return s.length > 0 && !knows(key) };
+
+// ---------- Drawing ----------
+const path = (d,f,more='') => `<path d="${d}" fill="${f}" ${more}/>`;
+const line = (d,c,w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const oval = (x,y,rx,ry,f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+const box = (s,v='0 0 100 100') => `<svg viewBox="${v}" aria-hidden="true">${s}</svg>`;
+const fur = (rx,ry,n,cy=0) => { const p = Array.from({length:n},(_,i) => { const a = i/n*Math.PI*2; return [Math.cos(a)*rx, cy+Math.sin(a)*ry].map(v => v.toFixed(1)) }); const r = (Math.PI*(rx+ry)/n*.62).toFixed(1); return `M${p[0]} ` + p.slice(1).concat([p[0]]).map(q => `A${r} ${r} 0 0 1 ${q}`).join(' ') + 'Z' };
+const cookie = box(oval(50,54,45,43,'#a8632a') + oval(50,49,45,43,'#dd9d4f') + path('M12 34 A45 43 0 0 1 66 9 A50 46 0 0 0 12 34 Z','#f2c07c') + [[33,34],[62,30],[74,55],[46,57],[28,66],[60,76]].map(([x,y]) => oval(x,y+1.5,7.5,6.5,'#5b2d14') + oval(x-2,y-1,3,2,'#8d5230')).join(''));
+const letterCookie = l => box(oval(50,54,45,43,'#a8632a') + oval(50,49,45,43,'#dd9d4f') + oval(50,48,36,34,'#fff6e8') + `<text x="50" y="68" text-anchor="middle" font-family="Baloo 2,Arial Rounded MT Bold,sans-serif" font-weight="800" font-size="58" fill="${INK}">${l}</text>`);
+const shapeCookie = (c,s) => box(path(SHAPES[s],COLOURS[c][1],`stroke="${COLOURS[c][1]}" stroke-width="9" stroke-linejoin="round" transform="translate(0 4)"`) + path(SHAPES[s],COLOURS[c][0],`stroke="${COLOURS[c][0]}" stroke-width="9" stroke-linejoin="round"`) + path(SHAPES[s],'none','stroke="#fff" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round" transform="translate(12 12.5) scale(.76)"'));
+
+const HATS = [
+  path('M-62 0 L0 -130 L62 0 C30 14 -30 14 -62 0 Z','#e8343f') + path('M12 -104 L62 0 C46 7 30 9 14 10 Z','#b81f30') + line('M-40 -40 L30 -66 M-54 -8 L48 -36','#ffd23f',11) + `<circle cy="-132" r="19" fill="#fff"/>`,
+  path('M-80 0 L-92 -84 L-42 -44 L0 -104 L42 -44 L92 -84 L80 0 Z','#ffd23f') + path('M0 0 V-104 L42 -44 L92 -84 L80 0 Z','#eeb01c') + oval(0,-22,12,12,'#e8343f') + oval(-46,-20,9,9,'#2f7be8') + oval(46,-20,9,9,'#2f7be8'),
+  path('M-64 4 V-52 C-116 -60 -96 -132 -46 -114 C-28 -152 28 -152 46 -114 C96 -132 116 -60 64 -52 V4 Z','#fff') + path('M30 4 V-60 C60 -70 70 -100 50 -114 C96 -132 116 -60 64 -52 V4 Z','#dfe6f2') + line('M-60 -16 H60','#dfe6f2',7),
+  [0,60,120,180,240,300].map(a => `<g transform="translate(0 -46) rotate(${a})">${oval(0,-34,21,27,a%120?'#ff8a1f':'#ffa64d')}</g>`).join('') + oval(0,-46,21,21,'#ffd23f'),
+  path('M-8 -28 C-40 -78 -104 -72 -98 -26 C-104 22 -40 26 -8 -20 Z M8 -28 C40 -78 104 -72 98 -26 C104 22 40 26 8 -20 Z','#8b46d6') + oval(0,-25,21,21,'#b07be8'),
+  path('M-112 6 C-60 -18 60 -18 112 6 C60 28 -60 28 -112 6 Z','#1c57b5') + path('M-60 -4 L14 -150 L60 -4 C30 8 -30 8 -60 -4 Z','#2f7be8') + path('M-6 -84 L2 -62 L24 -62 L7 -48 L13 -26 L-6 -39 L-25 -26 L-19 -48 L-36 -62 L-14 -62 Z','#ffd23f') ];
+
+const monster = (mood, hat) => {
+  const a = fur(178,196,26,40), glad = mood === 'glad', open = mood === 'open' || mood === 'chew';
+  const eye = (x,y,r) => glad ? line(`M${x-r*.7} ${y+6} C${x-r*.4} ${y-r*.8} ${x+r*.4} ${y-r*.8} ${x+r*.7} ${y+6}`,INK,13)
+    : oval(x,y,r,r*1.06,'#fff') + oval(x+(mood==='sad'?-8:4),y+r*.24,r*.5,r*.56,INK) + oval(x-4,y,r*.16,r*.16,'#fff');
+  const mouth = mood === 'sad' ? line('M-44 72 C-24 54 -10 82 8 68 C24 56 36 70 46 64',INK,12)
+    : `<g class="${mood==='chew'?'chew':''}">` + path(open ? 'M-96 22 C-60 6 60 6 96 22 C112 96 62 146 0 146 C-62 146 -112 96 -96 22 Z' : 'M-88 34 C-46 56 46 56 88 34 C88 98 48 126 0 126 C-48 126 -88 98 -88 34 Z','#6b1139')
+      + path(open ? 'M-56 124 C-30 88 30 88 56 124 C24 152 -24 152 -56 124 Z' : 'M-48 110 C-26 82 26 82 48 110 C22 132 -22 132 -48 110 Z','#ff6f91')
+      + path(open ? 'M-66 13 L-52 44 L-34 10 Z M34 10 L52 44 L66 13 Z' : 'M-62 44 L-46 74 L-28 50 Z M28 50 L46 74 L62 44 Z','#fff') + '</g>';
+  return box(`<g class="bob"><g id="shake">
+    ${path('M-120 -110 C-172 -140 -176 -196 -150 -226 C-138 -186 -104 -170 -78 -154 Z','#ffd23f')}${path('M120 -110 C172 -140 176 -196 150 -226 C138 -186 104 -170 78 -154 Z','#eeb01c')}
+    ${line(glad||open?'M-160 60 C-220 40 -232 -20 -222 -58':'M-160 70 C-214 90 -226 140 -200 176','#16a39e',46)}${line(glad||open?'M160 60 C220 40 232 -20 222 -58':'M160 70 C214 90 226 140 200 176','#0f8583',46)}
+    <clipPath id="body"><path d="${a}"/></clipPath>${path(a,'#0f8583')}<g clip-path="url(#body)">${path(a,'#1fbdb6','transform="translate(-22 -16)"')}</g>
+    ${oval(0,196,112,84,'#9be8df')}${line('M-128 -30 l-12 14 M-134 10 l-14 10 M126 0 l12 12 M122 40 l14 8','#0f8583',8)}
+    ${eye(-54,-62,48)}${eye(56,-56,40)}${oval(-122,40,22,14,'#ff8fab')}${oval(122,40,22,14,'#ff8fab')}${mouth}
+    ${hat >= 0 ? `<g transform="translate(0 -142) scale(1.05)">${HATS[hat%HATS.length]}</g>` : ''}</g></g>`,'-260 -300 520 540');
+};
+let mood = '';
+const face = m => { if (m + mem.hat === mood) return; mood = m + mem.hat; $('pal').innerHTML = monster(m, mem.hat) };
+const shakeHead = () => { const s = $('shake'); s.setAttribute('class',''); void s.getBoundingClientRect(); s.setAttribute('class','nope') };
+
+// ---------- Sound ----------
+let ac, out, talk; const clips = {};
+const unlock = () => {
+  if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ac = new AC(); out = ac.createGain(); out.gain.value = mem.sound ? 1 : 0; out.connect(ac.destination) }
+  if (ac.state !== 'running') ac.resume().catch(() => {});
+};
+const note = (hz,at=0,len=.3,vol=.15,type='triangle',to) => {
+  if (!ac) return; const t = ac.currentTime+at, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(hz,t); if (to) o.frequency.exponentialRampToValueAtTime(to,t+len);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  o.connect(g).connect(out); o.start(t); o.stop(t+len+.02);
+};
+const crunch = () => [0,.2,.4,.6].forEach(d => { note(190,d,.09,.2,'square',70); note(900,d,.04,.05,'sawtooth',200) });
+const win = () => [523,659,784,1046].forEach((f,i) => note(f,i*.09,.35,.13));
+// Resolves when the sentence ends; a newer sentence cuts it short
+const hush = () => { try { talk?.src.stop() } catch {} talk?.done(); talk = null };
+const say = async id => {
+  hush(); const src = window.VOICES?.['en-'+id]; if (!ac || !src) return wait(700);
+  const me = {}; const over = new Promise(r => me.done = r); talk = me;
+  try {
+    clips[id] ??= await ac.decodeAudioData(Uint8Array.from(atob(src),c => c.charCodeAt(0)).buffer);
+    if (talk !== me) return;
+    me.src = ac.createBufferSource(); me.src.buffer = clips[id]; me.src.connect(out); me.src.onended = me.done; me.src.start();
+    await Promise.race([over, wait(clips[id].duration*1000 + 500)]);
+  } catch { await wait(700) }
+};
+
+// ---------- Game ----------
+let g = { mode:null, round:0 }, turn = 0, idle;
+const pick = keys => { // shaky things come back more often, known ones less
+  const bag = keys.filter(k => k !== g.last).flatMap(k => Array(shaky(k) ? 4 : knows(k) ? 1 : 3).fill(k)); return any(bag);
+};
+const openLetters = () => { const known = [...LETTERS].filter(l => knows('L'+l)).length; return [...LETTERS].slice(0, Math.min(26, 6 + known)) };
+const key = () => g.mode === 'count' ? 'N'+g.goal : g.mode === 'abc' ? 'L'+g.goal : 'S'+g.goal;
+const question = () => g.mode === 'count' ? 'ask'+g.goal : g.mode === 'abc' ? 'find'+g.goal : g.goal;
+const ask = () => { clearTimeout(idle); if (!g.goal || g.busy) return; idle = setTimeout(ask, 14000); return say(question()) };
+
+const setup = () => {
+  Object.assign(g, { misses:0, busy:false, plate:0 }); turn++;
+  $('word').hidden = true; face('ask');
+  $('dots').innerHTML = Array.from({length:ROUNDS},(_,i) => `<i class="${i < g.round ? 'on' : ''}"></i>`).join('');
+  if (g.mode === 'count') {
+    const n = +pick(Array.from({length:mem.max},(_,i) => 'N'+(i+1))).slice(1); g.goal = n; g.last = 'N'+n;
+    const total = Math.min(12, n + 2 + Math.floor(Math.random()*2));
+    $('ask').innerHTML = `<b>${n}</b><div class="row${n > 5 ? ' many' : ''}">${cookie.repeat(n)}</div>`;
+    $('ask').setAttribute('aria-label', `${n} cookies, please`);
+    $('dish').innerHTML = ''; $('eat').disabled = true;
+    $('items').innerHTML = Array.from({length:total},() => `<button aria-label="Cookie">${cookie}</button>`).join('');
+    $('items').style.setProperty('--s', total > 7 ? 'min(13.5vw,8.6vh,74px)' : 'min(17vw,11.5vh,92px)');
+  } else {
+    let options, art;
+    if (g.mode === 'abc') {
+      const pool = openLetters(), l = pick(pool.map(x => 'L'+x)).slice(1); g.goal = l; g.last = 'L'+l;
+      options = mix([l, ...mix(pool.filter(x => x !== l)).slice(0, knows('L'+l) ? 3 : 2)]); art = letterCookie;
+      $('ask').innerHTML = `<b>${l}</b>`; $('ask').setAttribute('aria-label', `Find the letter ${l}`);
+    } else {
+      const all = Object.keys(COLOURS).flatMap(c => Object.keys(SHAPES).map(s => `${c}-${s}`));
+      const v = pick(all.map(x => 'S'+x)).slice(1), [c,s] = v.split('-'); g.goal = v; g.last = 'S'+v;
+      // One wrong answer shares the colour, one shares the shape
+      options = mix([v, `${c}-${any(Object.keys(SHAPES).filter(x => x !== s))}`, `${any(Object.keys(COLOURS).filter(x => x !== c))}-${s}`]); art = x => shapeCookie(...x.split('-'));
+      $('ask').innerHTML = art(v); $('ask').setAttribute('aria-label', `The ${c} ${s}, please`);
+    }
+    $('items').innerHTML = options.map(o => `<button data-v="${o}" aria-label="${o.replace('-',' ')}">${art(o)}</button>`).join('');
+    $('items').style.setProperty('--s', options.length > 3 ? 'min(20vw,24vh,150px)' : 'min(27vw,26vh,170px)');
+  }
+  ask();
+};
+const fly = (el,to) => {
+  const a = el.getBoundingClientRect(), b = to.getBoundingClientRect(), c = el.cloneNode(true);
+  c.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;z-index:6;pointer-events:none`; c.className = '';
+  c.innerHTML = el.innerHTML; c.firstElementChild.style.cssText = 'width:100%;height:100%'; document.body.append(c);
+  const dx = b.left+b.width/2-a.left-a.width/2, dy = b.top+b.height*(to.id === 'pal' ? .68 : .5)-a.top-a.height/2;
+  const go = c.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${dy-60}px) rotate(120deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(${to.id === 'pal' ? .35 : .7}) rotate(240deg)`}],{duration:calm ? 1 : 420,easing:'ease-in-out'});
+  return go.finished.catch(() => {}).then(() => c.remove());
+};
+const good = async line => {
+  const me = turn; g.busy = true; clearTimeout(idle);
+  mark(key(), g.misses === 0);
+  if (g.mode === 'count' && g.misses === 0 && g.goal === mem.max && mem.max < 10) { mem.max++; save() }
+  face('chew'); crunch(); await wait(850); if (me !== turn) return;
+  face('glad'); win(); g.round++; $('dots').children[g.round-1]?.classList.add('on');
+  if (g.mode === 'abc') { const [w,pic] = WORDS[g.goal]; $('word').innerHTML = `<span>${pic}</span>${w}`; $('word').hidden = false }
+  await say(line); await wait(g.mode === 'abc' ? 700 : 250); if (me !== turn) return;
+  g.round >= ROUNDS ? finish() : setup();
+};
+const bad = async first => {
+  const me = turn; g.busy = true; g.misses++; clearTimeout(idle);
+  face('sad'); shakeHead(); note(260,0,.25,.1,'sine',180);
+  await first(me); if (me !== turn) return;
+  face('ask'); g.busy = false;
+  if (g.misses > 1) g.mode === 'count' ? null : document.querySelector(`#items [data-v="${g.goal}"]`)?.classList.add('hint');
+  ask();
+};
+$('items').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || g.busy) return; unlock(); clearTimeout(idle);
+  if (g.mode === 'count') {
+    if (b.classList.contains('gone')) return;
+    if (g.plate >= 10) { note(200,0,.12,.1); return } // the voice counts to ten
+    b.classList.add('gone'); g.plate++; note(400+g.plate*45,0,.15,.12);
+    const c = document.createElement('button'); c.setAttribute('aria-label','Take cookie back'); c.innerHTML = cookie; c.from = b; $('dish').append(c);
+    $('eat').disabled = false; $('dish').setAttribute('aria-label', `Plate: ${g.plate}`);
+    say('n'+g.plate); idle = setTimeout(ask,14000);
+    return;
+  }
+  const v = b.dataset.v;
+  if (v === g.goal) { g.busy = true; const me = turn; face('open'); b.classList.remove('hint'); const f = fly(b,$('pal')); b.classList.add('gone'); await f; if (me !== turn) return; good(g.mode === 'abc' ? 'yes'+v : 'yum') }
+  else bad(async () => { b.style.opacity = .35; b.disabled = true; await say(g.mode === 'abc' ? 'that'+v : 'again') });
+});
+$('dish').addEventListener('click', e => {
+  const c = e.target.closest('button'); if (!c || g.busy) return;
+  c.from.classList.remove('gone'); c.remove(); g.plate--; note(300,0,.12,.1); $('eat').disabled = !g.plate; if (g.plate) say('n'+g.plate);
+});
+$('eat').addEventListener('click', async () => {
+  if (g.busy || !g.plate) return; unlock(); const me = turn, n = g.plate; g.busy = true;
+  if (n === g.goal) { face('open'); const all = [...$('dish').children].map((c,i) => wait(i*70).then(() => { const f = fly(c,$('pal')); c.style.visibility = 'hidden'; return f })); $('eat').disabled = true; await Promise.all(all); if (me === turn) good('yes'+n) }
+  else bad(async () => { // count the plate together, one cookie at a time
+    for (const [i,c] of [...$('dish').children].entries()) { if (me !== turn) return; c.classList.add('lit'); await say('n'+(i+1)); c.classList.remove('lit') }
+  });
+});
+const finish = () => {
+  turn++; clearTimeout(idle); g.goal = null; mem.hats++; mem.hat = (mem.hat + 1) % HATS.length; save();
+  screen('end'); face('glad'); win(); say('full').then(() => screenNow === 'end' && say('hat'));
+};
+let screenNow;
+const screen = s => {
+  screenNow = s; const play = s === 'play', home = s === 'home';
+  $('title').hidden = play; $('title').textContent = home ? 'Feed Munchy' : 'A new hat!';
+  $('modes').hidden = $('adult').hidden = !home; $('home').hidden = home; $('dots').hidden = $('items').hidden = $('ask').hidden = !play;
+  $('plate').hidden = !(play && g.mode === 'count'); $('more').hidden = s !== 'end'; $('word').hidden = true;
+  $('top').classList.toggle('party', s === 'end');
+};
+const goHome = () => { turn++; clearTimeout(idle); hush(); g = { mode:null, round:0 }; screen('home'); face('ask') };
+const play = mode => { unlock(); g = { mode, round:0 }; screen('play'); setup() };
+
+// ---------- Grown-ups ----------
+const book = () => {
+  const list = (p,names) => { const all = Object.keys(mem.seen).filter(k => k[0] === p), k = all.filter(knows), s = all.filter(shaky);
+    const chips = (a,c) => `<div class="chips">${a.map(x => `<span class="${c}">${names(x.slice(1))}</span>`).join('')}</div>`;
+    return !all.length ? '<p>Not played yet.</p>' : (k.length ? '<p>Right first time, twice in a row</p>' + chips(k,'') : '') + (s.length ? '<p>Still practising</p>' + chips(s,'no') : '') };
+  const weak = p => Object.keys(mem.seen).filter(k => k[0] === p && shaky(k)).length;
+  const need = [['count',weak('N')],['abc',weak('L')],['shape',weak('S')]].sort((a,b) => b[1]-a[1])[0], tip = TIPS[need[1] ? need[0] : 'count'];
+  $('page').innerHTML = `<h2>How it is going</h2><p>Munchy brings back what your child finds hard and adds new numbers and letters as they succeed.</p>
+    <h3>Numbers, now up to ${mem.max}</h3>${list('N',x => x)}<h3>Letters</h3>${list('L',x => x)}<h3>Colours and shapes</h3>${list('S',x => x.replace('-',' '))}
+    <div class="tip"><h3>Try this away from the screen</h3><p><b>${tip[0]}.</b> ${tip[1]}</p></div>
+    <h3>Good to know</h3><p>Made for ages 3 to 6, five questions at a time. Sit together and count aloud if you can. No ads, no account. Progress stays on this device.</p>
+    <a class="go" href="https://www.instagram.com/${PAGE}/" target="_blank" rel="noopener">More games at @${PAGE}</a><button class="go soft" id="wipe">Start over</button>`;
+  $('wipe').onclick = () => { if ($('wipe').dataset.sure) { mem = { seen:{}, max:3, hats:0, hat:-1, sound:mem.sound }; save(); face('ask'); book() } else { $('wipe').dataset.sure = 1; $('wipe').textContent = 'Tap again to erase progress' } };
+};
+$('adult').addEventListener('click', () => {
+  hush(); const a = 3+Math.floor(Math.random()*6), b = 4+Math.floor(Math.random()*5), r = a*b;
+  $('page').innerHTML = `<h2>Grown-ups only</h2><p>What is ${a} × ${b}?</p><div id="gate">${mix([r,r+a,r-b]).map(v => `<button data-n="${v}">${v}</button>`).join('')}</div>`;
+  $('book').hidden = false; $('gate').onclick = e => { const n = e.target.dataset.n; if (n) +n === r ? book() : $('book').hidden = true };
+  $('shut').focus();
+});
+$('shut').addEventListener('click', () => { $('book').hidden = true });
+addEventListener('keydown', e => { if (e.key === 'Escape') $('book').hidden = true });
+
+// ---------- Controls ----------
+$('modes').innerHTML = [['count','Count',cookie.replace('</svg>',`<text x="50" y="70" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="62" fill="#fff" stroke="${INK}" stroke-width="10" paint-order="stroke">3</text></svg>`)],['abc','Letters',letterCookie('A')],['shape','Shapes',shapeCookie('yellow','star')]].map(([m,t,a]) => `<button class="mode" id="m-${m}" data-m="${m}">${a}${t}</button>`).join('');
+$('modes').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.m; if (m) play(m) });
+$('home').innerHTML = box(line('M20 50 L50 22 L80 50 M30 48 V80 H70 V48',INK,10)); $('home').firstChild.style.width = '34px';
+$('shut').innerHTML = box(line('M28 28 L72 72 M72 28 L28 72',INK,12));
+$('home').addEventListener('click', goHome);
+$('more').addEventListener('click', () => play(g.mode));
+$('pal').addEventListener('click', () => { unlock(); if (screenNow === 'play') { if (!g.busy) ask() } else { note(330,0,.2,.15,'triangle',560); say(screenNow === 'home' ? 'hello' : 'full') } });
+const paintMute = () => { $('mute').innerHTML = `<svg width="32" height="32" viewBox="0 0 30 30">${path('M4 11 H9 L16 5 V25 L9 19 H4 Z',INK)}${mem.sound ? line('M20 11 C22 13 22 17 20 19 M23.5 7.5 C27.5 11.5 27.5 18.5 23.5 22.5',INK,2.6) : line('M20 12 L26 18 M26 12 L20 18',INK,2.8)}</svg>`; $('mute').setAttribute('aria-pressed', mem.sound) };
+$('mute').addEventListener('click', () => { mem.sound = !mem.sound; save(); unlock(); if (out) out.gain.value = mem.sound ? 1 : 0; paintMute() });
+
+const boot = old => { paintMute(); if (old?.mode) { g = { mode:old.mode, round:Math.min(ROUNDS-1, old.round|0) }; screen('play'); setup() } else goHome() };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => screenNow === 'play' ? { mode:g.mode, round:g.round } : {});
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body>
+</html>

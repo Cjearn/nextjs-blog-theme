@@ -164,8 +164,8 @@ animal se réveille, dit son nom et danse. Anglais et français, sans score ni
 échec. Après des essais ratés, la balle ralentit et une main montre quand toucher.
 
 Animaux, noms et couleurs sont dans `ZOO`, en haut du script. Les phrases sont
-dans `voices.json` ; après un changement, relancer `python generate-voices.py
-<dossier du modèle>` (même installation que « Voix off »).
+dans `voices.json` ; après un changement, relancer `python
+games/generate-voices.py <dossier du modèle> games/wake-up-zoo` (même installation que « Voix off »).
 
 ## Reel pour enfants : The Sleepy Zoo
 
@@ -181,3 +181,14 @@ npm run zoo:cover      # out/sleepy-zoo-cover.png
 Textes, mots secrets et ordre : `src/episodes/sleepy-zoo/config.ts`. Phrases :
 `voice.json` dans le même dossier, à régénérer avec `generate-voice.py` vers
 `public/audio/sleepy-zoo-voice`. Police Baloo 2, licence OFL.
+
+## Jeu éducatif : Feed Munchy
+
+`games/feed-munchy/index.html` : un monstre demande des cookies à voix haute.
+Compter de 1 à 10, reconnaître les lettres, les couleurs et les formes. Les
+questions ratées reviennent plus souvent ; une page pour les parents montre les
+acquis, enregistrés sur l'appareil seulement. En anglais, de 3 à 6 ans.
+
+Contenu (mots, couleurs, conseils) en haut du script. Voix : modifier
+`voices.json`, puis `python games/generate-voices.py <dossier du modèle>
+games/feed-munchy`.

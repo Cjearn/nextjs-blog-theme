@@ -74,10 +74,23 @@ export const texts = {
   caught: "YOU CAUGHT",
   find: "Find something that starts with",
   end: "My tummy is full!",
-  play: "Play the free game",
-  link: "Link in bio · @1pauseclub",
-  handle: "@1pauseclub",
 };
+
+/** Fin et signature, selon l'endroit où la vidéo est publiée. */
+export const outros = {
+  instagram: {
+    play: "Play the free game",
+    link: "Link in bio · @1pauseclub",
+    handle: "@1pauseclub",
+  },
+  // Pas de bio ni de lien cliquable sous un Short
+  youtube: {
+    play: "Let's play again!",
+    link: "More games on the channel",
+    handle: "1pauseclub",
+  },
+};
+export type Platform = keyof typeof outros;
 
 /** Image de départ de chaque phrase de voice.json. */
 export const voiceCues: Record<string, number> = {

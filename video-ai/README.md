@@ -199,6 +199,7 @@ Le Reel `FeedMunchy` (38,5 s) met le jeu en vidéo : trois questions avec compte
 ```bash
 npm run munchy:soundtrack # musique, bruitages et voix
 npm run munchy:render     # out/feed-munchy.mp4
+npm run munchy:render:short # version YouTube Shorts, autre fin
 npm run munchy:cover      # out/feed-munchy-cover.png
 ```
 

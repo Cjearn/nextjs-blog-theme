@@ -1,11 +1,14 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { fit, zooText } from "../sleepy-zoo/style";
-import { catches, texts } from "./config";
+import { catches, outros, texts, type Platform } from "./config";
 import { letterCookie } from "./draw";
 
 /** Lettre attrapée : l'image obtenue en mettant pause au bon moment. */
-export const Card: React.FC<{ readonly index: number }> = ({ index }) => {
+export const Card: React.FC<{
+  readonly index: number;
+  readonly platform: Platform;
+}> = ({ index, platform }) => {
   const { letter, word, picture, color } = catches[index];
   return (
     <AbsoluteFill
@@ -36,7 +39,7 @@ export const Card: React.FC<{ readonly index: number }> = ({ index }) => {
         {texts.find} {letter}
       </div>
       <div style={{ ...zooText(46, "#FFFFFF", 700), marginTop: 26 }}>
-        {texts.handle}
+        {outros[platform].handle}
       </div>
     </AbsoluteFill>
   );

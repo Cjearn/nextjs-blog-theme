@@ -10,10 +10,12 @@ import {
   PAUSE,
   beats,
   catches,
+  outros,
   questions,
   texts,
   toss,
   totalFrames,
+  type Platform,
 } from "./config";
 import {
   INK,
@@ -244,7 +246,9 @@ const Countdown: React.FC<{ readonly at: number }> = ({ at }) => {
 
 type Stage = { mood: Mood; hat: number; dance: number };
 
-export const FeedMunchy: React.FC = () => {
+export const FeedMunchy: React.FC<{ readonly platform: Platform }> = ({
+  platform,
+}) => {
   const frame = useCurrentFrame();
   const index = Math.floor((frame - HOOK) / beats.length);
   const question = questions[index];
@@ -292,7 +296,7 @@ export const FeedMunchy: React.FC = () => {
   return (
     <AbsoluteFill>
       {card ? (
-        <Card index={round % catches.length} />
+        <Card index={round % catches.length} platform={platform} />
       ) : (
         <AbsoluteFill
           style={{
@@ -411,10 +415,10 @@ export const FeedMunchy: React.FC = () => {
                   ...zooText(88, "#FFFFFF"),
                 }}
               >
-                {texts.play}
+                {outros[platform].play}
               </div>
               <Line
-                text={texts.link}
+                text={outros[platform].link}
                 y={1440}
                 size={64}
                 pop={progress(frame, END + 22, 12, EASE_POP)}

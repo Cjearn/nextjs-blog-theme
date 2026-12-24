@@ -140,6 +140,15 @@ export const RemotionRoot: React.FC = () => (
       component={FeedMunchy}
       durationInFrames={munchyFrames}
       calculateMetadata={waitForZooFont}
+      defaultProps={{ platform: "instagram" as const }}
+      {...format}
+    />
+    <Composition
+      id="FeedMunchy-Short"
+      component={FeedMunchy}
+      durationInFrames={munchyFrames}
+      calculateMetadata={waitForZooFont}
+      defaultProps={{ platform: "youtube" as const }}
       {...format}
     />
   </>

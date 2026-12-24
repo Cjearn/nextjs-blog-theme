@@ -229,7 +229,7 @@ const moveBall = () => {
 };
 
 // ---------- Sound ----------
-let ac, out, on = keep.get('sound') !== 'off', lang = keep.get('lang') || ((navigator.language || 'en').startsWith('fr') ? 'fr' : 'en'), talking;
+let ac, out, on = keep.get('sound') !== 'off', lang = keep.get('lang') || 'en', talking;
 const clips = {};
 const unlock = () => {
   if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ac = new AC(); out = ac.createGain(); out.gain.value = on ? 1 : 0; out.connect(ac.destination) }

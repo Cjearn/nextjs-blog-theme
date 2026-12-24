@@ -38,7 +38,10 @@
     "cancel:cover": "remotion still CancelButton out/cancel-button-cover.png --frame=53",
     "squad:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-sleepy-squad.mts",
     "squad:render": "remotion render SleepySquad out/sleepy-squad.mp4",
-    "squad:cover": "remotion still SleepySquad out/sleepy-squad-cover.png --frame=6"
+    "squad:cover": "remotion still SleepySquad out/sleepy-squad-cover.png --frame=6",
+    "zoo:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-sleepy-zoo.mts",
+    "zoo:render": "remotion render SleepyZoo out/sleepy-zoo.mp4",
+    "zoo:cover": "remotion still SleepyZoo out/sleepy-zoo-cover.png --frame=6"
   },
   "allowScripts": {
     "esbuild": false

@@ -15,6 +15,14 @@ import {
   type PlayerName,
 } from "./episodes/sleepy-squad/config";
 import { SleepySquad, SquadCard } from "./episodes/sleepy-squad/Episode";
+import {
+  cards as zooCards,
+  totalFrames as zooFrames,
+} from "./episodes/sleepy-zoo/config";
+import type { AnimalName } from "./episodes/sleepy-zoo/draw";
+import { Card as ZooCard } from "./episodes/sleepy-zoo/Card";
+import { SleepyZoo } from "./episodes/sleepy-zoo/Episode";
+import { zooFontReady } from "./episodes/sleepy-zoo/style";
 import { fontReady } from "./font";
 import { Reel } from "./Reel";
 import { Benefits } from "./scenes/Benefits";
@@ -27,6 +35,11 @@ import { sceneFrames, totalFrames } from "./timeline";
 /** La taille des textes se mesure : la police doit être chargée avant. */
 const waitForFont = async () => {
   await fontReady;
+  return {};
+};
+
+const waitForZooFont = async () => {
+  await zooFontReady;
   return {};
 };
 
@@ -95,6 +108,26 @@ export const RemotionRoot: React.FC = () => (
           component={SquadCard}
           durationInFrames={1}
           calculateMetadata={waitForFont}
+          defaultProps={{ name }}
+          {...format}
+        />
+      ))}
+    </Folder>
+    <Composition
+      id="SleepyZoo"
+      component={SleepyZoo}
+      durationInFrames={zooFrames}
+      calculateMetadata={waitForZooFont}
+      {...format}
+    />
+    <Folder name="SleepyZoo-Cards">
+      {(Object.keys(zooCards) as AnimalName[]).map((name) => (
+        <Composition
+          key={name}
+          id={`ZooCard-${name}`}
+          component={ZooCard}
+          durationInFrames={1}
+          calculateMetadata={waitForZooFont}
           defaultProps={{ name }}
           {...format}
         />

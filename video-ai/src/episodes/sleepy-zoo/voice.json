@@ -1,0 +1,27 @@
+{
+  "speakers": { "narrator": { "voice": "af_heart", "speed": 1.0 } },
+  "lines": [
+    {
+      "id": "intro",
+      "speaker": "narrator",
+      "text": "Shh! Everybody is sleeping. Pause when the ball hits the bell!",
+      "speed": 1.05
+    },
+    {
+      "id": "words",
+      "speaker": "narrator",
+      "text": "Find six secret words, and one magic unicorn!"
+    },
+    {
+      "id": "again",
+      "speaker": "narrator",
+      "text": "Still asleep? Try again!"
+    },
+    {
+      "id": "unicorn",
+      "speaker": "narrator",
+      "text": "Did you find the unicorn?"
+    },
+    { "id": "who", "speaker": "narrator", "text": "So, who did you wake up?" }
+  ]
+}

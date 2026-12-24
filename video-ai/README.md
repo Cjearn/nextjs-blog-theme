@@ -166,3 +166,18 @@ animal se réveille, dit son nom et danse. Anglais et français, sans score ni
 Animaux, noms et couleurs sont dans `ZOO`, en haut du script. Les phrases sont
 dans `voices.json` ; après un changement, relancer `python generate-voices.py
 <dossier du modèle>` (même installation que « Voix off »).
+
+## Reel pour enfants : The Sleepy Zoo
+
+`SleepyZoo` (18,7 s, en anglais) reprend la mécanique de pause de The Sleepy
+Squad avec les animaux du jeu et une voix off Kokoro.
+
+```bash
+npm run zoo:soundtrack # musique, cloches et voix
+npm run zoo:render     # out/sleepy-zoo.mp4
+npm run zoo:cover      # out/sleepy-zoo-cover.png
+```
+
+Textes, mots secrets et ordre : `src/episodes/sleepy-zoo/config.ts`. Phrases :
+`voice.json` dans le même dossier, à régénérer avec `generate-voice.py` vers
+`public/audio/sleepy-zoo-voice`. Police Baloo 2, licence OFL.

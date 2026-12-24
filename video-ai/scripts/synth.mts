@@ -2,7 +2,7 @@
  * Petit synthétiseur sans aucun sample, commun aux bandes-son des vidéos.
  * `createTrack(durée)` rend les instruments et `write`, qui mixe et écrit le WAV.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +14,23 @@ export const every = (from: number, to: number, step: number) =>
     { length: Math.max(0, Math.round((to - from) / step)) },
     (_, i) => from + i * step,
   );
+
+/** Phrase de la voix off : fichier WAV mono 48 kHz 16 bits de public/audio/. */
+export type VoiceClip = { file: string; at: number; gain?: number };
+
+const readClip = (file: string) => {
+  const wav = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), "../public/audio", file),
+  );
+  if (wav.readUInt32LE(24) !== RATE || wav.readUInt16LE(22) !== 1) {
+    throw new Error(`${file} : il faut un WAV mono à ${RATE} Hz`);
+  }
+  const start = wav.indexOf("data") + 8;
+  return Float64Array.from(
+    { length: (wav.length - start) >> 1 },
+    (_, i) => wav.readInt16LE(start + i * 2) / 32768,
+  );
+};
 
 export const createTrack = (total: number) => {
   const size = Math.round(total * RATE);
@@ -209,7 +226,7 @@ export const createTrack = (total: number) => {
   };
 
   /** Mixe la piste et l'écrit dans public/audio/. */
-  const write = (name: string, level = 0.6) => {
+  const write = (name: string, level = 0.6, voice: VoiceClip[] = []) => {
     // Réverbération de Schroeder, simple et courte
     const wet = send.map((input, channel) => {
       const out = new Float64Array(size);
@@ -256,6 +273,34 @@ export const createTrack = (total: number) => {
         return Math.tanh(sum * DRIVE) * fade;
       }),
     );
+    // La musique s'efface sous la voix, puis revient
+    if (voice.length) {
+      const speech = new Float64Array(size);
+      const active = new Uint8Array(size);
+      voice.forEach(({ file, at, gain = 1 }) => {
+        const clip = readClip(file);
+        const first = Math.round(at * RATE);
+        if (first + clip.length > size) {
+          throw new Error(`${file} dépasse la fin de la vidéo`);
+        }
+        clip.forEach((sample, i) => {
+          if (active[first + i]) {
+            throw new Error(`${file} chevauche la phrase précédente`);
+          }
+          active[first + i] = 1;
+          speech[first + i] = sample * gain;
+        });
+      });
+      let bed = 1;
+      for (let i = 0; i < size; i++) {
+        // Anticipe de 80 ms pour ne pas masquer le début des mots
+        const speaking =
+          active[Math.min(size - 1, i + 0.08 * RATE)] || active[i];
+        const target = speaking ? 0.3 : 0.75;
+        bed += (target - bed) / ((speaking ? 0.03 : 0.16) * RATE);
+        mixed.forEach((c) => (c[i] = Math.tanh(c[i] * bed + speech[i] * 1.5)));
+      }
+    }
     let peak = 0;
     mixed.forEach((c) =>
       c.forEach((s) => (peak = Math.max(peak, Math.abs(s)))),

@@ -101,11 +101,11 @@ export const Hook: React.FC<SceneProps> = ({ duration }) => {
           </div>
         ) : null}
       </Camera>
-      <Note text={texts.hook.note} color={colors.plum} enterAt={24} />
+      <Note text={texts.hook.note} color={colors.plum} enterAt={18} />
       <Cursor
         stops={[
           { at: 0, x: 930, y: 1330 },
-          { at: clicks[0] - 3, x: 780, y: 1050, travel: 17 },
+          { at: clicks[0] - 3, x: 780, y: 1050, travel: 11 },
           { at: money + 4, x: 1130, y: 1500, travel: 12 },
         ]}
         clicks={clicks}

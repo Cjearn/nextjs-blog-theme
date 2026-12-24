@@ -1,0 +1,125 @@
+{
+  "speakers": {
+    "narrator": {
+      "voice": "af_heart",
+      "speed": 1.0
+    },
+    "app": {
+      "voice": "am_puck",
+      "speed": 1.0,
+      "effect": "speaker"
+    }
+  },
+  "lines": [
+    {
+      "id": "hook",
+      "speaker": "narrator",
+      "text": "This cancel button cost Amazon... two and a half billion dollars.",
+      "speed": 1.1
+    },
+    {
+      "id": "join",
+      "speaker": "narrator",
+      "text": "Joining Prime?"
+    },
+    {
+      "id": "clicks",
+      "speaker": "narrator",
+      "text": "One or two clicks."
+    },
+    {
+      "id": "leaving",
+      "speaker": "narrator",
+      "text": "Leaving?"
+    },
+    {
+      "id": "page1",
+      "speaker": "app",
+      "text": "Wait... Don't go!",
+      "speed": 0.85
+    },
+    {
+      "id": "page2",
+      "speaker": "app",
+      "text": "Sure about that?"
+    },
+    {
+      "id": "page3",
+      "speaker": "app",
+      "text": "But your perks!",
+      "speed": 0.9
+    },
+    {
+      "id": "page4",
+      "speaker": "app",
+      "text": "One last chance!"
+    },
+    {
+      "id": "count",
+      "speaker": "narrator",
+      "text": "The FTC counted four pages, six clicks, fifteen options.",
+      "speed": 1.06
+    },
+    {
+      "id": "nickname",
+      "speaker": "narrator",
+      "text": "Its internal nickname?"
+    },
+    {
+      "id": "iliad",
+      "speaker": "narrator",
+      "text": "Iliad."
+    },
+    {
+      "id": "war",
+      "speaker": "narrator",
+      "text": "Like the epic about a very long war."
+    },
+    {
+      "id": "trick",
+      "speaker": "narrator",
+      "text": "Here's the trick...",
+      "speed": 0.9
+    },
+    {
+      "id": "loud",
+      "speaker": "narrator",
+      "text": "Make \"stay\" loud."
+    },
+    {
+      "id": "quiet",
+      "speaker": "narrator",
+      "text": "Make \"leave\" quiet."
+    },
+    {
+      "id": "design",
+      "speaker": "narrator",
+      "text": "Here's how I'd design it."
+    },
+    {
+      "id": "screen",
+      "speaker": "narrator",
+      "text": "One screen."
+    },
+    {
+      "id": "equal",
+      "speaker": "narrator",
+      "text": "Two equal buttons."
+    },
+    {
+      "id": "done",
+      "speaker": "narrator",
+      "text": "Done."
+    },
+    {
+      "id": "which",
+      "speaker": "narrator",
+      "text": "Which app should I fix next?"
+    },
+    {
+      "id": "comments",
+      "speaker": "narrator",
+      "text": "Tell me in the comments!"
+    }
+  ]
+}

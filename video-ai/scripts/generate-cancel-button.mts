@@ -4,7 +4,12 @@
  *
  * Lancer avec `npm run cancel:soundtrack` (Node 22.18 ou plus récent).
  */
-import { cues, durations } from "../src/episodes/cancel-button/config.ts";
+import {
+  cues,
+  durations,
+  voiceCues,
+  voiceOver,
+} from "../src/episodes/cancel-button/config.ts";
 import { createTrack, every } from "./synth.mts";
 
 const BEAT = 0.5; // 120 BPM
@@ -108,7 +113,7 @@ cues.leave.pages.forEach((frame, i) => {
 cues.leave.clicks.forEach((frame) => mouse(at(leave, frame)));
 whoosh(summary + 0.1, 1.1, 0.36);
 impact(summary + 0.2, 0.65);
-groove(leave + 7, name, uneasy, 2);
+groove(leave + 7, name - 1, uneasy, 2);
 
 // 4. Name : presque vide, un cœur qui bat
 every(name, trick, BEAT * 2).forEach((bar) => {
@@ -176,4 +181,13 @@ impact(cta + 3, 0.45);
 bass(cta + 3, 36, 1.8, 0.36);
 chord(cta + 3, [55, 60, 64, 67, 74], 1.9, 0.06, 3000);
 
-write("cancel-button.wav", 0.78);
+const scenes = { hook: 0, join, leave, name, trick, redesign, cta };
+const voice = Object.entries(voiceCues).flatMap(([scene, lines]) =>
+  Object.entries(lines).map(([id, frame]) => ({
+    file: `cancel-button-voice/${id}.wav`,
+    at: at(scenes[scene as keyof typeof scenes], frame),
+    gain: id === "quiet" ? 0.6 : 1,
+  })),
+);
+
+write("cancel-button.wav", 0.88, voiceOver ? voice : []);

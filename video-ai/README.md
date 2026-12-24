@@ -4,7 +4,7 @@ Ce projet contient deux vidéos 1080×1920 à 30 images par seconde :
 
 | Vidéo                                                           | Durée | Export                  | Fichier à modifier                     |
 | --------------------------------------------------------------- | ----- | ----------------------- | -------------------------------------- |
-| `CancelButton` : « Designed to Trick You », épisode 1 (anglais) | 45 s  | `npm run cancel:render` | `src/episodes/cancel-button/config.ts` |
+| `CancelButton` : « Designed to Trick You », épisode 1 (anglais) | 47 s  | `npm run cancel:render` | `src/episodes/cancel-button/config.ts` |
 | `Reel` : démonstration « une seule priorité » (français)        | 15 s  | `npm run render`        | `src/config.ts`                        |
 
 ## Épisode 1 : « This cancel button cost Amazon $2.5 billion »
@@ -16,15 +16,37 @@ Rose et rouge = le monde du piège. Vert menthe = le design honnête.
 | --------- | -------- | ---------------------------------------------------------- |
 | 0 à 4 s   | Hook     | Chaque clic sur « Cancel » fait bondir la facture          |
 | 4 à 8 s   | Join     | Un clic, et le bouton avale l'écran                        |
-| 8 à 18 s  | Leave    | Quatre pages s'empilent, puis le bilan : 4, 6, 15          |
-| 18 à 24 s | Name     | La caméra recule : c'était un labyrinthe, « Iliad »        |
-| 24 à 31 s | Trick    | « Stay » crie, « leave » chuchote, et la musique se tait   |
-| 31 à 40 s | Redesign | Le curseur supprime, aligne, et obtient deux boutons égaux |
-| 40 à 45 s | CTA      | « Which app should I fix next? »                           |
+| 8 à 20 s  | Leave    | Quatre pages s'empilent, puis le bilan : 4, 6, 15          |
+| 20 à 26 s | Name     | La caméra recule : c'était un labyrinthe, « Iliad »        |
+| 26 à 33 s | Trick    | « Stay » crie, « leave » chuchote, et la musique se tait   |
+| 33 à 42 s | Redesign | Le curseur supprime, aligne, et obtient deux boutons égaux |
+| 42 à 47 s | CTA      | « Which app should I fix next? »                           |
 
 - `npm run cancel:cover` exporte l'image de couverture.
 - Après un changement de `durations` ou de `cues`, lance `npm run cancel:soundtrack`.
-- `@youraccount` est à remplacer dans `texts.cta.handle`.
+- Le compte affiché à la fin (`@1pauseclub`) se change dans `texts.cta.handle`.
+
+### Voix off
+
+Voix de synthèse Kokoro (modèle libre, licence Apache 2.0) : une narratrice et une voix
+« haut-parleur » pour l'appli. Les phrases sont dans `src/episodes/cancel-button/voice.json`,
+leur position dans `voiceCues` (`config.ts`). La musique baisse seule quand la voix parle.
+
+Pour régénérer les phrases, dans un environnement Python :
+
+```bash
+pip install kokoro-onnx soundfile
+mkdir -p ~/kokoro && cd ~/kokoro
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+cd -
+python scripts/generate-voice.py src/episodes/cancel-button/voice.json public/audio/cancel-button-voice ~/kokoro
+npm run cancel:soundtrack
+```
+
+Pour ta propre voix, remplace les fichiers de `public/audio/cancel-button-voice/` par des WAV
+mono 48 kHz 16 bits du même nom, puis lance `npm run cancel:soundtrack`. Pour une version sans
+voix, mets `voiceOver` à `false`.
 
 **Sources.** Accord de 2,5 milliards de dollars entre Amazon et la FTC (septembre 2025, sans
 reconnaissance de faute). Quatre pages, six clics, quinze options et le nom « Iliad » :
@@ -114,4 +136,5 @@ public/            police, son, images : voir public/README.md
 
 - Police Bricolage Grotesque : licence SIL Open Font (`public/fonts/LICENSE-OFL.txt`).
 - Musique : synthétisée par les scripts du dossier `scripts/`, sans aucun échantillon.
+- Voix off : Kokoro-82M, licence Apache 2.0.
 - Remotion : gratuit jusqu'à 3 personnes, licence payante pour les entreprises plus grandes.

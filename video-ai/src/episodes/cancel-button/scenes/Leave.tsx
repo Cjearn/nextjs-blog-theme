@@ -14,7 +14,7 @@ import { Reveal } from "../ui/Reveal";
 import { TrapCard, optionPoint } from "../ui/TrapCard";
 import { uiText } from "../ui/style";
 
-const { pages: pageCues, clicks, summary } = cues.leave;
+const { pages: pageCues, clicks, summary, spoken } = cues.leave;
 const { pages, counters, title, note } = texts.leave;
 
 const optionCues = pages.flatMap((page, p) =>
@@ -44,7 +44,14 @@ const Counter: React.FC<{
   const enter = progress(frame, pageCues[0] - 2 + index * 3, 16, EASE_POP);
   const value = reached(frame, hits);
   const last = hits[value - 1] ?? 0;
-  const bump = value ? 1 - progress(frame, last, 8) : 0;
+  const said = spoken[index];
+  const bump = Math.max(
+    value ? 1 - progress(frame, last, 8) : 0,
+    // Le chiffre réagit quand la voix le prononce
+    frame >= said - 3
+      ? progress(frame, said - 3, 4) * (1 - progress(frame, said + 2, 12)) * 1.6
+      : 0,
+  );
   const color = interpolateColors(t, [0, 1], [colors.plum, colors.blush]);
   const column = safeZone.left + index * 305;
   const row = 450 + index * 335;

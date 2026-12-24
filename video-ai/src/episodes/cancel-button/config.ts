@@ -9,7 +9,7 @@
 export const durations = {
   hook: 4,
   join: 4,
-  leave: 10,
+  leave: 12,
   name: 6,
   trick: 7,
   redesign: 9,
@@ -95,19 +95,20 @@ export const texts = {
     // Exemples de réponses, pour donner envie de commenter
     replies: ["My gym app", "Food delivery", "Airlines"],
     series: "Designed to Trick You",
-    // PLACEHOLDER : à remplacer par ton compte ("" pour masquer)
-    handle: "@youraccount",
+    handle: "@1pauseclub",
   },
 };
 
 /** Moments clés, en images (30 par seconde) depuis le début de leur scène. */
 export const cues = {
-  hook: { clicks: [20, 32, 42, 50, 56, 61, 65], money: 78 },
+  hook: { clicks: [14, 24, 33, 40, 46, 51, 55], money: 66 },
   join: { click: 45 },
   leave: {
     pages: [38, 92, 134, 172],
     clicks: [66, 82, 120, 150, 162, 194],
     summary: 204,
+    // Quand la voix dit « four », « six », « fifteen »
+    spoken: [248, 275, 298],
   },
   name: { name: 60, punchline: 98 },
   trick: { loud: 45, beats: [60, 75, 90], quiet: 112 },
@@ -119,6 +120,31 @@ export const cues = {
     click: 210,
   },
   cta: { click: 75 },
+};
+
+/**
+ * Voix off : image de départ de chaque phrase de voice.json, depuis le début
+ * de la scène. Mettre `voiceOver` à false pour une version sans voix, puis
+ * relancer `npm run cancel:soundtrack`.
+ */
+export const voiceOver = true;
+export const voiceCues: {
+  [scene in keyof typeof durations]: Record<string, number>;
+} = {
+  hook: { hook: 4 },
+  join: { join: 9, clicks: 56 },
+  leave: {
+    leaving: 8,
+    page1: 42,
+    page2: 96,
+    page3: 137,
+    page4: 174,
+    count: 212,
+  },
+  name: { nickname: 10, iliad: 61, war: 98 },
+  trick: { trick: 7, loud: 47, quiet: 113 },
+  redesign: { design: 9, screen: 121, equal: 152, done: 219 },
+  cta: { which: 13, comments: 78 },
 };
 
 export const audioFile: string | null = "audio/cancel-button.wav";

@@ -205,3 +205,18 @@ npm run munchy:cover      # out/feed-munchy-cover.png
 
 Questions, lettres et rythme : `src/episodes/feed-munchy/config.ts`. Phrases :
 `voice.json` à côté, vers `public/audio/feed-munchy-voice`.
+
+## Jeu de pause : Yamal or Mbappé?
+
+`YamalMbappe` (16,8 s, en boucle) : une lampe se balance ; quand elle entre dans
+les pointillés, un avenir du joueur s'affiche pendant 3 images.
+
+```bash
+npm run future:soundtrack # musique et bruitages
+npm run future:render     # out/yamal-mbappe.mp4
+npm run future:cover      # out/yamal-mbappe-cover.png
+```
+
+Mots, ordre et titres : `src/episodes/yamal-mbappe/config.ts`. Illustrations
+(fournies pour l'épisode, agrandies et recomposées) :
+`public/images/yamal-mbappe/<joueur>-<avenir>.jpg`, 540 × 1920.

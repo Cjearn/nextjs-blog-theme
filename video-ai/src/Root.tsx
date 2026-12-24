@@ -25,6 +25,8 @@ import type { AnimalName } from "./episodes/sleepy-zoo/draw";
 import { Card as ZooCard } from "./episodes/sleepy-zoo/Card";
 import { SleepyZoo } from "./episodes/sleepy-zoo/Episode";
 import { zooFontReady } from "./episodes/sleepy-zoo/style";
+import { totalFrames as futureFrames } from "./episodes/yamal-mbappe/config";
+import { YamalMbappe } from "./episodes/yamal-mbappe/Episode";
 import { fontReady } from "./font";
 import { Reel } from "./Reel";
 import { Benefits } from "./scenes/Benefits";
@@ -149,6 +151,13 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={munchyFrames}
       calculateMetadata={waitForZooFont}
       defaultProps={{ platform: "youtube" as const }}
+      {...format}
+    />
+    <Composition
+      id="YamalMbappe"
+      component={YamalMbappe}
+      durationInFrames={futureFrames}
+      calculateMetadata={waitForFont}
       {...format}
     />
   </>

@@ -45,7 +45,10 @@
     "munchy:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-munchy.mts",
     "munchy:render": "remotion render FeedMunchy out/feed-munchy.mp4",
     "munchy:render:short": "remotion render FeedMunchy-Short out/feed-munchy-short.mp4",
-    "munchy:cover": "remotion still FeedMunchy out/feed-munchy-cover.png --frame=6"
+    "munchy:cover": "remotion still FeedMunchy out/feed-munchy-cover.png --frame=6",
+    "future:soundtrack": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-yamal-mbappe.mts",
+    "future:render": "remotion render YamalMbappe out/yamal-mbappe.mp4",
+    "future:cover": "remotion still YamalMbappe out/yamal-mbappe-cover.png --frame=18"
   },
   "allowScripts": {
     "esbuild": false

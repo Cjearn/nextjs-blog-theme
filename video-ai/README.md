@@ -155,3 +155,14 @@ Joueurs, mots secrets, ordre des cartes et textes sont dans
 `src/episodes/sleepy-squad/config.ts` ; les dessins dans `Player.tsx` et les
 gags dans `Card.tsx`. `REVEAL` règle la difficulté : 1 = 3 images, 2 = 5 images.
 Messi sort 2 fois sur 20 : garder la mention « 1 in 10 » exacte si `order` change.
+
+## Jeu interactif pour enfants : Wake up, zoo!
+
+`games/wake-up-zoo/index.html` s'ouvre directement dans un navigateur, sans
+installation. L'enfant touche l'écran quand la balle arrive sur la cloche ; un
+animal se réveille, dit son nom et danse. Anglais et français, sans score ni
+échec. Après des essais ratés, la balle ralentit et une main montre quand toucher.
+
+Animaux, noms et couleurs sont dans `ZOO`, en haut du script. Les phrases sont
+dans `voices.json` ; après un changement, relancer `python generate-voices.py
+<dossier du modèle>` (même installation que « Voix off »).

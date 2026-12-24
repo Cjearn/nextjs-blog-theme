@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wake up, zoo!</title>
+<meta name="claude:search" content="A one-tap timing game for young children. Seven animals sleep in one big bed; the child taps when a swinging ball reaches the bell, and an animal wakes up, says its name and dances while night turns into morning. Spoken in English or French, with no reading needed and no way to lose. Illustrated night garden with a red bed. Also: kids' tap game, animal names game, bell game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1650}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#2f1c69;color:#fff;font:600 18px/1.3 "Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+button{font:inherit;border:0;cursor:pointer;color:var(--ink);background:#fff}
+button:focus-visible{outline:4px solid #ffe14d;outline-offset:4px}
+.small{position:fixed;top:14px;height:52px;min-width:52px;border-radius:26px;padding:0 16px;font-weight:800;box-shadow:0 5px 0 #0003;z-index:5;display:grid;place-items:center}
+#lang{left:16px}#mute{right:16px;padding:0}
+#sky{position:fixed;inset:0 0 auto;height:var(--sky,45%);padding:74px 20px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;pointer-events:none}
+#sky button{pointer-events:auto}
+h1{margin:0;font-weight:800;font-size:clamp(34px,min(11vw,7.5vh),68px);line-height:1;text-shadow:0 4px 0 #2b165066}
+#go{flex:none;width:min(112px,28vh);height:min(112px,28vh);border-radius:50%;background:#ffe14d;box-shadow:0 9px 0 #d79a10;display:grid;place-items:center;animation:beat 1.4s ease-in-out infinite}
+#go:active,#next:active{translate:0 6px;box-shadow:none}
+#go svg,#next svg{width:58%;height:58%}
+#tip{position:fixed;top:20px;left:84px;right:84px;margin:0;text-align:center;font-size:clamp(16px,2.6vh,22px);line-height:1.15;pointer-events:none;text-shadow:0 2px 0 #2b165066}
+#show{position:fixed;inset:0;display:none;z-index:3;overflow:hidden;cursor:pointer}
+#show.on{display:block}
+#show>svg{position:absolute;inset:0;width:100%;height:100%}
+#words{position:absolute;inset:0 0 auto;padding:78px 16px 0;text-align:center;line-height:1}
+#name{font-weight:800;font-size:clamp(46px,min(15vw,11vh),112px)}
+#cry{font-size:clamp(24px,min(7vw,5vh),46px);margin-top:4px}
+#next{position:absolute;right:max(20px,5vw);bottom:max(24px,4vh);width:88px;height:88px;border-radius:50%;box-shadow:0 7px 0 #0003;display:grid;place-items:center}
+[hidden]{display:none!important}
+.breathe{animation:breathe 3.4s ease-in-out infinite}
+.hop{animation:hop .55s ease-out 2}
+.party .awake{animation:hop .7s ease-out infinite}
+.dance{animation:dance .7s ease-in-out infinite}
+.wave{animation:wave .5s ease-in-out infinite alternate;transform-origin:-80px 175px}
+.rays{animation:turn 40s linear infinite}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.ring{animation:ring .7s ease-out;transform-origin:0 -96px}
+.zed{animation:zed 3.2s linear infinite;opacity:0}
+.hand{animation:tap .8s ease-in-out infinite}
+.bit{position:fixed;top:-30px;width:14px;height:20px;border-radius:4px;z-index:2;pointer-events:none;animation:fall linear forwards}
+@keyframes beat{50%{scale:1.07}}
+@keyframes breathe{50%{transform:translateY(7px) scale(1.025)}}
+@keyframes hop{40%{transform:translateY(-46px) rotate(5deg)}}
+@keyframes dance{25%{transform:translateY(-34px) rotate(-6deg)}75%{transform:translateY(-34px) rotate(6deg)}}
+@keyframes wave{to{transform:rotate(-20deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.3)}}
+@keyframes ring{15%{transform:rotate(20deg)}40%{transform:rotate(-15deg)}65%{transform:rotate(9deg)}85%{transform:rotate(-4deg)}}
+@keyframes zed{15%{opacity:1}100%{transform:translate(46px,-150px) scale(1.9);opacity:0}}
+@keyframes tap{50%{transform:translateY(-20px)}}
+@keyframes fall{to{translate:var(--dx) 110vh;rotate:720deg}}
+@media(max-height:480px) and (orientation:landscape){#words{right:58%;padding:92px 0 0 24px}#name{font-size:min(8vw,54px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.bit{display:none}}
+</style>
+</head>
+<body>
+<svg id="stage" role="img" aria-label="Seven animals asleep in a big bed, a swinging ball and a bell"></svg>
+<div id="sky">
+  <h1 id="title">Wake up, zoo!</h1>
+  <button id="go" aria-label="Play"><svg viewBox="0 0 100 100"><path d="M30 16 L84 50 L30 84 Z" fill="#2b1650" stroke="#2b1650" stroke-width="12" stroke-linejoin="round"/></svg></button>
+</div>
+<p id="tip" aria-live="polite" hidden></p>
+<button id="lang" class="small" aria-label="Passer en français">FR</button>
+<button id="mute" class="small" aria-label="Sound" aria-pressed="true"></button>
+<div id="show" role="dialog" aria-labelledby="name">
+  <svg id="big"></svg>
+  <div id="words"><div id="name"></div><div id="cry"></div></div>
+  <button id="next" aria-label="Next"><svg viewBox="0 0 100 100"><path d="M16 50 H80 M54 22 L82 50 L54 78" fill="none" stroke="#2b1650" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<script src="voices.js"></script>
+<script>
+{
+// ---------- Animals and words: change names, colours and sounds here ----------
+const ZOO = {
+  lion:     { bg:['#ff8a3d','#ff9f5c'], ink:'#2b1650', fur:'#ffc65c', dark:'#f0a63a', belly:'#ffe9b8', en:['Lion','Roar!'], fr:['Le lion','Groar !'] },
+  elephant: { bg:['#ff6f9c','#ff8bb0'], ink:'#2b1650', fur:'#a9bbec', dark:'#8c9fd8', belly:'#cfdaf8', en:['Elephant','Pawoo!'], fr:["L'éléphant",'Pouet !'] },
+  monkey:   { bg:['#ffd23f','#ffdf70'], ink:'#2b1650', fur:'#96593a', dark:'#7b452b', belly:'#f3c79b', en:['Monkey','Ooh ooh, ah ah!'], fr:['Le singe','Hou hou, ha ha !'] },
+  panda:    { bg:['#35b56a','#50c580'], ink:'#ffffff', fur:'#ffffff', dark:'#dcdcee', belly:'#ffffff', en:['Panda','Munch, munch!'], fr:['Le panda','Miam, miam !'] },
+  frog:     { bg:['#2f9be8','#51aff0'], ink:'#ffffff', fur:'#7ed348', dark:'#5eb531', belly:'#dcf5a6', en:['Frog','Ribbit, ribbit!'], fr:['La grenouille','Croâ, croâ !'] },
+  rabbit:   { bg:['#e8473f','#f0645c'], ink:'#ffffff', fur:'#f7e6de', dark:'#e3c8bd', belly:'#ffffff', en:['Rabbit','Hop, hop, hop!'], fr:['Le lapin','Hop, hop, hop !'] },
+  unicorn:  { bg:['#8a4be0','#9d66ea'], ink:'#ffffff', fur:'#fdf4ff', dark:'#e2cdf5', belly:'#ffffff', en:['Unicorn','Wow!'], fr:['La licorne','Oh !'] },
+};
+const IDS = Object.keys(ZOO);
+const TEXT = {
+  en: { title:'Wake up, zoo!', end:'Good morning!', tip:'Tap when the ball hits the bell', other:'FR', to:'Passer en français', play:'Play', again:'Play again', next:'Next', sound:'Sound' },
+  fr: { title:'Debout, le zoo !', end:'Bonjour !', tip:'Touche quand la balle arrive sur la cloche', other:'EN', to:'Switch to English', play:'Jouer', again:'Rejouer', next:'Suivant', sound:'Son' },
+};
+const INK = '#2b1650';
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const keep = { get(k){ try { return localStorage.getItem('zoo-' + k) } catch { return null } }, set(k,v){ try { localStorage.setItem('zoo-' + k, v) } catch {} } };
+
+// ---------- Drawing ----------
+let uid = 0;
+const ell = (x,y,rx,ry,f,more='') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${more}/>`;
+const line = (d,c,w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// A form with a shadow plane on its lower right side
+const form = (d,f,shade) => { const id = 'c' + ++uid; return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${shade}"/><g clip-path="url(#${id})"><path d="${d}" fill="${f}" transform="translate(-16 -13)"/></g>` };
+const HEAD = 'M-112 0 C-112 -66 -66 -100 0 -100 C66 -100 112 -66 112 0 C112 64 66 98 0 98 C-66 98 -112 64 -112 0 Z';
+
+const eyes = (mood, x=44, y=-10) => [-1,1].map(s => {
+  const cx = s*x;
+  return mood === 'awake' || (mood === 'peek' && s === 1)
+    ? ell(cx,y,19,23,INK) + `<circle cx="${cx-6}" cy="${y-8}" r="7.5" fill="#fff"/><circle cx="${cx+6}" cy="${y+9}" r="3.5" fill="#fff"/>`
+    : line(`M${cx-20} ${y} C${cx-10} ${y+15} ${cx+10} ${y+15} ${cx+20} ${y}`, INK, 8);
+}).join('');
+const mouth = (mood, y=44, w=30) => mood === 'awake'
+  ? `<path d="M${-w} ${y} C${-w*.4} ${y+9} ${w*.4} ${y+9} ${w} ${y} C${w} ${y+34} ${w*.5} ${y+44} 0 ${y+44} C${-w*.5} ${y+44} ${-w} ${y+34} ${-w} ${y} Z" fill="#8c1d3f"/>` + ell(0,y+34,w*.55,9,'#ff7f93')
+  : mood === 'peek' ? line(`M${-w*.6} ${y+8} C-6 ${y+20} 10 ${y+18} ${w*.7} ${y+2}`, INK, 7)
+  : ell(0,y+14,9,8,'#8c1d3f');
+const cheeks = (y=30,x=74) => ell(-x,y,17,11,'#ff6b7f','opacity=".45"') + ell(x,y,17,11,'#ff6b7f','opacity=".45"');
+const nose = (y=22,c=INK) => `<path d="M-15 ${y-8} C-6 ${y-13} 6 ${y-13} 15 ${y-8} C14 ${y+2} 5 ${y+9} 0 ${y+9} C-5 ${y+9} -14 ${y+2} -15 ${y-8} Z" fill="${c}"/>`;
+
+const head = (id, mood) => {
+  const { fur, dark } = ZOO[id], up = mood === 'awake';
+  const skull = form(HEAD, fur, dark);
+  switch (id) {
+    case 'lion': {
+      const mane = (r,k,c) => Array.from({length:14},(_,i) => { const a = i/14*Math.PI*2; return `<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r*.95).toFixed(1)}" r="${k}" fill="${c}"/>` }).join('');
+      return mane(112,42,'#c94f1e') + mane(100,38,'#e56c2c') + `<g transform="scale(.9)">` + ell(-84,-78,28,28,fur) + ell(84,-78,28,28,dark) + ell(-84,-76,14,14,'#e56c2c') + ell(84,-76,14,14,'#e56c2c') + skull + ell(-26,38,36,28,'#fff3d2') + ell(26,38,36,28,'#fff3d2') + eyes(mood) + cheeks() + nose(18) + mouth(mood,46) + `</g>`;
+    }
+    case 'elephant': return [-1,1].map(s => `<g transform="translate(${s*118} -4) rotate(${s*(up?-8:10)})">` + ell(s*22,0,70,88,s<0?fur:dark) + ell(s*24,6,46,62,'#ff9fb6') + '</g>').join('') + skull + eyes(mood,50,-18) + cheeks(24,78) + (up ? mouth(mood,46,24) + line('M0 18 C-4 66 -52 84 -80 62 C-98 48 -104 30 -108 12', dark, 42) + line('M0 14 C-4 62 -50 79 -79 59 C-96 46 -103 29 -108 12', fur, 34) : line('M0 14 C4 60 -4 84 26 88', dark, 42) + line('M-2 12 C2 58 -6 80 24 85', fur, 34)) + line('M-10 30 H8 M-10 46 H8', dark, 5);
+    case 'monkey': return [-1,1].map(s => ell(s*114,2,36,38,s<0?fur:dark) + ell(s*114,4,21,23,'#f3c79b')).join('') + skull + line('M-14 -96 C-20 -122 4 -128 6 -112 M4 -96 C10 -118 28 -114 24 -102', dark, 10) + `<path d="M0 -36 C-18 -66 -86 -58 -82 -6 C-80 14 -66 18 -72 40 C-70 78 -34 90 0 90 C34 90 70 78 72 40 C66 18 80 14 82 -6 C86 -58 18 -66 0 -36 Z" fill="#f3c79b"/>` + eyes(mood,42,-10) + cheeks(30,58) + line('M-8 24 v1 M8 24 v1', '#7b452b', 9) + mouth(mood,42);
+    case 'panda': return ell(-82,-82,37,37,INK) + ell(82,-82,37,37,INK) + skull + `<ellipse cx="-48" cy="-8" rx="31" ry="38" fill="${INK}" transform="rotate(24 -48 -8)"/><ellipse cx="48" cy="-8" rx="31" ry="38" fill="${INK}" transform="rotate(-24 48 -8)"/>` + [-1,1].map(s => up || (mood==='peek' && s===1) ? ell(s*45,-10,17,19,'#fff') + ell(s*43,-8,10,13,INK) + `<circle cx="${s*43-3}" cy="-13" r="4" fill="#fff"/>` : line(`M${s*46-15} -8 C${s*46-6} 3 ${s*46+6} 3 ${s*46+15} -8`,'#fff',6)).join('') + cheeks(38,76) + nose(26) + mouth(mood,46,26);
+    case 'frog': return [-1,1].map(s => { const open = up || (mood==='peek' && s===1), x = s*58; return ell(x,-82,42,40,s<0?fur:dark) + (open ? ell(x,-84,29,29,'#fff') + ell(x,-82,16,19,INK) + `<circle cx="${x-5}" cy="-90" r="6" fill="#fff"/>` : line(`M${x-22} -82 C${x-10} -68 ${x+10} -68 ${x+22} -82`,INK,8)) }).join('') + form('M-124 8 C-124 -52 -70 -78 0 -78 C70 -78 124 -52 124 8 C124 66 70 94 0 94 C-70 94 -124 66 -124 8 Z',fur,dark) + line('M-9 -20 v1 M9 -20 v1',dark,9) + cheeks(12,88) + mouth(mood,18,up?66:40) + ell(-34,-52,13,8,dark) + ell(8,-62,9,6,dark);
+    case 'rabbit': return [-1,1].map(s => `<g transform="translate(${s*44} -78) rotate(${s*(up ? 10 : s>0 ? 74 : 16)})">` + ell(0,-66,30,82,s<0?fur:dark) + ell(0,-62,15,60,'#ffa9b8') + '</g>').join('') + skull + eyes(mood) + cheeks() + nose(18,'#ff6b8a') + mouth(mood,38,26) + (up ? '<path d="M-14 43 H14 V58 C14 64 1 64 0 59 C-1 64 -14 64 -14 58 Z" fill="#fff"/>' : '');
+    case 'unicorn': return [['#ff5d8f',-112,-30],['#ffb52e',-124,18],['#38c6c0',-110,64],['#ff5d8f',112,-30],['#ffb52e',124,18],['#38c6c0',110,64]].map(([c,x,y]) => ell(x,y,34,38,c)).join('') + [-1,1].map(s => `<path d="M${s*92} -58 C${s*104} -108 ${s*92} -128 ${s*84} -134 C${s*56} -118 ${s*46} -96 ${s*46} -80 Z" fill="${s<0?fur:dark}"/>`).join('') + `<path d="M-23 -88 L4 -192 L25 -88 Z" fill="#ffd23f"/><path d="M4 -192 L25 -88 H8 Z" fill="#eda51a"/>` + line('M-15 -112 L20 -120 M-7 -140 L14 -147','#fff3b0',7) + skull + ell(-40,-88,34,25,'#ff5d8f') + ell(4,-94,34,25,'#ffb52e') + ell(46,-86,32,24,'#38c6c0') + eyes(mood) + cheeks() + line('M-9 28 v1 M9 28 v1',dark,9) + mouth(mood,44);
+  }
+};
+
+const PROP = {
+  lion: `<path d="M-52 24 L-62 -40 L-28 -12 L0 -58 L28 -12 L62 -40 L52 24 Z" fill="#ffe14d"/><path d="M0 24 V-58 L28 -12 L62 -40 L52 24 Z" fill="#f2b91f"/><circle cx="0" cy="4" r="10" fill="#e8473f"/>`,
+  elephant: ['-40 -30','0 -64','42 -34','4 -4'].map((p,i) => `<path transform="translate(${p}) scale(${i%2?1:.75})" d="M0 -30 C18 -4 22 6 22 14 A22 22 0 0 1 -22 14 C-22 6 -18 -4 0 -30 Z" fill="#7fe0ff"/>`).join(''),
+  monkey: `<path d="M-34 -72 C-60 0 -20 54 54 50 C62 42 58 32 48 30 C8 24 -14 -10 -14 -70 Z" fill="#fff16b"/><path d="M-26 -30 C-22 14 6 44 54 50 C62 42 58 32 48 30 C8 24 -10 0 -14 -40 Z" fill="#f2b91f"/><path d="M-36 -86 H-12 V-66 H-36 Z" fill="#7b452b"/>`,
+  panda: `<path d="M-12 -96 H12 V70 H-12 Z" fill="#bff08a"/><path d="M2 -96 H12 V70 H2 Z" fill="#8fce54"/><path d="M-14 -44 H14 M-14 14 H14" stroke="#4d8f2c" stroke-width="7"/><path d="M10 -40 C40 -84 78 -76 84 -72 C70 -40 40 -30 10 -40 Z M-10 16 C-36 -20 -70 -14 -78 -10 C-64 18 -36 26 -10 16 Z" fill="#bff08a"/>`,
+  frog: `<circle r="24" fill="${INK}"/>` + ell(-20,-24,26,14,'#fff','opacity=".85" transform="rotate(30 -20 -24)"') + ell(20,-24,26,14,'#fff','opacity=".85" transform="rotate(-30 20 -24)"') + '<circle cx="-8" cy="4" r="5" fill="#fff"/><circle cx="9" cy="4" r="5" fill="#fff"/>',
+  rabbit: `<path d="M-30 -34 C-34 20 -8 74 0 84 C8 74 34 20 30 -34 C16 -52 -16 -52 -30 -34 Z" fill="#ff9a2e"/><path d="M4 -46 C18 -46 26 -40 30 -34 C34 20 8 74 0 84 C14 40 14 -10 4 -46 Z" fill="#e97a10"/>` + line('M0 -46 C-6 -76 -28 -86 -34 -88 M0 -46 C0 -84 6 -96 8 -100 M0 -46 C10 -70 30 -78 38 -80','#7ed348',13),
+  unicorn: `<path d="M0 -62 L18 -20 L62 -18 L28 10 L40 54 L0 30 L-40 54 L-28 10 L-62 -18 L-18 -20 Z" fill="#ffe14d" stroke="#ffe14d" stroke-width="10" stroke-linejoin="round"/>`,
+};
+
+const whole = id => {
+  const { fur, dark, belly } = ZOO[id], limb = id === 'panda' ? INK : fur, limb2 = id === 'panda' ? INK : dark;
+  return ell(0,372,170,20,'#2b165033') + ell(-56,342,50,32,limb) + ell(56,342,50,32,limb2)
+    + `<g class="wave">` + line('M-80 175 L-186 82', limb, 54) + '</g>'
+    + `<g transform="translate(202 28) scale(.88)">${PROP[id]}</g>` + line('M80 175 L190 92', limb2, 54)
+    + form('M-112 220 C-112 130 -70 84 0 84 C70 84 112 130 112 220 C112 310 70 352 0 352 C-70 352 -112 310 -112 220 Z', fur, dark)
+    + ell(0,240,66,82,belly) + head(id,'awake');
+};
+
+// ---------- Scene ----------
+const stage = $('stage');
+let W, H, S, bed, slots = [], bell, wide;
+const mix = (a,b,t) => { const n = c => [1,3,5].map(i => parseInt(c.slice(i,i+2),16)), p = n(a), q = n(b); return `rgb(${p.map((v,i) => Math.round(v+(q[i]-v)*t))})` };
+// Night, sunrise, morning
+const DAWN = { s1:['#2f1c69','#7c55c4','#39b4f0'], s2:['#c2508a','#ffa877','#ffe9b0'], h1:['#7d3c86','#e2748c','#a6dc8a'], h2:['#5a2d7b','#a8508f','#6fc766'], h3:['#43246d','#6d3a80','#3fa653'] };
+
+let game = { state:'start', awake:[], queue:[] };
+let mood = 'asleep', dawn = 0, phase = 0, misses = 0, everHit = false;
+
+const build = () => {
+  const vw = innerWidth, vh = innerHeight, tall = Math.min(vw/800, vh/1180), flat = Math.min(vw/1120, vh/960);
+  wide = flat > tall; S = Math.max(tall, flat); W = vw/S; H = vh/S;
+  const rows = wide ? [4,3] : [2,3,2], bw = wide ? 1060 : 764, gap = 205, slot = wide ? 254 : 246;
+  const top = H - (130 + (rows.length-1)*gap + 75 + 120), x0 = W/2 - bw/2, x1 = W/2 + bw/2;
+  bed = { top }; bell = { x: W/2, y: top - 138, L: 640 };
+  document.documentElement.style.setProperty('--sky', (top-30)*S + 'px');
+  const hill = (y,a,b,k) => `<path class="${k}" d="M0 ${y} C${W*.2} ${y-a} ${W*.35} ${y-a} ${W*.55} ${y} S${W*.85} ${y+b} ${W} ${y-b} V${H} H0 Z"/>`;
+  const stars = Array.from({length:34},(_,i) => `<circle cx="${(Math.sin(i*78.2)*4375.5%1+1)%1*W}" cy="${(Math.sin(i*12.9)*9758.5%1+1)%1*top*.95}" r="${2.5+i%3*1.6}"/>`).join('');
+  const tree = (x,y,k) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="h3" d="M-16 0 H16 V-90 H-16 Z"/><circle class="h2" cy="-150" r="86"/><circle class="h2" cx="-60" cy="-104" r="56"/><circle class="h3" cx="54" cy="-108" r="58"/></g>`;
+  let out = `<defs><linearGradient id="air" x2="0" y2="1"><stop id="s1"/><stop id="s2" offset="1"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#air)"/><g id="stars" fill="#fff">${stars}</g>
+  <g id="moon" transform="translate(${W*.13} ${wide ? Math.max(170,top*.4) : top*.56}) scale(${wide?1:.8})"><circle r="112" fill="#fff6cf" opacity=".12"/><path d="M26 -74 A78 78 0 1 0 74 42 A64 64 0 1 1 26 -74 Z" fill="#fff6cf"/></g>
+  <g id="sun"><circle r="150" fill="#fff6a8" opacity=".45"/><circle r="100" fill="#ffd93b"/></g>
+  ${hill(top+60,150,60,'h1')}${tree(W*.07,top+110,1.15)}${tree(W*.93,top+90,1)}${hill(top+170,90,-50,'h2')}<rect class="h3" y="${H-200}" width="${W}" height="200"/>`;
+  // Headboard
+  out += `<path d="M${x0-14} ${H} V${top+80} C${x0-14} ${top+10} ${x0+30} ${top-22} ${x0+100} ${top-22} H${x1-100} C${x1-30} ${top-22} ${x1+14} ${top+10} ${x1+14} ${top+80} V${H} Z" fill="#c4312c"/><path d="M${x0-14} ${H} V${top+80} C${x0-14} ${top+10} ${x0+30} ${top-22} ${x0+100} ${top-22} H${x1-124} C${x1-54} ${top-22} ${x1-10} ${top+10} ${x1-10} ${top+80} V${H} Z" fill="#ee5148"/><circle cx="${x0+4}" cy="${top}" r="30" fill="#ffd93b"/><circle cx="${x1-4}" cy="${top}" r="30" fill="#ffd93b"/>`;
+  // Rows of sleepers, each tucked under its own fold of blanket
+  slots = []; let n = 0;
+  const place = wide ? ['lion','elephant','rabbit','monkey','frog','unicorn','panda'] : ['elephant','rabbit','lion','unicorn','monkey','frog','panda'];
+  rows.forEach((count,r) => {
+    const y = top + 130 + r*gap;
+    const xs = Array.from({length:count},(_,i) => W/2 + (i-(count-1)/2)*slot);
+    xs.forEach(x => out += `<rect x="${x-124}" y="${y-84}" width="248" height="190" rx="70" fill="#d9d3f2"/><rect x="${x-124}" y="${y-84}" width="234" height="178" rx="66" fill="#fbf8ff"/>`);
+    xs.forEach((x,i) => { const id = place[n++]; slots.push({id,x,y}); out += `<g transform="translate(${x} ${y}) rotate(${[-4,5,-3,4][i]}) scale(${id==='elephant'?.78:.86})"><g id="a-${id}" data-id="${id}"></g></g>` });
+    const by = y + 74, w3 = (x1-x0)/3, wave = `M${x0} ${by+14} c${w3*.3} -34 ${w3*.7} -34 ${w3} 0 s${w3*.7} 30 ${w3} 0 s${w3*.7} -34 ${w3} 0`, blue = ['#1aa39d','#22b8b0','#34cbc1'][r + 3 - rows.length];
+    out += `<path d="${wave} V${H} H${x0} Z" fill="${blue}"/>`;
+    for (let i = 0; i < 9; i++) { const px = x0 + 60 + i*(x1-x0-120)/8, py = by + 74 + (i%2)*46; if (r === rows.length-1) out += `<circle cx="${px}" cy="${py}" r="17" fill="${i%3?'#ffffff':'#ffd93b'}" opacity=".85"/>` }
+    out += line(wave,'#d9d3f2',34).replace('<path','<path transform="translate(0 7)"') + line(wave,'#ffffff',30);
+  });
+  out += `<rect x="${x0-24}" y="${H-46}" width="${bw+48}" height="80" rx="26" fill="#c4312c"/>`;
+  out += `<g id="zeds" fill="#fff" font-family="Baloo 2,sans-serif" font-weight="800" font-size="44">${slots.map((s,i) => `<g id="z-${s.id}" transform="translate(${s.x+58} ${s.y-70})"><text class="zed" style="animation-delay:${-i*1.3}s">Z</text></g>`).join('')}</g>`;
+  // Bell, ball and helping hand
+  out += `<g id="kit"><path d="M${bell.x} -20 V${bell.y-84}" stroke="#ffffff66" stroke-width="6"/><g transform="translate(${bell.x} ${bell.y})"><circle id="glow" r="150" fill="#fff6a8" opacity="0"/><g id="bell"><circle cy="80" r="21" fill="#c4312c"/><path d="M0 -96 C60 -96 68 -32 75 24 C77 44 90 54 98 74 H-98 C-90 54 -77 44 -75 24 C-68 -32 -60 -96 0 -96 Z" fill="#ffd93b"/><path d="M0 -96 C60 -96 68 -32 75 24 C77 44 90 54 98 74 H34 C44 10 40 -60 0 -96 Z" fill="#f0ae1d"/>${line('M-44 20 C-42 -20 -36 -48 -22 -62','#fff3b0',11)}</g></g>
+  <g id="ball"><path d="M0 -${bell.L} V0" stroke="#fff" stroke-width="8"/><circle r="60" fill="#e0356b"/><path d="M-60 0 A60 60 0 0 1 40 -45 C20 -10 -20 14 -58 14 Z" fill="#ff5d8f"/><path d="M-57 18 C-14 20 30 -6 48 -36 L58 -16 C36 18 -8 44 -48 36 Z" fill="#fff"/><circle cx="-24" cy="-30" r="10" fill="#fff" opacity=".8"/></g>
+  <g transform="translate(${bell.x+118} ${bell.y+62})"><g id="hand" class="hand" visibility="hidden"><path d="M-46 -52 C-58 -66 -36 -84 -24 -70 L10 -30 C16 -44 34 -44 38 -30 C48 -40 64 -34 64 -20 C76 -24 86 -14 84 0 L78 40 C74 70 40 84 14 70 L-28 40 C-44 26 -26 8 -10 18 Z" fill="#fff" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/></g></g></g>`;
+  stage.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  stage.innerHTML = out;
+  paintZoo(); paintSky(); moveBall();
+};
+
+const paint = id => {
+  const g = $('a-' + id), up = game.awake.includes(id), m = up ? 'awake' : mood;
+  $('z-' + id).style.display = m === 'asleep' ? '' : 'none';
+  if (g.dataset.m === m) return;
+  g.dataset.m = m;
+  g.setAttribute('class', up ? 'awake' : m === 'asleep' ? 'breathe' : '');
+  g.style.animationDelay = `${-(IDS.indexOf(id)*.47)}s`;
+  g.innerHTML = head(id, m);
+};
+const paintZoo = () => IDS.forEach(paint);
+const paintSky = () => {
+  for (const k in DAWN) { const [a,b,d] = DAWN[k], c = dawn < .5 ? mix(a,b,dawn*2) : mix(b,d,dawn*2-1); if (k[0] === 's') $(k).setAttribute('stop-color', c); else stage.querySelectorAll('.' + k).forEach(e => e.setAttribute('fill', c)) }
+  $('stars').setAttribute('opacity', Math.max(0, 1 - dawn*1.5));
+  $('moon').setAttribute('opacity', Math.max(0, 1 - dawn*1.3));
+  $('sun').setAttribute('transform', `translate(${W*.86} ${bed.top + 420 - dawn*(420 + bed.top*(wide ? .6 : .4))})`);
+};
+const SWING = .56;
+const lean = () => -Math.cos(phase);              // -1 left … 0 on the bell … 1 right
+const reach = () => Math.min(.62, .42 + misses*.06); // how near counts as a hit
+const moveBall = () => {
+  $('ball').setAttribute('transform', `translate(${bell.x} ${bell.y - bell.L}) rotate(${-lean()*SWING*180/Math.PI}) translate(0 ${bell.L})`);
+  const near = Math.abs(lean()) < reach();
+  $('glow').setAttribute('opacity', game.state === 'play' && near ? .5 : 0);
+  $('hand').setAttribute('visibility', game.state === 'play' && near && (!everHit || misses > 2) ? 'visible' : 'hidden');
+};
+
+// ---------- Sound ----------
+let ac, out, on = keep.get('sound') !== 'off', lang = keep.get('lang') || ((navigator.language || 'en').startsWith('fr') ? 'fr' : 'en'), talking;
+const clips = {};
+const unlock = () => {
+  if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ac = new AC(); out = ac.createGain(); out.gain.value = on ? 1 : 0; out.connect(ac.destination) }
+  if (ac.state !== 'running') ac.resume().catch(() => {});
+};
+const note = (hz, at=0, len=.5, vol=.2, type='sine', to) => {
+  if (!ac) return;
+  const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(hz, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t+len);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+.008); g.gain.exponentialRampToValueAtTime(.0001, t+len);
+  o.connect(g).connect(out); o.start(t); o.stop(t+len+.02);
+};
+const ding = () => [[1046,.26],[2093,.12],[2794,.07],[4400,.03]].forEach(([f,v]) => { note(f,0,1.3,v); note(f,.13,1.1,v*.7) });
+const boing = () => { note(170,0,.32,.22,'triangle',330); note(330,.16,.24,.12,'triangle',190) };
+const tune = (notes,step=.12) => notes.forEach((f,i) => note(f,i*step,.4,.13,'triangle'));
+const say = async key => {
+  if (!ac || !window.VOICES) return;
+  const id = lang + '-' + key, src = VOICES[id];
+  if (!src) return;
+  const turn = say.turn = (say.turn || 0) + 1;
+  try {
+    clips[id] ??= await ac.decodeAudioData(Uint8Array.from(atob(src), c => c.charCodeAt(0)).buffer);
+    if (turn !== say.turn) return;
+    try { talking?.stop() } catch {}
+    talking = ac.createBufferSource(); talking.buffer = clips[id]; talking.connect(out); talking.start();
+  } catch {}
+};
+
+// ---------- Game ----------
+let timer, idle;
+const later = (f,ms) => { clearTimeout(timer); timer = setTimeout(f,ms) };
+const words = () => {
+  const t = TEXT[lang], end = game.state === 'end';
+  document.documentElement.lang = lang;
+  $('title').textContent = end ? t.end : t.title;
+  $('go').setAttribute('aria-label', end ? t.again : t.play);
+  $('tip').textContent = t.tip; $('lang').textContent = t.other; $('lang').setAttribute('aria-label', t.to); $('next').setAttribute('aria-label', t.next);
+  $('mute').setAttribute('aria-label', t.sound); $('mute').setAttribute('aria-pressed', on);
+  $('mute').innerHTML = `<svg width="30" height="30" viewBox="0 0 30 30"><path d="M4 11 H9 L16 5 V25 L9 19 H4 Z" fill="${INK}"/>${on ? line('M20 11 C22 13 22 17 20 19 M23.5 7.5 C27.5 11.5 27.5 18.5 23.5 22.5',INK,2.6) : line('M20 12 L26 18 M26 12 L20 18',INK,2.8)}</svg>`;
+  const a = ZOO[game.shown]; if (a) { $('name').textContent = a[lang][0]; $('cry').textContent = a[lang][1] }
+};
+const view = () => {
+  const s = game.state;
+  $('sky').hidden = s === 'play' || s === 'show';
+  $('tip').hidden = s !== 'play';
+  $('kit').style.display = s === 'end' || s === 'start' ? 'none' : '';
+  stage.classList.toggle('party', s === 'end');
+  $('show').classList.toggle('on', s === 'show');
+  words();
+};
+const start = () => {
+  unlock();
+  const q = IDS.filter(i => i !== 'unicorn').sort(() => Math.random() - .5);
+  game = { state:'play', awake:[], queue:[...q,'unicorn'] };
+  mood = 'asleep'; misses = 0; phase = 0;
+  document.querySelectorAll('.bit').forEach(b => b.remove());
+  paintZoo(); view(); say('intro');
+};
+const tapBell = () => {
+  const d = Math.abs(lean());
+  if (d < reach()) {
+    everHit = true; misses = 0;
+    const id = game.queue.shift();
+    game.awake.push(id); game.state = 'wake'; game.shown = id;
+    $('bell').setAttribute('class',''); void $('bell').getBoundingClientRect(); $('bell').setAttribute('class','ring');
+    ding(); paintZoo(); $('a-' + id).classList.add('hop');
+    later(() => reveal(id), 750);
+  } else {
+    misses++; boing();
+    mood = 'peek'; paintZoo();
+    if (misses % 2) say('close');
+    clearTimeout(idle); idle = setTimeout(() => { mood = 'asleep'; paintZoo() }, 800);
+  }
+};
+const drawBig = () => {
+  const a = ZOO[game.shown]; if (!a) return;
+  const vw = innerWidth, vh = innerHeight, k = Math.min(vw/560, vh*.56/600), cy = vh*.97 - 392*k - Math.max(0, vh*.78 - 600*k)*.35;
+  const R = Math.hypot(vw,vh);
+  const rays = Array.from({length:12},(_,i) => { const p = i/12*Math.PI*2, q = p + Math.PI/12; return `M0 0 L${R*Math.cos(p)} ${R*Math.sin(p)} L${R*Math.cos(q)} ${R*Math.sin(q)} Z` }).join('');
+  $('show').style.background = a.bg[0]; $('words').style.color = a.ink;
+  $('big').setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+  $('big').innerHTML = `<g transform="translate(${vw/2} ${cy+80*k})"><path class="rays" d="${rays}" fill="${a.bg[1]}"/></g><g transform="translate(${vw/2} ${cy}) scale(${k})"><g class="pop"><g id="star">${whole(game.shown)}</g></g></g>`;
+};
+const dance = () => { const s = $('star'); if (!s) return; s.setAttribute('class','dance'); clearTimeout(idle); idle = setTimeout(() => s.setAttribute('class',''), 2100) };
+const reveal = id => {
+  game.state = 'show'; game.shown = id; drawBig(); view(); dance();
+  tune([523,659,784,1046]); say(id); later(proceed, 7000);
+};
+const proceed = () => {
+  clearTimeout(timer); if (game.state !== 'show') return;
+  if (game.queue.length) { game.state = 'play'; mood = 'asleep'; paintZoo(); view(); return }
+  game.state = 'end'; paintZoo(); view(); say('end'); tune([523,659,784,1046,784,1046,1318],.15); confetti();
+};
+const confetti = () => { if (calm) return; for (let i = 0; i < 60; i++) { const b = document.createElement('i'); b.className = 'bit'; b.style.cssText = `left:${Math.random()*100}%;background:${['#ff5d8f','#ffd93b','#fff','#34cbc1','#8a4be0'][i%5]};--dx:${Math.random()*160-80}px;animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${Math.random()*1.6}s`; b.onanimationend = () => b.remove(); document.body.append(b) } };
+const greet = id => { const g = $('a-' + id); note(440+IDS.indexOf(id)*60,0,.25,.16,'triangle',880); say(id); g.style.animationDelay = '0s'; g.classList.remove('hop'); void g.getBoundingClientRect(); g.classList.add('hop') };
+
+stage.addEventListener('pointerdown', e => {
+  unlock();
+  const id = e.target.closest('[data-id]')?.dataset.id;
+  if (id && game.awake.includes(id) && (game.state === 'play' || game.state === 'end')) return greet(id);
+  if (game.state === 'play') tapBell();
+});
+addEventListener('keydown', e => {
+  if (e.repeat || (e.key !== ' ' && e.key !== 'Enter') || e.target.closest('button')) return;
+  e.preventDefault(); unlock();
+  if (game.state === 'play') tapBell(); else if (game.state === 'show') proceed(); else if (game.state !== 'wake') start();
+});
+$('show').addEventListener('pointerdown', e => { if (e.target.closest('button')) return; unlock(); dance(); say(game.shown); later(proceed, 7000) });
+$('next').addEventListener('click', proceed);
+$('go').addEventListener('click', () => { $('go').blur(); start() });
+$('lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; keep.set('lang',lang); $('lang').blur(); words(); unlock(); if (game.state === 'show') say(game.shown); else if (game.state === 'play') say('intro') });
+$('mute').addEventListener('click', () => { on = !on; keep.set('sound', on ? 'on' : 'off'); unlock(); if (out) out.gain.value = on ? 1 : 0; $('mute').blur(); words() });
+$('lang').style.zIndex = $('mute').style.zIndex = 5;
+addEventListener('resize', () => { build(); view(); if (game.state === 'show') drawBig() });
+
+let last = 0;
+const loop = now => {
+  const dt = Math.min(.05, (now - last)/1000 || 0); last = now;
+  if (game.state === 'play' || game.state === 'wake') {
+    const before = Math.sign(lean());
+    const half = 1.75 - game.awake.length*.08 + Math.min(4,misses)*.12; // seconds from one side to the other
+    phase += dt*Math.PI/half; moveBall();
+    if (game.state === 'play' && before !== Math.sign(lean())) note([523,587,659,784][Math.floor(phase/Math.PI)%4],0,.35,.06);
+  }
+  const goal = game.awake.length/7;
+  if (Math.abs(goal - dawn) > .002) { dawn += (goal - dawn)*Math.min(1, dt*2); paintSky() }
+  requestAnimationFrame(loop);
+};
+const boot = old => {
+  if (old?.queue && Array.isArray(old.awake)) { game = old; if (game.state === 'wake' || game.state === 'show') game.state = game.queue.length ? 'play' : 'end' }
+  build(); view(); requestAnimationFrame(loop);
+};
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => game);
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body>
+</html>

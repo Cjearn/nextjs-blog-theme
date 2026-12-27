@@ -1,0 +1,26 @@
+﻿code;produit ou service;prix juste bas (DH);prix juste haut (DH);a verifier en priorite;VOTRE prix bas;VOTRE prix haut;prix annonce aux touristes
+djellaba;"Djellaba en coton";250;400;;;;
+djellaba-wool;"Djellaba en laine ou faite main";800;1500;;;;
+babouches;"Babouches";80;200;;;;
+bag;"Sac en cuir";300;600;;;;
+lantern;"Lanterne en laiton";150;500;;;;
+rug;"Tapis noué main, au m²";800;2500;OUI;;;
+tagine-dish;"Plat à tagine en terre cuite";20;50;OUI;;;
+argan;"Huile d'argan, 100 ml";100;250;OUI;;;
+taxi-day;"Petit taxi en ville, le jour";15;30;;;;
+taxi-night;"Petit taxi en ville, la nuit";25;45;;;;
+airport-day;"Aéroport de Marrakech à la médina, jour";70;150;;;;
+airport-night;"Aéroport de Marrakech à la médina, nuit";105;200;;;;
+essaouira;"Voiture privée, Marrakech à Essaouira";600;900;;;;
+intercity;"Train ou car entre deux villes";80;300;OUI;;;
+juice;"Jus d'orange frais";5;10;;;;
+tea;"Thé à la menthe";10;25;;;;
+snack;"Sandwich ou snack de rue";10;50;;;;
+tagine;"Tagine au restaurant local";40;90;;;;
+dinner;"Dîner complet dans un riad";200;350;;;;
+hammam;"Hammam public avec gommage";50;150;;;;
+spa;"Hammam de spa";200;800;;;;
+henna;"Petit dessin au henné";30;50;OUI;;;
+cooking;"Cours de cuisine";300;700;;;;
+daytrip;"Excursion d'un jour en groupe (Ourika, Agafay, Essaouira)";140;650;;;;
+desert;"Sahara, 3 jours, minibus partagé";700;1300;;;;

@@ -36,7 +36,7 @@ function verdict() {
     <div class="scale" style="--a:${pc(lo)};--b:${pc(hi)};--c:${pc(hi * 1.5)}"><em style="${m > 55 ? 'right:' + (100 - m) : 'left:' + m}%">${mad(p)}</em><i style="left:${m}%"></i><span style="left:0">${t('usual')}${colon()}${mad(lo)} – ${mad(hi)}</span></div>
     <p><b>${home(lo)} – ${home(hi)}</b>${it.pp ? ' ' + t('pp') : ''}</p>`;
     if (it.fix) o += `<p class="note">${t('fixed')}</p>`;
-    else if (v !== 'low') { const a = offer(p, it.p), top = Math.min(hi, p), aim = Math.max(a, Math.min((lo + hi) / 2, p * 0.85)); o += `<div class="steps">${[['start', a], ['aim', aim], ['stop', top]].map(([k, n]) => `<div><small>${t(k)}</small><b>${mad(n)}</b><small>${home(n)}</small></div>`).join('')}</div>`; }
+    else if (p >= lo) { const a = offer(p, it.p), top = Math.min(hi, p), aim = Math.max(a, Math.min((lo + hi) / 2, p * 0.85)); o += `<div class="steps">${[['start', a], ['aim', aim], ['stop', top]].map(([k, n]) => `<div><small>${t(k)}</small><b>${mad(n)}</b><small>${home(n)}</small></div>`).join('')}</div>`; }
     o += `<h2>${t('say')}</h2>` + (it.g === 'taxi' ? ph('meter') + ph('othertaxi') : it.g === 'food' ? ph('menu') + ph('billwrong') : v === 'fair' ? ph('last') + ph('myprice') : ph('lower') + ph('last') + ph('looking'));
   }
   if (it.tip) o += `<p class="note">${it.tip[ui()]}</p>`;

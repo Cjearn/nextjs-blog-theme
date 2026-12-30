@@ -35,3 +35,17 @@ yarn-error.log*
 
 # netlify
 .netlify
+
+# Ruflo local secrets and runtime data
+.env
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+.claude-flow/metrics/
+.claude-flow/security/
+.swarm/
+.claude/settings.json.bak-*
+.claude-flow/policy/
+.claude-flow/harness-active-policy.json
+.claude-flow/daemon*

@@ -1,0 +1,959 @@
+{
+  "version": 1,
+  "cliVersion": "3.88.7",
+  "createdAt": "2026-12-30T23:24:28.933Z",
+  "files": [
+    {
+      "path": ".claude-flow/.gitignore",
+      "sha256": "35f419269e68db4e19e59cfb3161e73d76ef441a6dd55a45508df5911e4fda30"
+    },
+    {
+      "path": ".claude-flow/CAPABILITIES.md",
+      "sha256": "e9ec6d32c9b9f16b48a1a3f2ac362042622e8e0a927405b754e8a27c03b18286"
+    },
+    {
+      "path": ".claude-flow/config.yaml",
+      "sha256": "bb958225fd456e2ed6e5a847725269f838238c2eb0470a5810125738b8044fe5"
+    },
+    {
+      "path": ".claude/agents/browser/browser-agent.yaml",
+      "sha256": "fdc7e6a5fdd8d155c7cebded0a00cba8d3ca23d2794913fc6d66b995f9c7f775"
+    },
+    {
+      "path": ".claude/agents/consensus/byzantine-coordinator.md",
+      "sha256": "5c1dab70fccda87e6fdc2fbd221258e8a51530db3c78833c24cebeb19687c4d2"
+    },
+    {
+      "path": ".claude/agents/consensus/crdt-synchronizer.md",
+      "sha256": "b0ca8c4f4237d0f1bd3d81ac5db859857906ca34ab210d6964f332733c030fa5"
+    },
+    {
+      "path": ".claude/agents/consensus/gossip-coordinator.md",
+      "sha256": "946d66b6f530ae6eaed102e5d677ab5c3bd2806b6d2b274c17343c77de70cc40"
+    },
+    {
+      "path": ".claude/agents/consensus/performance-benchmarker.md",
+      "sha256": "7084eeadbde4f080ee4babb4d6b58abd23845b021eadf6feae68aa0addf97ff6"
+    },
+    {
+      "path": ".claude/agents/consensus/quorum-manager.md",
+      "sha256": "9902ac56027d24895b8439f54cc0f8baba8bad331cf5f99e2922c781c6c6ffb0"
+    },
+    {
+      "path": ".claude/agents/consensus/raft-manager.md",
+      "sha256": "fbf05a0e1d8bccc39ed8751449b805d151e8b5d85069a9ed90028b7631b7dfa5"
+    },
+    {
+      "path": ".claude/agents/consensus/security-manager.md",
+      "sha256": "368a57778c93da14e2581ae9835a03458d3db50659694078a213d3f25b87747c"
+    },
+    {
+      "path": ".claude/agents/core/planner.md",
+      "sha256": "3d8ae7284a8e32916c5cfcd1b8a695d60e652f0fb6c2efd72d0a9befaa2f9606"
+    },
+    {
+      "path": ".claude/agents/sparc/architecture.md",
+      "sha256": "49744a9998a53b0e0f047f2f8f7cb290ca71afa51cf5784f58f7ea3cf4c27713"
+    },
+    {
+      "path": ".claude/agents/sparc/pseudocode.md",
+      "sha256": "4b680c81e2ceaf2428fc01757f6bb34613014046bbefdc0590f7727543f0a1fc"
+    },
+    {
+      "path": ".claude/agents/sparc/refinement.md",
+      "sha256": "86f6f303ef412f2dac25aceb59d7e999391e15ba96f7a45a7f56156b782f020a"
+    },
+    {
+      "path": ".claude/agents/sparc/specification.md",
+      "sha256": "58364ec76ee540858ca489955f4cd0b0f34b02caf6d896f2db2c43eb0012aeed"
+    },
+    {
+      "path": ".claude/agents/swarm/adaptive-coordinator.md",
+      "sha256": "be68e174d09c4482c4bdff5e6f64dafd218f4b10231f6a6052596ddfdd0896c5"
+    },
+    {
+      "path": ".claude/agents/swarm/hierarchical-coordinator.md",
+      "sha256": "c861b8c06c216ef42ec4cbcf64283e6d1f8a881de4e669e11507c571fa8ff97a"
+    },
+    {
+      "path": ".claude/agents/swarm/mesh-coordinator.md",
+      "sha256": "538eead202f0084f0e7607aabd132af079353e616f33f4ccc78316eaf65e71c8"
+    },
+    {
+      "path": ".claude/agents/testing/production-validator.md",
+      "sha256": "2290d706d92b5248ccdb8c656e928d3f8edb213c9ffbe05d3f0e645b44280925"
+    },
+    {
+      "path": ".claude/agents/testing/tdd-london-swarm.md",
+      "sha256": "1157ccd19576639d09be1192f0762a4b81429b92f774a7ebfaef7fdb65415f9c"
+    },
+    {
+      "path": ".claude/commands/agents/agent-capabilities.md",
+      "sha256": "8f14bef359208ad3a50c4714180be3a38990b259976fe4ba84738735183ee543"
+    },
+    {
+      "path": ".claude/commands/agents/agent-coordination.md",
+      "sha256": "f29f869a92a58cee6ec630c6d4b3198775da5841deef039ae6e5124ec24ec758"
+    },
+    {
+      "path": ".claude/commands/agents/agent-spawning.md",
+      "sha256": "0e21c12d8ca7ae1f45af5da5662789ce722503f3737c8cc8fdb733353023793b"
+    },
+    {
+      "path": ".claude/commands/agents/agent-types.md",
+      "sha256": "96304b5614813a1d037eb1940ce24b474f2940b4304095435f9a20e52e742eca"
+    },
+    {
+      "path": ".claude/commands/agents/health.md",
+      "sha256": "76dcd43b0db6eadc709462997c63629a9c59f155563cb7bf318402fda825c84c"
+    },
+    {
+      "path": ".claude/commands/agents/list.md",
+      "sha256": "d87614d5c0adc3426c7be630e9b0e11353f41aae7d2b38f9d5addf38db1b4a37"
+    },
+    {
+      "path": ".claude/commands/agents/logs.md",
+      "sha256": "136f9f9bd4be2a91658e9e5e79422ab879b3f544fda99b0ef25f0af7a8eec1a9"
+    },
+    {
+      "path": ".claude/commands/agents/metrics.md",
+      "sha256": "a3770a7d7e74dd7b87909fd84d125a5df83184e09775bc461cf0430aec65e5de"
+    },
+    {
+      "path": ".claude/commands/agents/pool.md",
+      "sha256": "bd4443835adfddfeee71a3e09bcf47d4a31e565bdb2ae466724c08ba60376182"
+    },
+    {
+      "path": ".claude/commands/agents/README.md",
+      "sha256": "9ac0c21413b7fc3f3f0d0b011c5ef314ed6e85b6e959ea44921159f0601f7325"
+    },
+    {
+      "path": ".claude/commands/agents/spawn.md",
+      "sha256": "dd75902a95499a421ecc4041235959c6f8a62046ece743e7837d9638dad98aec"
+    },
+    {
+      "path": ".claude/commands/agents/status.md",
+      "sha256": "867e7273247b568d6261f252384b252d97c6f8408d068901c17a8932de39b750"
+    },
+    {
+      "path": ".claude/commands/agents/stop.md",
+      "sha256": "513ce463303aa4d8a3e962b1ab39e6dc44d5ad8a27dab2d685b29c5a084bc7e7"
+    },
+    {
+      "path": ".claude/commands/analysis/bottleneck-detect.md",
+      "sha256": "40656590356774d3a2d4647a35f8c310ad2d0e9cca916492d1564473eecd1243"
+    },
+    {
+      "path": ".claude/commands/analysis/COMMAND_COMPLIANCE_REPORT.md",
+      "sha256": "50e8923e74a05a23d7ccc0c3d42fb5a05ac9366c6ae2ee997f41ebb968c92d66"
+    },
+    {
+      "path": ".claude/commands/analysis/performance-bottlenecks.md",
+      "sha256": "61e9e3a163b2d7772cf6822906872e3e88bab77bf9767745100408e0796672b4"
+    },
+    {
+      "path": ".claude/commands/analysis/performance-report.md",
+      "sha256": "ce7489f2014e4d45969772f33a17bc2c0daa102aff4c23b467c74ecb7a936b98"
+    },
+    {
+      "path": ".claude/commands/analysis/README.md",
+      "sha256": "e65e139f07695b2a92e14dc07bf63bd9a915006bb66b0e624c9cebb5d17ca0cf"
+    },
+    {
+      "path": ".claude/commands/analysis/token-efficiency.md",
+      "sha256": "ecb6c03b491c5f8eeae9ffc8f09586c7e8c6e40285616efaba91d6c8e939f6ea"
+    },
+    {
+      "path": ".claude/commands/analysis/token-usage.md",
+      "sha256": "0b4e5f0fb707aef2681153131ac60fa43f7dd94b98cf8acc53b891f82035fb19"
+    },
+    {
+      "path": ".claude/commands/automation/auto-agent.md",
+      "sha256": "fdd745a4ca98867ef358451dfa87f5f76791ec107f1cbef08ba8f0f0fb5d69ff"
+    },
+    {
+      "path": ".claude/commands/automation/README.md",
+      "sha256": "21aaf8198cc8675d5dc87b355f269507c6cf41d82f3d8cc993b1388cc5957731"
+    },
+    {
+      "path": ".claude/commands/automation/self-healing.md",
+      "sha256": "89c87b3e20a3992ed78a697d1865cb48d9df3210d83ce7146a8e0fb7226b7da7"
+    },
+    {
+      "path": ".claude/commands/automation/session-memory.md",
+      "sha256": "2dca73ca24a218a2eae090e7f1152ce6738fb2f2fd55d5b488a86f68d09309fe"
+    },
+    {
+      "path": ".claude/commands/automation/smart-agents.md",
+      "sha256": "cbb7774487abd9c5328b68bb971fc90bf12e3c69ea0fda4c368a5da53b05ece7"
+    },
+    {
+      "path": ".claude/commands/automation/smart-spawn.md",
+      "sha256": "d49aa935deb9f1c530d0f3d60ddd8fa06089e3fc09bc58332a729fc459875ce9"
+    },
+    {
+      "path": ".claude/commands/automation/workflow-select.md",
+      "sha256": "4c34300c69e53abd11f0d6806768238f83fc6700bb9423c2b1b0d7069647998c"
+    },
+    {
+      "path": ".claude/commands/claude-flow-help.md",
+      "sha256": "e74a9b732fc40894ee38e234eafdf0bfbc048d4d6595f5fe0e57104e477d384d"
+    },
+    {
+      "path": ".claude/commands/claude-flow-memory.md",
+      "sha256": "2d06c731178e9549c97e5d107e4516a939c1611b5946b0c3ff49bbfa05925a68"
+    },
+    {
+      "path": ".claude/commands/claude-flow-swarm.md",
+      "sha256": "b288456d916015c9c3a711e9ed40bb7a0f8233a5af42afc2ea5ef48ff3928fc1"
+    },
+    {
+      "path": ".claude/commands/coordination/agent-spawn.md",
+      "sha256": "3f416c604dcfb3e3cf66c649c46ceb2cde46f9c79bf59bc9c2c1cf799cd012b2"
+    },
+    {
+      "path": ".claude/commands/coordination/init.md",
+      "sha256": "f81c86395bc90a07a573074eb90a43ffd26a39db9a4467624eec27b6b0b3d333"
+    },
+    {
+      "path": ".claude/commands/coordination/orchestrate.md",
+      "sha256": "d26731f8c737d7ba3eadb09212209cb6959564720747d3dee7d5a437c38bf758"
+    },
+    {
+      "path": ".claude/commands/coordination/README.md",
+      "sha256": "29aa91173843abe596cf754984aa5622df1fb01beada6e6f3a6a3acc3eaa06b8"
+    },
+    {
+      "path": ".claude/commands/coordination/spawn.md",
+      "sha256": "171c4e5b95616cbeb21896c9a83d3540f56d2d37b9345636341cc29e3f19d825"
+    },
+    {
+      "path": ".claude/commands/coordination/swarm-init.md",
+      "sha256": "feeeec12b0d01e002fba215c2284cd79e35c2194ba2d49c21b19718a68482ae4"
+    },
+    {
+      "path": ".claude/commands/coordination/task-orchestrate.md",
+      "sha256": "1cc7f73d64293363a56f02cadfb4a35ff729b27e8f0ceb10bfbec208c0245ba2"
+    },
+    {
+      "path": ".claude/commands/github/code-review-swarm.md",
+      "sha256": "2f1b3210ca060bada1aeb29ba770ec346723722162d05863763391104413b4b8"
+    },
+    {
+      "path": ".claude/commands/github/code-review.md",
+      "sha256": "a395f4ecff8c7086147ab64dc14330627ef30aff5d78b2cd9e2fc367e540b148"
+    },
+    {
+      "path": ".claude/commands/github/github-modes.md",
+      "sha256": "5f00688ce900b62816e271a59b8b4b8875a16363ca1a0634537d1e499c193e88"
+    },
+    {
+      "path": ".claude/commands/github/github-swarm.md",
+      "sha256": "87b37632c82fde03d6c8793a911f5444577712c26434ebec79089e3f6a4069ea"
+    },
+    {
+      "path": ".claude/commands/github/issue-tracker.md",
+      "sha256": "98594c587adddf823ff21d859a5de1a02b6d3b9a5ac400b87adfbad5f41c0544"
+    },
+    {
+      "path": ".claude/commands/github/issue-triage.md",
+      "sha256": "f93707240166652e7d137a214d8bf8c99a2340f7808f8b1fbdc99b8bdfba2cc1"
+    },
+    {
+      "path": ".claude/commands/github/multi-repo-swarm.md",
+      "sha256": "df285d1a6eb107e7e22f4bebbcae61d70743b972a47b60041bac331608b1e2f0"
+    },
+    {
+      "path": ".claude/commands/github/pr-enhance.md",
+      "sha256": "e6dc7a96015a120d6dbbfa034d22760903180ca346ed1db7817b7d183a70c0ae"
+    },
+    {
+      "path": ".claude/commands/github/pr-manager.md",
+      "sha256": "08cc654001954a70fc406f7705740a7684f23386625390241fbd5726446f83d7"
+    },
+    {
+      "path": ".claude/commands/github/project-board-sync.md",
+      "sha256": "7109a7b4e54f5af8a547e336b25092e3d6d82ff5b1ff92758b6d2aa54ce835b1"
+    },
+    {
+      "path": ".claude/commands/github/README.md",
+      "sha256": "4fb6c4348f6f8c2d5c252203115942a770743e5e7eb4c696e2d359916050948c"
+    },
+    {
+      "path": ".claude/commands/github/release-manager.md",
+      "sha256": "b0047401e6e086aa4180707c1f68e79740d17a7dd3dfa90fe0c393a5b7b8908b"
+    },
+    {
+      "path": ".claude/commands/github/release-swarm.md",
+      "sha256": "ac52624cab6a6d4bcff2c9f03b033c05fc5d47a1fe8c076cabb025aea37e2401"
+    },
+    {
+      "path": ".claude/commands/github/repo-analyze.md",
+      "sha256": "1a9fafd39260ffcb99f28b677bc11ee11db03294c2031f822ba2e2a336ce71c2"
+    },
+    {
+      "path": ".claude/commands/github/repo-architect.md",
+      "sha256": "c5c90e074f3c58c93cf27fe2e90edf9f66257b083e144013f1b0fb64c0a2004e"
+    },
+    {
+      "path": ".claude/commands/github/swarm-issue.md",
+      "sha256": "ad0d4d46c3ef347392766193ff7dad71a4341f18d526a1c351be4b18af92b927"
+    },
+    {
+      "path": ".claude/commands/github/swarm-pr.md",
+      "sha256": "b6e7707c2f95156be6f59978a58e5046270db36673204e13ad83347c66d65715"
+    },
+    {
+      "path": ".claude/commands/github/sync-coordinator.md",
+      "sha256": "28c1e1a091f6ac6cec4fa3b4b81131f056f242173fb8b9c7813eeff24e4f665f"
+    },
+    {
+      "path": ".claude/commands/github/workflow-automation.md",
+      "sha256": "409fd383f327a893cd44192706a0d9ef9f2bc55f55ac7967f769918a19e7e359"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-consensus.md",
+      "sha256": "0ab30fc45c5d6740cc423bb4b93df5908d74cbd9595368a365ca386d72d22748"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-init.md",
+      "sha256": "6a5f394c6adb81c37aea73831e2f0ee777a74a73e64dfba637e296c177bc325a"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-memory.md",
+      "sha256": "fd97cca4a703d2884920dc046aee48365eb959bb43cdf4c7a7cb0d609b63adf2"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-metrics.md",
+      "sha256": "eee768a5718c17fd80add0ec1ef1a60316e845df175086f25f8646f378d98fd8"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-resume.md",
+      "sha256": "eca2829bb457cfbb518de549ace393f90acfd6deee0d56b08ecbe56c8adba353"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-sessions.md",
+      "sha256": "997f6b2856daadb37bcdd2251e668ce473ce567cd073c97317cafb8f003237d0"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-spawn.md",
+      "sha256": "ec57abe0219c4a398a5829a1891204cd4f791b58be11b5783e99923c579c6c16"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-status.md",
+      "sha256": "d70ca6ac19af190a8d13f3cd2e75feabbdc7025f6de64aa679fdfbd89498cfbc"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-stop.md",
+      "sha256": "348c95a6c5352b2c07729b9d50ba4a169518804869e5b62b56e2d876d6ae4a56"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind-wizard.md",
+      "sha256": "bbcabe29f613deddb647bee8ed14b21a4278d69ac592e3766c4b6680951c7201"
+    },
+    {
+      "path": ".claude/commands/hive-mind/hive-mind.md",
+      "sha256": "b303a495e3a7dd268df2fe7303b88da64b5895a1be2f257e90ecb2c6c9a87701"
+    },
+    {
+      "path": ".claude/commands/hive-mind/README.md",
+      "sha256": "fa9fd39a53ee30b6ca4e9ea9a2242006ceeee8b0c05150a099a5761ceda5bfd7"
+    },
+    {
+      "path": ".claude/commands/hooks/overview.md",
+      "sha256": "160eaa55be1a6a34d2f4b6c0a2894040580b1c7c6ccf9d4ff1dc4c52307b2225"
+    },
+    {
+      "path": ".claude/commands/hooks/post-edit.md",
+      "sha256": "0b211ca03681b18793bdf25223b147d4bae00958515b4fba181f47955be11938"
+    },
+    {
+      "path": ".claude/commands/hooks/post-task.md",
+      "sha256": "5eda0445f272615f285871afb4e026a7fe6eb9c5602b6bd7fd2c0b7804949041"
+    },
+    {
+      "path": ".claude/commands/hooks/pre-edit.md",
+      "sha256": "d15535bd74d15b564ba3994251007d285d6d8ef94f216b30b79ff4ebbb23a756"
+    },
+    {
+      "path": ".claude/commands/hooks/pre-task.md",
+      "sha256": "a321ce289a758dea2a9b3b03f997065fda451daebe06bcecf92fa77871c0f3fd"
+    },
+    {
+      "path": ".claude/commands/hooks/README.md",
+      "sha256": "d9812b07a1884271dbb1615642f3047d3624c879fb997455869e75220a31feb9"
+    },
+    {
+      "path": ".claude/commands/hooks/session-end.md",
+      "sha256": "dad5ba5cbb07f70324200e5484e73ec5a3d9e021dfcb3501171180f3f3f29b6b"
+    },
+    {
+      "path": ".claude/commands/hooks/setup.md",
+      "sha256": "b180a50b1ac3ad66e440a84c4b493fc0ae33586452b0351a1c78a3f9ba9e7908"
+    },
+    {
+      "path": ".claude/commands/memory/memory-neural.md",
+      "sha256": "47baea603629a56807b6c0a30f6c31fb69d58676079dab54598856f79c4337e0"
+    },
+    {
+      "path": ".claude/commands/memory/memory-persist.md",
+      "sha256": "d07be5971324c3754034e1f5ae38f5bf0ce14a7d561ce55fdbd9a56e19559bc4"
+    },
+    {
+      "path": ".claude/commands/memory/memory-search.md",
+      "sha256": "a814a3dbb8d4033068b574247b684f4ee3dc1cb62891a58948856f4b58609f20"
+    },
+    {
+      "path": ".claude/commands/memory/memory-usage.md",
+      "sha256": "3e14680a9f91b77a012489ed7e64c78b12868745ed224fd91073ad12095bbbb0"
+    },
+    {
+      "path": ".claude/commands/memory/README.md",
+      "sha256": "1df3b5a0470191642b944e01966deb3662facce5cd88ecbf5ed89a9d29d2e0fd"
+    },
+    {
+      "path": ".claude/commands/monitoring/agent-metrics.md",
+      "sha256": "f35ecdb4b71eb225409dec2ce2e7429be26f26890d453e81e3831ef91866a63e"
+    },
+    {
+      "path": ".claude/commands/monitoring/agents.md",
+      "sha256": "f4799ec0e303d3bf7250ccc3ed3fe52405d4cd53de84a1eeabad3f61528f5bb5"
+    },
+    {
+      "path": ".claude/commands/monitoring/README.md",
+      "sha256": "49fcdc033edfc65b136363ceca63323c5069c9c64b54b8ba5c814fb3631363b7"
+    },
+    {
+      "path": ".claude/commands/monitoring/real-time-view.md",
+      "sha256": "5cdea5437c6a2cf37521bea3fe73e3299a26ec347b5d23c5e9e6604f4289d5ac"
+    },
+    {
+      "path": ".claude/commands/monitoring/status.md",
+      "sha256": "eb0de483f7b530fe4486e0fd01030dbe88549efdae2b12a923d89efea4174669"
+    },
+    {
+      "path": ".claude/commands/monitoring/swarm-monitor.md",
+      "sha256": "3fab4ee920dc59b7bdcfe0c23a3fb98758f3ffc85593752ac9bdc4c194c2cd5c"
+    },
+    {
+      "path": ".claude/commands/optimization/auto-topology.md",
+      "sha256": "1df0d5e7e0f143e9d97c1db420a627d435e6e4e17d706a41f6add1266318dd01"
+    },
+    {
+      "path": ".claude/commands/optimization/cache-manage.md",
+      "sha256": "50d03d8e81083df03ab4434e1392cf6fd6f272732fc940cd1dfb436e8942e3c4"
+    },
+    {
+      "path": ".claude/commands/optimization/parallel-execute.md",
+      "sha256": "9490e8335013e949c630acee4c5d05f8d6cd97d03b94d236a25879eba5aa8d19"
+    },
+    {
+      "path": ".claude/commands/optimization/parallel-execution.md",
+      "sha256": "f014594be249716f678ae68c51bad805c4eab3db6f657b0a92802447cf06faf1"
+    },
+    {
+      "path": ".claude/commands/optimization/README.md",
+      "sha256": "e398abe1a335dba3501ca730388aa77de2392492bd7173d495ceaab309a5f423"
+    },
+    {
+      "path": ".claude/commands/optimization/topology-optimize.md",
+      "sha256": "289a24a24c736e377486d4c3d38090b7d488185c7d305cd4107cc63df9ac64e0"
+    },
+    {
+      "path": ".claude/commands/sparc/analyzer.md",
+      "sha256": "2bb7c60b6cb8df8069d0c117e2745524d6453b1d2b9aafcf9f737e59d629e1f3"
+    },
+    {
+      "path": ".claude/commands/sparc/architect.md",
+      "sha256": "a99e053949b994698b6c0ad1f0d5b2b0df0d0b2f8573c383ba8a8be86cd593de"
+    },
+    {
+      "path": ".claude/commands/sparc/ask.md",
+      "sha256": "f03a1347889d98a52b2dfdb146aa9f0cd7900a58e7a9d714c342c5794fb1703d"
+    },
+    {
+      "path": ".claude/commands/sparc/batch-executor.md",
+      "sha256": "c479a4717152dd96888538758ae397d91eaad6383f8cce6e3b5785ce3f8ea1bd"
+    },
+    {
+      "path": ".claude/commands/sparc/code.md",
+      "sha256": "2d3c01b89e188f5c6badb2c3396aab1f1b222412e4e2250ce20bcaeccded6640"
+    },
+    {
+      "path": ".claude/commands/sparc/coder.md",
+      "sha256": "47c07033ac3fba2f6276e262a268c5012c1f72d98db014ea13e9052fa345f33e"
+    },
+    {
+      "path": ".claude/commands/sparc/debug.md",
+      "sha256": "9f77f554f7ed1d1ed645a23115f6dacabc091bfe171de21a1617b8ee586fdcc4"
+    },
+    {
+      "path": ".claude/commands/sparc/debugger.md",
+      "sha256": "4b55c423fb17b012627e8653872479763a4f3b4394a0aed37090f9ddf5455432"
+    },
+    {
+      "path": ".claude/commands/sparc/designer.md",
+      "sha256": "86e52dd5eaea1f4defbc677abe87ab45cfb2a579abcc53b3fc9e30aa263fd313"
+    },
+    {
+      "path": ".claude/commands/sparc/devops.md",
+      "sha256": "797109539126afe4df96e5cd3baa3c330b2a368f8c355ebb016ede7f0fdc2f53"
+    },
+    {
+      "path": ".claude/commands/sparc/docs-writer.md",
+      "sha256": "0655a2fd9fb787724d6e790b50ceb019948936d5c1a65de5e77d4d86064b680e"
+    },
+    {
+      "path": ".claude/commands/sparc/documenter.md",
+      "sha256": "fe9627bf84a4634f03578ef7f9447bbf2f63c09f4fdbb0a38dee925069f4ec8a"
+    },
+    {
+      "path": ".claude/commands/sparc/innovator.md",
+      "sha256": "e45855df47b25ddcdaeefe974eb70eeb60ecce237d01fde3a4186db2f58a3bc3"
+    },
+    {
+      "path": ".claude/commands/sparc/integration.md",
+      "sha256": "1fef4b41acc541c8fb2164a2341e7c78e7d86c0dea06db7da6c946e9039289cb"
+    },
+    {
+      "path": ".claude/commands/sparc/mcp.md",
+      "sha256": "b3854b80244117ef3e351a7c4cf38e0e66eb0b16bc8fcf8844c2e0f663cfa443"
+    },
+    {
+      "path": ".claude/commands/sparc/memory-manager.md",
+      "sha256": "b343914d1bf83c41e2a2bde7ecf087fdd8b418d88d9e360323299c3add7e0c53"
+    },
+    {
+      "path": ".claude/commands/sparc/optimizer.md",
+      "sha256": "eb6ac09f2276ecb0612f22bb3fc7c29c3905b9d5652a57942a4c0671532e2202"
+    },
+    {
+      "path": ".claude/commands/sparc/orchestrator.md",
+      "sha256": "76f5dee4c381f15a9dd62da83a2abfc14fa6eafde94d34ad7819764d655151a4"
+    },
+    {
+      "path": ".claude/commands/sparc/post-deployment-monitoring-mode.md",
+      "sha256": "2f7320b53294080613a2e5f2e7c22bc7bc183366ab192822060cce498d97531a"
+    },
+    {
+      "path": ".claude/commands/sparc/refinement-optimization-mode.md",
+      "sha256": "ea09e87df5427e216b17942bf8a045b44867e5dd5f4f82671aa8ba2947855726"
+    },
+    {
+      "path": ".claude/commands/sparc/researcher.md",
+      "sha256": "39dd476f3a6326265f356417a5f2c58b7474c4cc8a38bcb0f50ecac9b0904eb7"
+    },
+    {
+      "path": ".claude/commands/sparc/reviewer.md",
+      "sha256": "520c681672cd6ce712202e86bfd0ea1a0990a77b317e839f86130b1c4775e621"
+    },
+    {
+      "path": ".claude/commands/sparc/security-review.md",
+      "sha256": "a43ccbf4d33b0daa532c7b7c12e3f9f191dee4e928ce19ba148870c731975385"
+    },
+    {
+      "path": ".claude/commands/sparc/sparc-modes.md",
+      "sha256": "fcda3adab05d1b9e892c2540e1b154b26ce1c47590711beef71a2c3bd2a03091"
+    },
+    {
+      "path": ".claude/commands/sparc/sparc.md",
+      "sha256": "0d391a6152f56cb6a83eb045f4d590b3b8a690e59b5c60d2698f4805e8fb226c"
+    },
+    {
+      "path": ".claude/commands/sparc/spec-pseudocode.md",
+      "sha256": "a03cba4e886d8c7c279df4883acdf319e2fdf070e77288196ab6031a09afa09f"
+    },
+    {
+      "path": ".claude/commands/sparc/supabase-admin.md",
+      "sha256": "a4ecc524daf37d873ad0f20d0b6c47da6daa90ecc6438c5207e416bcd8a481f1"
+    },
+    {
+      "path": ".claude/commands/sparc/swarm-coordinator.md",
+      "sha256": "ec79a44eda4005309ca9b87677da4fe09f85ca90119fe43cc19b4b24ec672baf"
+    },
+    {
+      "path": ".claude/commands/sparc/tdd.md",
+      "sha256": "bf3801a7a1f529a145efbc57f357a85fdf660cff5c86b02e4702a4755120a72f"
+    },
+    {
+      "path": ".claude/commands/sparc/tester.md",
+      "sha256": "7afb4fd94c7604ea54de8af4af693f4152ce3a5d564ec354fbd0a6f0bfeb63cf"
+    },
+    {
+      "path": ".claude/commands/sparc/tutorial.md",
+      "sha256": "0fa7da6b83027383a48577e61c20b946561c160f90b7fcfd167485fb982caf88"
+    },
+    {
+      "path": ".claude/commands/sparc/workflow-manager.md",
+      "sha256": "b3a44336ec895f7d9426fddcf53587e50315c109782827bc50d53cc3cabd42a0"
+    },
+    {
+      "path": ".claude/commands/swarm/analysis.md",
+      "sha256": "ff62915e032eebe5b3b80b01f20c66ab38d9012e205936df21a1bf73481d2a36"
+    },
+    {
+      "path": ".claude/commands/swarm/development.md",
+      "sha256": "a070d4eb403894253019f96ff1b44f0e1667dd0226098040bed0f26dc1a0ad78"
+    },
+    {
+      "path": ".claude/commands/swarm/examples.md",
+      "sha256": "98931b94cd57902bbab06dc1bcc1e4bba2734337cccc2003d2fadcc6e1634525"
+    },
+    {
+      "path": ".claude/commands/swarm/maintenance.md",
+      "sha256": "8cf07198258cb6ff60f999a8be2cee30ebafb9dcd71b55ddd6a40e5f3594f846"
+    },
+    {
+      "path": ".claude/commands/swarm/optimization.md",
+      "sha256": "faac7478aefa34367055c7695ece17c0ca4d8e788828ceff9b53de514dfab5d8"
+    },
+    {
+      "path": ".claude/commands/swarm/README.md",
+      "sha256": "068dd17adc8eb0103684ae401d90c9e30370b025259418e9ff92faaf775ce0b4"
+    },
+    {
+      "path": ".claude/commands/swarm/research.md",
+      "sha256": "74c1ada23959daeb1ad3905b7aa3eeb73247faee8063048ab01680609e52eb45"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-analysis.md",
+      "sha256": "c9053c37952ffb88728305156574e1be12be0cc6a3f65e8057a2c8566c9811df"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-background.md",
+      "sha256": "a3dabdbe0d53078c4d5ea2790b67366ae7da1615d7898ee19e2c71476ded8d69"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-init.md",
+      "sha256": "e3a0346ea1e15c427d379b0c051ffec7526d70b1002c90112f867b81cfc4bb2e"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-modes.md",
+      "sha256": "79bf1d8581ebcf344c5e60517dfa75f900d88e080dc9cc81b27e063dd25ceda2"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-monitor.md",
+      "sha256": "c34da213a47512dcc50742e2dd50f9979bba58b2ed61b2b198a796e7ce62a16c"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-orchestrate.md",
+      "sha256": "0187659ac8e6e066730d30f1577981eb6a2786b49afec72ca4b2a747ed7ed12a"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-spawn.md",
+      "sha256": "bc516bd59abd375f99301a523317c7024ddecd9e93bcc8f21090b4e98ad6da29"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-status.md",
+      "sha256": "c99c232f3b3d9db92e98491f0b75df3ac90aee9069d8ea8d59b553022c0cecf5"
+    },
+    {
+      "path": ".claude/commands/swarm/swarm-strategies.md",
+      "sha256": "9e21e113eb15970c655bbacd5bb202d73e142471f0081734ad6890464a358ed4"
+    },
+    {
+      "path": ".claude/commands/swarm/testing.md",
+      "sha256": "949958a89abb6f6871d6e34c27f22ee2ae08ff6c78590dc9e1dc2f795f3af555"
+    },
+    {
+      "path": ".claude/commands/workflows/development.md",
+      "sha256": "6bfa99942827f93233b042837c17d23b1f5bd8b55398bd253e07bc4871918857"
+    },
+    {
+      "path": ".claude/commands/workflows/README.md",
+      "sha256": "56e0d34aaebbcd89b0c7ff8c9959c9de9364fc76f06b1d487bd9e3968141b197"
+    },
+    {
+      "path": ".claude/commands/workflows/research.md",
+      "sha256": "1bbf94c6686b8cbba6ad5fdfe822ed33871ed54dd409efb10fb1fe82eb61cb69"
+    },
+    {
+      "path": ".claude/commands/workflows/workflow-create.md",
+      "sha256": "4f92ca8aca67fd326e604f52b612ddc47dbdfcd5401ea97cbe0b6416e2a8d9bd"
+    },
+    {
+      "path": ".claude/commands/workflows/workflow-execute.md",
+      "sha256": "b0ac221b5fa87c2317e6fb5f11107f90042ade12bacd0d0b269bc58a1b26524d"
+    },
+    {
+      "path": ".claude/commands/workflows/workflow-export.md",
+      "sha256": "5fb169158c051d56e21a310dd35c52b7b156611857aee300c20b2f7bf3e5fe27"
+    },
+    {
+      "path": ".claude/helpers/.helpers-version",
+      "sha256": "238682d93a709f074857f052975d9ed2b5f8fd3ddbd7f6e895f517e5cb3b36a1"
+    },
+    {
+      "path": ".claude/helpers/adr-compliance.sh",
+      "sha256": "5677c4aef2c0e4b483cc5aa1f3f826b6e7205a9d8783344c7fc894ef058709da"
+    },
+    {
+      "path": ".claude/helpers/auto-commit.sh",
+      "sha256": "c359287984692d3915b027343f322dda74d432ed660a0eac6378388a93e709b6"
+    },
+    {
+      "path": ".claude/helpers/auto-memory-hook.mjs",
+      "sha256": "fe4df57c92bc186514342cbe28654c888bb06313e6f5bb44a4c70c0611b31d45"
+    },
+    {
+      "path": ".claude/helpers/checkpoint-manager.sh",
+      "sha256": "91d570505b4deea237dbe25699e374aad0212882b6aadef8e1b9bcd0414662b7"
+    },
+    {
+      "path": ".claude/helpers/daemon-manager.sh",
+      "sha256": "cc157f0b6a46a79c236274040b17751141c065831d9d87c6b6654628d47f4337"
+    },
+    {
+      "path": ".claude/helpers/ddd-tracker.sh",
+      "sha256": "b8a042b7f9f3d2d53c5eed22a073d63b5d01b5c068b27a01b81abfd07c06c11f"
+    },
+    {
+      "path": ".claude/helpers/github-safe.js",
+      "sha256": "23ad4cbd23f79d1f9bcc919ce62a52e0aef2cd998d6f0f1929e1d4fd088e99aa"
+    },
+    {
+      "path": ".claude/helpers/github-setup.sh",
+      "sha256": "843e868c9bfeed01a9753aceb83b1ef3c0021e73a630b283250168fb82fd49e2"
+    },
+    {
+      "path": ".claude/helpers/guidance-hook.sh",
+      "sha256": "f52ee93302d13b88e6e1d0ec4150c828cad0c33fa790b28373d93f137558a935"
+    },
+    {
+      "path": ".claude/helpers/guidance-hooks.sh",
+      "sha256": "7a998c27b37202a188078ad9637455261469d293c67a5dbd7e724fa70179b218"
+    },
+    {
+      "path": ".claude/helpers/health-monitor.sh",
+      "sha256": "46137141d6e6d9a6129ced1778d037f9428c9803449603f7960a9b8b3e7f506a"
+    },
+    {
+      "path": ".claude/helpers/helpers.manifest.json",
+      "sha256": "b3a1b2e3ef8025304e82c3b216e926a1578fe5eee006ff900a6bc9f7d83a43a9"
+    },
+    {
+      "path": ".claude/helpers/hook-handler.cjs",
+      "sha256": "5bfdb261941e1f0545cd679463cc24397594a74512833f9a62c0319aeeaf7c7f"
+    },
+    {
+      "path": ".claude/helpers/intelligence.cjs",
+      "sha256": "1fa94c1cc97ea494286cb4959457a8437177a8e59bdd368c60e7c2669b040f79"
+    },
+    {
+      "path": ".claude/helpers/learning-hooks.sh",
+      "sha256": "e13a7e2b563436139a369f52e4e4482c5aefdd0015e1e631edd2a422408fe21c"
+    },
+    {
+      "path": ".claude/helpers/learning-loop.cjs",
+      "sha256": "0a39ee1d50d3349d9b77770e2c21b3247e8239b148755b10269b7d8b9cff56e3"
+    },
+    {
+      "path": ".claude/helpers/learning-optimizer.sh",
+      "sha256": "0e14260c2cfde7c7ef4cde62457d89d68560f664552e19de1cdda21f08e9d929"
+    },
+    {
+      "path": ".claude/helpers/learning-service.mjs",
+      "sha256": "e9f8e31abdabf8d74772d150f6a98f2ebc99cb2eea48b7472e6c03d89f518cd6"
+    },
+    {
+      "path": ".claude/helpers/memory.cjs",
+      "sha256": "2ef989f4640e357c1ac3eae09330242c1f6b037e6ef676a5999b8a7c11d53c33"
+    },
+    {
+      "path": ".claude/helpers/metrics-db.mjs",
+      "sha256": "f0b545c618b1f3b7280b95c50ce9b0a6bfd0110984f78961520b543c5229fff6"
+    },
+    {
+      "path": ".claude/helpers/pattern-consolidator.sh",
+      "sha256": "68b8bce42d4c6a3492b613896ed0592dad26afcb2f17e6d2a9ddd9a94d95d5fe"
+    },
+    {
+      "path": ".claude/helpers/perf-worker.sh",
+      "sha256": "2d0d22739ee3cba8f3e106c874b1b696765a7c28b53bec60f4ab44894f98ad1d"
+    },
+    {
+      "path": ".claude/helpers/post-commit",
+      "sha256": "82eb43cd1e7a5e726b4ebb9f58251af52a5ccead49d883ee9a839c214ac470c4"
+    },
+    {
+      "path": ".claude/helpers/pre-commit",
+      "sha256": "d05c4b109368e17070f2a8ef91e89009fb81676ee5e0de89de3935f1acb95bd3"
+    },
+    {
+      "path": ".claude/helpers/quick-start.sh",
+      "sha256": "af754421be3ab315d057c7ec1ca9e9846abcdc58425df99476642d7ce26c188e"
+    },
+    {
+      "path": ".claude/helpers/README.md",
+      "sha256": "07f45c553280087cf178ab5755b3ddec2ad7d049386ddca26b0c213d1873168b"
+    },
+    {
+      "path": ".claude/helpers/router.cjs",
+      "sha256": "16648b3c0d73b6681ac2d8d13def6a68286c57f5a11004de5b19a0fa088c833d"
+    },
+    {
+      "path": ".claude/helpers/ruflo-hook.cjs",
+      "sha256": "6f3842ad0ad29a8c71b5154e46356c952cba87c37be1e96a1c7e59e74a1ba839"
+    },
+    {
+      "path": ".claude/helpers/security-scanner.sh",
+      "sha256": "ebce7ecad154195a2ebe14bb3cc461fbefb0fa53d706e13e46f492251f49dbc1"
+    },
+    {
+      "path": ".claude/helpers/session.cjs",
+      "sha256": "d17e1475f5f8d499a523affbd09dee6095d65878c28501546df55717990ba1c5"
+    },
+    {
+      "path": ".claude/helpers/setup-mcp.sh",
+      "sha256": "5076e11793aa041ed3c14c04699c414c2906335c6af0e69b7508e0400d135b82"
+    },
+    {
+      "path": ".claude/helpers/standard-checkpoint-hooks.sh",
+      "sha256": "9acbe61c1b2a7a3555f8a5de866f2eced842f2800586bd084fdada9969c8f5e1"
+    },
+    {
+      "path": ".claude/helpers/statusline-hook.sh",
+      "sha256": "12cf1e7aab0c34ff99e1bce93d65694ef24aa665725d960c88c960a9c227610c"
+    },
+    {
+      "path": ".claude/helpers/statusline.cjs",
+      "sha256": "6c197e4d01953a03c5bbdea578f30910875314f7683767b8150b93886101979b"
+    },
+    {
+      "path": ".claude/helpers/statusline.js",
+      "sha256": "d8a7cd9be1bc61b8670910cc3a478131f0542a459379c130f7b5d849950eb89a"
+    },
+    {
+      "path": ".claude/helpers/swarm-comms.sh",
+      "sha256": "f20724319820050ab5a0ca3ee12e28e5a7aef069993275ae86cd1374f09cd09a"
+    },
+    {
+      "path": ".claude/helpers/swarm-hooks.sh",
+      "sha256": "422b3b6dd6779aa569b433719de5f2d296f54b92a0584d4ef6b156a908b5b0ec"
+    },
+    {
+      "path": ".claude/helpers/swarm-monitor.sh",
+      "sha256": "c3ab7bef315336b77a83e30e6abfd8bb5cb22e8b14f3b31bdc09d1e96bbe950f"
+    },
+    {
+      "path": ".claude/helpers/sync-v3-metrics.sh",
+      "sha256": "20be50193ae92a1fe7816639b0752fe82e47b350387befa9eaa62ef9552d1324"
+    },
+    {
+      "path": ".claude/helpers/update-v3-progress.sh",
+      "sha256": "6933d9816f156175bb673b3a582247e17af6ce32318e97f2abfb457e1f94e8d0"
+    },
+    {
+      "path": ".claude/helpers/v3-quick-status.sh",
+      "sha256": "bb7f9ad6708c613cb18625d5271e6f79f8e07db96ac9c46a5eef0c05252a057c"
+    },
+    {
+      "path": ".claude/helpers/v3.sh",
+      "sha256": "2fcfd59a7278ecbab7ef73859a9221d17bf78fd046f27340e4c765df90796d8a"
+    },
+    {
+      "path": ".claude/helpers/validate-v3-config.sh",
+      "sha256": "99dacd79124b1e81267d5c36b21d533f03fc5653dcd0598ffb0620474f4a1da0"
+    },
+    {
+      "path": ".claude/helpers/worker-manager.sh",
+      "sha256": "39a3cc435bb9bef7fd770663ae828f43cc90a60ab3aa0eaed704ee30fbe75bb6"
+    },
+    {
+      "path": ".claude/skills/agentdb-advanced/SKILL.md",
+      "sha256": "e9690d8bf984cb9d1da27c3df9c6717c7fc961145afa21cee876e08731665c14"
+    },
+    {
+      "path": ".claude/skills/agentdb-learning/SKILL.md",
+      "sha256": "b66fa79dfb074175522063efd230c366aa9bc292cecc77ccfd238c7daa73c02e"
+    },
+    {
+      "path": ".claude/skills/agentdb-memory-patterns/SKILL.md",
+      "sha256": "447535686b2a0d279cc19af8bf8dbc52f48db43c53c95ecf14b22c3c77415670"
+    },
+    {
+      "path": ".claude/skills/agentdb-optimization/SKILL.md",
+      "sha256": "5f56fafccd9c59542e8d7991a113e9b9359957d3123f88146d70ed5a63c39df6"
+    },
+    {
+      "path": ".claude/skills/agentdb-vector-search/SKILL.md",
+      "sha256": "a0d7900646916da5035e9bc8b55296fa94f606d250cf6202ed5e3402473a7275"
+    },
+    {
+      "path": ".claude/skills/browser/SKILL.md",
+      "sha256": "fe216d9664f5218c2b0d4618d17dd6c49820e866fafbc0c9197b7d8104f49271"
+    },
+    {
+      "path": ".claude/skills/fast-code-edits/SKILL.md",
+      "sha256": "631e7222e67de581233d007b5d0a3b8c55c560a658781caebb9c3662e647af97"
+    },
+    {
+      "path": ".claude/skills/github-code-review/SKILL.md",
+      "sha256": "095a7e347a6076d00385ff8621f53b2baa41f63de116ce519cdf021310f8609b"
+    },
+    {
+      "path": ".claude/skills/github-project-management/SKILL.md",
+      "sha256": "4b2c73c2225b48f3f912c83078cdb07b39f6902f0983bb98a4fbd5a83b743f78"
+    },
+    {
+      "path": ".claude/skills/graph-mincut/SKILL.md",
+      "sha256": "5136e7f094b4e281661f1faa1600e49f52676a2c49b795ab2dc51633a25510cd"
+    },
+    {
+      "path": ".claude/skills/hooks-automation/SKILL.md",
+      "sha256": "69a368187b8587a45fb6e1087dfdc948f13fe0f5939e4cf0813e81ed397a3244"
+    },
+    {
+      "path": ".claude/skills/injection-defense/SKILL.md",
+      "sha256": "170aafe77b9d6112a3f410b9c6b9be4a3d85b69b33a30998c3db320a4839343b"
+    },
+    {
+      "path": ".claude/skills/lora-learning/SKILL.md",
+      "sha256": "cd90eaf78b0fb5aa6dce928996cadf8ea55b31cd68c8202dc27eef5056940804"
+    },
+    {
+      "path": ".claude/skills/pair-programming/SKILL.md",
+      "sha256": "6d3540456848baf6e019bd902444bbb1f3104d406d677b17d7f2c65cdcbfcdd2"
+    },
+    {
+      "path": ".claude/skills/reasoningbank-agentdb/SKILL.md",
+      "sha256": "01ab56562484eec672b62369a1c5ec895e28d1691d3c3138cf22de41b97058bb"
+    },
+    {
+      "path": ".claude/skills/reasoningbank-intelligence/SKILL.md",
+      "sha256": "e6c0088c8cf9b4f951c92088cd6bf8e486f12c44e8f947421f535c7b320a80e9"
+    },
+    {
+      "path": ".claude/skills/skill-builder/SKILL.md",
+      "sha256": "976919c7748b12288dd7210f7049c73fa199c8e8477b392dfadd7f94f3cbef9a"
+    },
+    {
+      "path": ".claude/skills/sublinear-solver/SKILL.md",
+      "sha256": "135b6f45ace1aba712454b79e7b34812ea1c55046b2ee564af5d863bba970daf"
+    },
+    {
+      "path": ".claude/skills/swarm-advanced/SKILL.md",
+      "sha256": "4439a6bf5ce66a94938df4a9d5031741051c44665ad3c62588c05cbc3b934bdc"
+    },
+    {
+      "path": ".claude/skills/swarm-orchestration/SKILL.md",
+      "sha256": "fa0ae7958595bba1bf9654d59be6062c18d56e9f27a77fca3493edb1606e0c5f"
+    },
+    {
+      "path": ".claude/skills/vector-quantization/SKILL.md",
+      "sha256": "a4869533c4273e648bcb3dc7e58d97ef6bca3f42477cbdb9061603bf484f122c"
+    },
+    {
+      "path": ".claude/skills/verification-quality/SKILL.md",
+      "sha256": "a3f4fbdc1b6548522a7259facf9e2eac88058662045ef8044d7c24224c13fc27"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "4d951a2826603c959398f8f009417c4c048296656cdc0a5e59f5cf85bb80584e"
+    }
+  ],
+  "createdConfigFiles": [
+    ".claude/settings.json",
+    ".mcp.json"
+  ]
+}

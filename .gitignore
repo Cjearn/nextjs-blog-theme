@@ -44,6 +44,8 @@ yarn-error.log*
 .claude-flow/sessions/
 .claude-flow/metrics/
 .claude-flow/security/
+.claude-flow/agents/
+.claude-flow/swarm/
 .swarm/
 .claude/settings.json.bak-*
 .claude-flow/policy/

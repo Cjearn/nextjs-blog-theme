@@ -65,6 +65,23 @@ function gateau(x) {
   return `<svg viewBox="0 ${etages === 3 ? 0 : etages === 2 ? 60 : 110} 440 ${etages === 3 ? 400 : etages === 2 ? 340 : 290}"><ellipse cx="220" cy="352" rx="195" ry="27" fill="#3b1420" opacity=".22"/><path d="M190 340h60l12 46h-84z" fill="#e6d9d0"/><ellipse cx="220" cy="336" rx="188" ry="25" fill="#d9c8bd"/><ellipse cx="220" cy="329" rx="188" ry="25" fill="#fff"/>${s}</svg>`;
 }
 
+/* ---------- Accueil : la carte vient de reglages.js, les prix du menu ---------- */
+function accueil() {
+  const l = REGLAGES.MODELES.map((m) => ({ ...m, prix: calculer(menu, m.choix) })).filter((m) => m.prix);
+  $('modeles').innerHTML = l.map((m, i) => `<button type="button" data-i="${i}"><img src="${esc(m.photo)}" alt="" loading="lazy" width="800" height="800"><strong>${esc(m.nom)}</strong><b>${m.prix.total} DH</b><span>${m.choix.personnes} pers., ${esc(m.choix.gout.toLowerCase())}, décor ${esc(m.choix.decor.toLowerCase())}</span></button>`).join('');
+  $('modeles').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    Object.assign(c, l[b.dataset.i].choix);
+    $('merci').hidden = true; $('form').hidden = false;
+    dessiner(); retenir(); $('vitrine').scrollIntoView();
+  };
+  $('infos').innerHTML = [
+    ['Délai', `Commandez au moins ${menu.delaiJours} jours à l’avance.`],
+    ['Confirmation', 'Vous envoyez la demande. L’atelier vous répond sur WhatsApp.'],
+    ['Acompte', `${menu.acomptePourcent} % à la confirmation, le reste à la remise du gâteau.`],
+  ].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+}
+
 /* ---------- Vue client ---------- */
 const boutons = (id, liste, cle, html) => { $(id).innerHTML = liste.map((n) => `<button type="button" data-v="${esc(n)}" aria-pressed="${c[cle] === n}">${html(n)}</button>`).join(''); };
 function dessiner() {
@@ -168,10 +185,10 @@ $('entrer').addEventListener('submit', async (e) => {
 });
 function montrer() {
   const a = location.hash === '#atelier';
-  $('client').hidden = a; $('atelier').hidden = !a;
+  $('client').hidden = $('accueil').hidden = $('pied').hidden = a; $('atelier').hidden = !a;
   $('entrer').hidden = !!commandes; $('tableau').hidden = !commandes;
   $('v-client').toggleAttribute('aria-current', !a); $('v-atelier').toggleAttribute('aria-current', a);
-  scrollTo(0, 0);
+  if (a || location.hash === '#client') scrollTo({ top: 0, behavior: 'instant' });
 }
 $('v-client').onclick = () => { location.hash = 'client'; montrer(); };
 $('v-atelier').onclick = () => { location.hash = 'atelier'; montrer(); };
@@ -182,14 +199,14 @@ async function demarrer(sauve) {
     const r = await api();
     if (!r.ok || !r.menu.gouts.length || !r.menu.decors.length) throw new Error('menu');
     ({ menu, pris, aujourdhui } = r);
-  } catch { $('panne').textContent = 'Le menu ne s’affiche pas. Rechargez la page dans un moment.'; $('panne').hidden = false; $('client').hidden = true; return; }
+  } catch { $('panne').textContent = 'Le menu ne s’affiche pas. Rechargez la page dans un moment.'; $('panne').hidden = false; $('client').hidden = $('accueil').hidden = $('pied').hidden = true; return; }
   c.gout = menu.gouts[0].nom; c.decor = menu.decors[0].nom;
   if (sauve?.c) c = { ...c, ...sauve.c };
   if (!calculer(menu, c)) { c.gout = menu.gouts[0].nom; c.decor = menu.decors[0].nom; }
   c.personnes = Math.min(menu.maxPersonnes, Math.max(menu.minPersonnes, c.personnes));
   $('message').value = c.message; $('nomc').value = c.nom; $('tel').value = c.telephone; $('note').value = c.note;
   $('nom').textContent = menu.nom; $('demo').hidden = $('vues').hidden = !demo;
-  dessiner(); dessinerJours();
+  dessiner(); dessinerJours(); accueil();
   if (demo) await rafraichir();
   montrer();
 }

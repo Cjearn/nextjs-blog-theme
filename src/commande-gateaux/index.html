@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Commande de gâteaux</title>
-<meta name="claude:search" content="Démo d'une page de commande de gâteaux sur mesure. Le client choisit le goût, la taille, le décor et la date, voit le gâteau et le prix changer, puis commande. La vue Atelier reçoit la commande, rangée par jour, avec l'acompte et un message prêt. Fond rose, gros titre et gâteau dessiné. Outil de commande pour pâtisserie.">
+<meta name="claude:search" content="Démo d'une page de commande de gâteaux sur mesure. Le client choisit le goût, la taille, le décor et la date, voit le gâteau et le prix changer, puis commande. La vue Atelier reçoit la commande, rangée par jour, avec l'acompte et un message prêt. Grande photo en ouverture, carte avec photos et prix, gâteau dessiné en direct, tons rose et bordeaux. Outil de commande pour pâtisserie.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Gloock&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,12 +17,28 @@
     <button id="v-atelier" type="button">Atelier <b id="nb" hidden></b></button>
   </nav>
 </header>
-<p id="demo" hidden>Démo. Le nom, les goûts, les prix et les commandes sont des exemples. Rien n’est envoyé.</p>
+<p id="demo" hidden>Démo. Le nom, les photos (créées par IA), les goûts, les prix et les commandes sont des exemples. Rien n’est envoyé.</p>
 <p id="panne" role="alert" hidden></p>
+
+<div id="accueil">
+  <section id="une">
+    <img src="photos/une.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+    <div>
+      <h1>Le gâteau de votre fête, fait pour vous</h1>
+      <p>Choisissez le goût, la taille et le décor. Le prix s’affiche tout de suite.</p>
+      <p class="choix"><a class="fort" href="#composer">Composer mon gâteau</a><a href="#carte">Voir la carte</a></p>
+    </div>
+  </section>
+  <section id="carte">
+    <h2>La carte et les prix</h2>
+    <p>Choisissez un modèle, puis changez ce que vous voulez.</p>
+    <div id="modeles"></div>
+  </section>
+</div>
 
 <main id="client">
   <section id="vitrine">
-    <h1>Votre gâteau, votre prix, tout de suite</h1>
+    <h2 id="composer">Composez votre gâteau</h2>
     <div id="gateau" aria-hidden="true"></div>
   </section>
   <form id="form" novalidate>
@@ -46,6 +62,12 @@
   </form>
   <section id="merci" tabindex="-1" hidden></section>
 </main>
+<footer id="pied">
+  <div>
+    <h2>Comment ça se passe</h2>
+    <dl id="infos"></dl>
+  </div>
+</footer>
 
 <main id="atelier" hidden>
   <form id="entrer" hidden>

@@ -2,6 +2,16 @@
 // SCRIPT vide = mode démo : rien n'est envoyé, tout reste sur l'appareil.
 const REGLAGES = {
   SCRIPT: '',
+  // La carte. Les prix sont calculés avec les goûts et décors du menu.
+  // Un modèle dont le goût ou le décor n'existe plus disparaît tout seul.
+  MODELES: [
+    { nom: 'Perles et chocolat', photo: 'photos/1.jpg', choix: { personnes: 10, gout: 'Chocolat', decor: 'Perles', couleur: 'Blanc' } },
+    { nom: 'Jardin de fraises', photo: 'photos/2.jpg', choix: { personnes: 12, gout: 'Vanille fraise', decor: 'Fleurs', couleur: 'Rose' } },
+    { nom: 'Citron pistache', photo: 'photos/3.jpg', choix: { personnes: 8, gout: 'Citron', decor: 'Simple', couleur: 'Pistache' } },
+    { nom: 'Grand jour', photo: 'photos/4.jpg', choix: { personnes: 40, gout: 'Amande', decor: 'Fleurs', couleur: 'Blanc' } },
+    { nom: 'Fiançailles', photo: 'photos/5.jpg', choix: { personnes: 20, gout: 'Vanille fraise', decor: 'Perles', couleur: 'Rose' } },
+    { nom: 'Bougies bleues', photo: 'photos/6.jpg', choix: { personnes: 12, gout: 'Chocolat', decor: 'Simple', couleur: 'Bleu' } },
+  ],
   // Utilisé seulement en mode démo. En vrai, tout vient du Google Sheet.
   DEMO: {
     nom: 'Atelier Démo',

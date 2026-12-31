@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Commande de gâteaux</title>
+<meta name="claude:search" content="Démo d'une page de commande de gâteaux sur mesure. Le client choisit le goût, la taille, le décor et la date, voit le gâteau et le prix changer, puis commande. La vue Atelier reçoit la commande, rangée par jour, avec l'acompte et un message prêt. Fond rose, gros titre et gâteau dessiné. Outil de commande pour pâtisserie.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong id="nom"></strong>
+  <nav id="vues" hidden>
+    <button id="v-client" type="button">Client</button>
+    <button id="v-atelier" type="button">Atelier <b id="nb" hidden></b></button>
+  </nav>
+</header>
+<p id="demo" hidden>Démo. Le nom, les goûts, les prix et les commandes sont des exemples. Rien n’est envoyé.</p>
+<p id="panne" role="alert" hidden></p>
+
+<main id="client">
+  <section id="vitrine">
+    <h1>Votre gâteau, votre prix, tout de suite</h1>
+    <div id="gateau" aria-hidden="true"></div>
+  </section>
+  <form id="form" novalidate>
+    <fieldset><legend>Quel goût ?</legend><div class="choix" id="gouts"></div></fieldset>
+    <fieldset><legend>Pour combien de personnes ?</legend>
+      <div class="pas"><button type="button" id="moins" aria-label="Moins de personnes">−</button><output id="personnes"></output><button type="button" id="plus" aria-label="Plus de personnes">+</button></div>
+    </fieldset>
+    <fieldset><legend>Quel décor ?</legend><div class="choix" id="decors"></div></fieldset>
+    <fieldset><legend>Quelle couleur ?</legend><div class="choix" id="couleurs"></div></fieldset>
+    <label for="message">Texte sur le gâteau <small>(facultatif)</small></label>
+    <input id="message" maxlength="22" autocomplete="off" placeholder="Joyeux anniversaire">
+    <fieldset><legend>Pour quel jour ?</legend><div class="choix jours" id="jours"></div></fieldset>
+    <label for="nomc">Votre nom</label>
+    <input id="nomc" maxlength="60" autocomplete="name">
+    <label for="tel">Votre numéro WhatsApp</label>
+    <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 00 00 00 00">
+    <label for="note">Une précision ? <small>(allergie, heure, photo à envoyer…)</small></label>
+    <textarea id="note" maxlength="200" rows="2"></textarea>
+    <p id="erreur" role="alert"></p>
+    <div id="caisse"><p><b id="total"></b><span id="acompte"></span></p><button id="commander">Commander</button></div>
+  </form>
+  <section id="merci" tabindex="-1" hidden></section>
+</main>
+
+<main id="atelier" hidden>
+  <form id="entrer" hidden>
+    <label for="code">Code de l’atelier</label>
+    <input id="code" type="password" autocomplete="current-password">
+    <button>Ouvrir</button>
+    <p id="refus" role="alert"></p>
+  </form>
+  <section id="tableau" hidden>
+    <div class="tete"><h2>Commandes à préparer</h2><button type="button" id="son">Activer le son</button></div>
+    <div id="liste"></div>
+  </section>
+</main>
+<script src="reglages.js"></script>
+<script src="moteur.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

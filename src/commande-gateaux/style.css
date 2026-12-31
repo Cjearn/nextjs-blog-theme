@@ -1,0 +1,51 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffc9d6,#35131d);--ink:light-dark(#3b1420,#ffe6ec);--carte:light-dark(#fff,#4a1f2b);--trait:light-dark(#3b142033,#ffe6ec33);--vif:light-dark(#c4103c,#ff6d8d);--survif:light-dark(#fff,#35131d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,3vw)}
+header strong{font:400 22px/1 'Lilita One',Figtree,sans-serif}
+nav{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+nav button{border:0;border-radius:0;background:none;color:var(--ink);padding:0 16px}
+nav button[aria-current]{background:var(--ink);color:var(--bg)}
+nav b{background:var(--vif);color:var(--survif);border-radius:99px;padding:1px 7px;margin-left:4px}
+#demo,#panne{margin:0;padding:8px max(16px,3vw);background:var(--ink);color:var(--bg);font-size:14px}
+h1,h2,h3{font-family:'Lilita One',Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:32px}h3{font-size:21px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--carte);padding:5px 14px;line-height:1.3;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--vif);outline-offset:2px}
+#client{display:grid;gap:0 4vw;max-width:1240px;margin:auto;padding:12px max(16px,3vw) 32px}
+#vitrine{text-align:center}
+#gateau svg{display:block;width:min(100%,430px);margin:auto;height:auto}
+form{background:var(--carte);border-radius:22px;padding:22px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend,label{font-weight:800;padding:0;margin:0 0 8px;display:block}
+small{font-weight:400;font-size:14px}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix button[aria-pressed=true]{background:var(--ink);color:var(--carte)}
+.choix button span{display:block;font-weight:400;font-size:13px}
+.pastille{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--ink);vertical-align:-3px;margin-right:6px}
+.jours{flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 10px;margin:-4px}
+.jours button{flex:none;min-width:78px;padding:6px 8px;line-height:1.25}
+.pas{display:flex;align-items:center;gap:14px}.pas button{width:52px;font-size:24px}
+output{font:400 30px/1 'Lilita One',sans-serif;min-width:56px;text-align:center}
+input,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--trait);border-radius:12px;background:var(--bg);margin-bottom:18px}
+#erreur,#refus{color:var(--vif);font-weight:600;margin:0 0 10px}#erreur:empty,#refus:empty{display:none}
+#caisse{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 -22px -22px;padding:12px 22px;background:var(--carte);border-top:2px solid var(--trait);border-radius:0 0 22px 22px}
+#caisse p{margin:0;line-height:1.2}#caisse b{display:block;font:400 28px/1 'Lilita One',sans-serif}#caisse span{font-size:14px}
+#commander,.fort{background:var(--vif);border-color:var(--vif);color:var(--survif)}#commander{min-height:52px;padding:0 24px;font-weight:800}
+#merci{background:var(--carte);border-radius:22px;padding:28px}#merci p{max-width:46ch}
+#atelier{max-width:1240px;margin:auto;padding:12px max(16px,3vw) 40px}
+#entrer{max-width:420px;margin:6vh auto}
+.tete,.jour{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.jour{margin:26px 0 10px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+article{background:var(--carte);border-radius:18px;padding:16px;overflow-wrap:anywhere}
+article p{margin:6px 0}article.neuve{outline:4px solid var(--vif)}
+article .actes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.etat{font-weight:800;color:var(--vif)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}details a{color:var(--vif);font-weight:600}
+@media(min-width:680px){#client{grid-template-columns:1fr minmax(0,1fr)}#vitrine{position:sticky;top:12px;align-self:start;text-align:left}}
+@media(prefers-reduced-motion:no-preference){.neuve{animation:arrive .5s}@keyframes arrive{from{transform:scale(.94)}}}

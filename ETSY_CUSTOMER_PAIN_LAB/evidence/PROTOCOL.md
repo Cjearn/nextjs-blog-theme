@@ -35,3 +35,18 @@ Si l'identité du produit n'est pas vérifiable : url et product = null, ne rien
 1. Un essai normal. 2. Si 403 : consigner dans evidence/access_log.csv (url, date, erreur, alternative). 3. Aucun contournement.
 4-7. Chercher extraits indexés, avis indexés, forums, vendeurs comparables accessibles. 8. Continuer.
 Preuves insuffisantes => opportunité NON VALIDÉE.
+
+## PROVENANCE (consigne utilisateur, clé `provenance`)
+Une seule valeur par ligne : "Avis Etsy consulté directement" | "Extrait Etsy indexé" | "Discussion Reddit" | "Forum externe" | "Autre source publique".
+Stratégie CUSTOMER PAIN FIRST : attente -> promesse -> reçu -> problème. Popularité et tendances ne justifient jamais une opportunité à elles seules.
+Ne jamais mélanger demande explicite, problème observé, besoin déduit, solution hypothétique.
+
+## ARCHITECTURE RÉSILIENTE (consigne utilisateur ; remplace toute mention de Reddit ci-dessus)
+- Reddit : RETIRÉ. Aucune nouvelle collecte, par aucune voie (accès direct, recherche web, connecteur vidIQ, cache).
+- Les 14 discussions de evidence/reddit.jsonl venaient du connecteur vidIQ, jamais de la page Reddit. Elles sont conservées avec
+  `verification_status` = "NON VÉRIFIABLE ICI" et `counts_in_score` = false tant que l'utilisateur n'a pas ouvert l'URL.
+- Familles de sources (aucune n'est indispensable) : S1 extraits Etsy indexés ; S2 forums spécialisés et Q&R ; S3 YouTube ;
+  S4 avis publics et comparateurs ; S5 blogs spécialisés ; S6 documentation officielle.
+- Source inaccessible : une tentative, consignation dans access_log.csv, passage à la famille suivante.
+- Une source perdue ne change pas une conclusion ; seules des preuves disponibles la modifient.
+- YouTube : ne jamais interroger /results ni /comment (robots.txt). Quora : aucune page (robots.txt interdit les agents Claude). Lire robots.txt AVANT la première requête, dans une commande séparée.

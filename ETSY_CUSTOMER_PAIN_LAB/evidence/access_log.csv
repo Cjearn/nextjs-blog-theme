@@ -22,3 +22,12 @@ https://feedback.goodnotes.com/forums/950440-improve-goodnotes-for-android-windo
 https://www.justanswer.com/software/uhv6y-etsy-digital-download-not-available.html,2027-01-01,ENOTFOUND (hôte non autorisé ou inexistant),Réglage réseau de la session probable,Extraits indexés via recherche web
 https://www.etsy.com/,2027-01-01,HTTP 403 + script anti-bot,Protection Etsy (test navigateur Browser Use local sans furtivité),Extraits indexés
 https://www.etsy.com/listing/1829748541/monthly-budget-best-monthly-budget,2027-01-01,HTTP 403 + script anti-bot,Protection Etsy (test navigateur Browser Use local sans furtivité),Extraits indexés
+https://www.reddit.com/,2027-01-01,Erreur 400 (domaine refusé à l'outil de recherche),Reddit refuse l'agent,Source retirée ; familles S1 à S6
+https://learn.microsoft.com/en-us/answers/questions/5231203/help-with-msoft-word-resume-template,2027-01-01,Connexion refusée,Réglage réseau de la session,Résumé du moteur de recherche
+https://www.quora.com/robots.txt,2027-01-01,robots.txt interdit ClaudeBot et Claude-User,Refus explicite du site,Aucune page Quora ouverte ; forums Microsoft et Hacker News
+https://www.cvmark.io/blog/etsy-resume-templates,2027-01-01,200 OK,Aucune,Page lue directement
+https://www.youtube.com/results,2027-01-01,200 OK mais chemin interdit par robots.txt (constaté après 5 requêtes),Erreur de collecte de notre part,Résultats écartés des preuves ; plus aucune requête sur /results ni /comment
+https://elegantmemorials.com/funeral-program-template-word,2027-01-01,HTTP 406,Requête refusée,Contenu renvoyé écarté ; funeraltemplates.com
+https://spreadsheetshub.com/products/ultimate-wedding-planner,2027-01-01,HTTP 429,Limite de requêtes,Aucun nouvel essai ; tabletemplates.com
+https://funeraltemplates.com/products/4-page-essential-funeral-program-template,2027-01-01,HTTP 429,Limite de requêtes,Aucun nouvel essai ; page des avis du même site
+https://learn.microsoft.com/en-us/answers/questions/5231203/help-with-msoft-word-resume-template,2027-01-01,200 OK,Aucune (hôte autorisé ensuite par l’utilisateur),Page lue directement : S004

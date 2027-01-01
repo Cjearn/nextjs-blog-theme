@@ -1,0 +1,24 @@
+url,date,erreur,cause,alternative
+https://www.etsy.com/search?q=budget+spreadsheet,2027-01-01,HTTP 403,Protection anti-bot Etsy (chemin aussi exclu par robots.txt),Extraits indexés via recherche web
+https://www.etsy.com/listing/1829748541/monthly-budget-best-monthly-budget,2027-01-01,HTTP 403,Protection Etsy,Extraits indexés via recherche web
+https://www.reddit.com/r/Etsy/,2027-01-01,Connexion refusée,Réglage réseau de la session,Autorisation à demander
+https://old.reddit.com/robots.txt,2027-01-01,Connexion refusée,Réglage réseau de la session,Autorisation à demander
+https://www.trustpilot.com/review/www.etsy.com,2027-01-01,Connexion refusée,Réglage réseau de la session,Autorisation à demander
+https://www.pinterest.com/robots.txt,2027-01-01,Connexion refusée,Réglage réseau de la session,Autorisation à demander
+https://www.sitejabber.com/reviews/etsy.com,2027-01-01,Connexion refusée,Réglage réseau de la session,Autorisation à demander
+https://www.sec.gov/Archives/edgar/data/0001370637/000137063726000092/etsy-20260930.htm,2027-01-01,Connexion refusée,Réglage réseau de la session,Extraits indexés via recherche web
+https://www.sec.gov/Archives/edgar/data/0001370637/000137063726000090/q326shareholderletter.htm,2027-01-01,Connexion refusée,Réglage réseau de la session,Extraits indexés via recherche web
+https://www.valueaddedresource.net/etsy-bans-ai-patterns/,2027-01-01,Connexion refusée,Réglage réseau de la session,Extraits indexés via recherche web
+https://iscompliant.app/Blog/etsy-ai-digital-downloads,2027-01-01,Connexion refusée,Réglage réseau de la session,Extraits indexés via recherche web
+https://datahub.io/tabletemplates/us-excel-template-demand,2027-01-01,Connexion refusée,Réglage réseau de la session,Extraits indexés via recherche web
+https://help.erank.com/blog/etsy-keywords-2026/,2027-01-01,Connexion refusée,Réglage réseau de la session,Extraits indexés via recherche web
+https://community.etsy.com/t5/Technical-Issues/Customers-purchasing-digital-file-patterns-expecting-a-physical/m-p/147293988,2027-01-01,HTTP 200 mais contenu réservé aux membres,Connexion Etsy requise (titre seul lisible),Titres et extraits indexés
+https://www.trustpilot.com/review/www.etsy.com,2027-01-01,HTTP 403,Refus du site après autorisation réseau,Recherche web
+https://www.sitejabber.com/reviews/etsy.com,2027-01-01,Redirection vers smartcustomer.com non autorisé,Réglage réseau,Recherche web
+https://www.weddingwire.com/wedding-forums/digital-download-seating-chart-from-etsy/fb57d2898c5ff29a.html,2027-01-01,Connexion refusée,Réglage réseau de la session,Extraits indexés via recherche web
+https://sewing.patternreview.com/SewingDiscussions/topic/127551,2027-01-01,Connexion refusée,Réglage réseau de la session,Extraits indexés via recherche web
+https://community.etsy.com/t5/Technical-Issues/1-star-review-help/m-p/145485714,2027-01-01,HTTP 200 mais contenu réservé aux membres,Connexion Etsy requise (titre seul lisible),Extraits indexés via recherche web
+https://feedback.goodnotes.com/forums/950440-improve-goodnotes-for-android-windows-web/suggestions/46491727-hyperlink-support,2027-01-01,ENOTFOUND (hôte non autorisé ou inexistant),Réglage réseau de la session probable,Extraits indexés via recherche web
+https://www.justanswer.com/software/uhv6y-etsy-digital-download-not-available.html,2027-01-01,ENOTFOUND (hôte non autorisé ou inexistant),Réglage réseau de la session probable,Extraits indexés via recherche web
+https://www.etsy.com/,2027-01-01,HTTP 403 + script anti-bot,Protection Etsy (test navigateur Browser Use local sans furtivité),Extraits indexés
+https://www.etsy.com/listing/1829748541/monthly-budget-best-monthly-budget,2027-01-01,HTTP 403 + script anti-bot,Protection Etsy (test navigateur Browser Use local sans furtivité),Extraits indexés

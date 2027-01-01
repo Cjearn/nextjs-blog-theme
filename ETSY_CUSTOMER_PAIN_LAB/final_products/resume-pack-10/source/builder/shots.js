@@ -1,0 +1,4 @@
+// node shots.js Resume-Builder.html avatar.html dossier : captures pour l'annonce
+const {chromium}=require('playwright');const [,,app,av,out]=process.argv;(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:600,height:600}});await p.goto('file://'+av);await p.screenshot({path:out+'/avatar.png'});
+const q=await b.newPage({viewport:{width:1180,height:800},deviceScaleFactor:2});await q.goto('file://'+app);await q.click('.st:text-is("Photo Column")');await q.click('nav >> text=About you');await q.setInputFiles('#step input[type=file]',out+'/avatar.png');await q.waitForSelector('#crop');
+await q.evaluate(()=>document.activeElement.blur());await q.screenshot({path:out+'/app.png'});for(const[n,f]of[['Photo Column','pc'],['Photo Top','pt']]){await q.click('nav >> text=Style');await q.click(`.st:text-is("${n}")`);await q.pdf({path:`${out}/${f}.pdf`,preferCSSPageSize:true,printBackground:true})}await b.close()})()
